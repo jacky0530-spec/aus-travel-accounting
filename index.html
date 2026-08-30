@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>澳洲旅遊訂單、司機名冊與出車系統 V6.0.3</title>
+<title>澳洲旅遊訂單、司機名冊與出車系統 V6.1.0</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -62,16 +62,16 @@
 <div class="mx-auto flex max-w-[1800px] flex-wrap items-center justify-between gap-3 px-4 py-3">
 <div>
 <div class="flex flex-wrap items-center gap-2">
-<h1 class="text-xl font-black" id="mainSystemTitle">澳洲旅遊訂單、司機名冊與出車系統 V6.0.3</h1>
+<h1 class="text-xl font-black" id="mainSystemTitle">澳洲旅遊訂單、司機名冊與出車系統 V6.1.0</h1>
 <button class="no-print rounded-lg bg-slate-100 px-2 py-1 text-[11px] font-bold text-slate-600 hover:bg-slate-200" id="editCompanyNameBtn" type="button" title="自訂左上角顯示公司名稱">✎ 公司名稱</button>
 </div>
-<p class="text-xs font-bold text-emerald-600" id="statusText">登入中...</p><p class="text-[10px] font-bold text-blue-600" id="versionText">Core V6.0.3｜DB 檢查中</p>
+<p class="text-xs font-bold text-emerald-600" id="statusText">登入中...</p><p class="text-[10px] font-bold text-blue-600" id="versionText">Core V6.1.0｜DB 檢查中</p>
 </div>
 <div class="flex flex-wrap items-center gap-2">
 
 
 
-<button class="mainTab rounded-lg bg-blue-600 px-4 py-2 text-sm font-bold text-white" data-tab="orders">訂單作業</button><button class="mainTab rounded-lg bg-slate-100 px-4 py-2 text-sm font-bold text-slate-700" data-tab="tourcosts">代理／一日遊成本</button><button class="mainTab rounded-lg bg-slate-100 px-4 py-2 text-sm font-bold text-slate-700" data-tab="drivers">司機名冊</button><button class="mainTab rounded-lg bg-slate-100 px-4 py-2 text-sm font-bold text-slate-700" data-tab="dispatch">出車單</button><button class="mainTab rounded-lg bg-slate-100 px-4 py-2 text-sm font-bold text-slate-700" data-tab="reports">會計報表</button><button class="mainTab rounded-lg bg-slate-100 px-4 py-2 text-sm font-bold text-slate-700" data-tab="finance">其他帳務</button><button class="mainTab hidden rounded-lg bg-slate-100 px-4 py-2 text-sm font-bold text-slate-700" data-tab="users" id="adminUsersTab">帳號管理</button><button class="rounded-lg bg-red-50 px-4 py-2 text-sm font-bold text-red-700 hover:bg-red-100" id="logoutBtn">登出</button>
+<button class="mainTab rounded-lg bg-blue-600 px-4 py-2 text-sm font-bold text-white" data-tab="orders">訂單作業</button><button class="mainTab rounded-lg bg-slate-100 px-4 py-2 text-sm font-bold text-slate-700" data-tab="tourcosts">代理／一日遊成本</button><button class="mainTab rounded-lg bg-slate-100 px-4 py-2 text-sm font-bold text-slate-700" data-tab="drivers">司機名冊</button><button class="mainTab rounded-lg bg-slate-100 px-4 py-2 text-sm font-bold text-slate-700" data-tab="dispatch">出車單</button><button class="mainTab rounded-lg bg-slate-100 px-4 py-2 text-sm font-bold text-slate-700" data-tab="reports">會計報表</button><button class="mainTab rounded-lg bg-slate-100 px-4 py-2 text-sm font-bold text-slate-700" data-tab="finance">其他帳務</button><button class="mainTab hidden rounded-lg bg-slate-100 px-4 py-2 text-sm font-bold text-slate-700" data-tab="users" id="adminUsersTab">帳號管理</button><button class="mainTab hidden rounded-lg bg-amber-50 px-4 py-2 text-sm font-bold text-amber-800" data-tab="backup" id="backupCenterTab">備份／移轉</button><button class="rounded-lg bg-red-50 px-4 py-2 text-sm font-bold text-red-700 hover:bg-red-100" id="logoutBtn">登出</button>
 </div>
 </div>
 </header>
@@ -334,6 +334,50 @@
 </div>
 </div>
 </section>
+<section class="tabPanel hidden" id="tab-backup">
+<div class="space-y-4">
+  <div class="rounded-2xl border border-amber-200 bg-amber-50 p-5 shadow-sm">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div><h2 class="text-xl font-black text-amber-950">系統備份／移轉中心</h2><p class="mt-1 text-xs text-amber-800">僅限指定系統擁有者使用。完整備份包含 public + app_private 應用資料庫結構與資料；Supabase Auth 密碼雜湊不匯出。</p></div>
+      <button class="rounded-lg bg-white px-4 py-2 text-xs font-bold text-amber-900 shadow-sm" id="refreshBackupCenterBtn" type="button">重新整理</button>
+    </div>
+    <div class="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4">
+      <div class="metric"><div class="text-xs text-slate-500">Core</div><div class="text-xl font-black" id="backupCoreVersion">V6.1.0</div></div>
+      <div class="metric"><div class="text-xs text-slate-500">DB</div><div class="text-xl font-black" id="backupDbVersion">讀取中</div></div>
+      <div class="metric"><div class="text-xs text-slate-500">API</div><div class="text-xl font-black" id="backupApiVersion">讀取中</div></div>
+      <div class="metric"><div class="text-xs text-slate-500">授權帳號</div><div class="break-all text-sm font-black" id="backupOwnerEmail">jacky0530@gmail.com</div></div>
+    </div>
+  </div>
+  <div class="grid gap-4 lg:grid-cols-2">
+    <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+      <h3 class="text-lg font-black">建立完整備份</h3>
+      <p class="mt-1 text-xs text-slate-500">請在任何資料庫Migration或Schema變更前先建立。產生後會自動計算SHA-256並登錄備份歷史。</p>
+      <div class="mt-4 space-y-2">
+        <button class="w-full rounded-xl bg-amber-600 py-3 font-black text-white hover:bg-amber-700" id="downloadPostgresBackupBtn" type="button">下載 PostgreSQL 完整備份 .sql</button>
+        <button class="w-full rounded-xl bg-slate-800 py-3 font-black text-white hover:bg-slate-900" id="downloadAuthMappingBtn" type="button">下載 Auth 帳號移轉對照 .json</button>
+      </div>
+      <p class="mt-3 hidden rounded-lg p-3 text-xs font-bold" id="backupActionMessage"></p>
+    </div>
+    <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+      <h3 class="text-lg font-black">正式維護規則</h3>
+      <div class="mt-3 space-y-2 text-sm text-slate-700">
+        <div class="rounded-lg bg-slate-50 p-3"><b>① 資料庫變更前：</b>先建立完整備份。</div>
+        <div class="rounded-lg bg-slate-50 p-3"><b>② 所有SQL：</b>必須以Migration方式執行並留存在Migration中心。</div>
+        <div class="rounded-lg bg-slate-50 p-3"><b>③ 執行後：</b>驗證結果、DB版本與備份參照必須留存。</div>
+        <div class="rounded-lg bg-slate-50 p-3"><b>④ 純前端修改：</b>不強制DB備份，但Core版本與Change Log必須同步。</div>
+      </div>
+    </div>
+  </div>
+  <div class="rounded-2xl border border-slate-200 bg-white shadow-sm">
+    <div class="border-b border-slate-200 p-4"><h3 class="text-lg font-black">備份歷史</h3></div>
+    <div class="overflow-auto"><table class="w-full min-w-[980px] text-xs"><thead class="bg-slate-50"><tr><th class="p-3 text-left">建立時間</th><th class="p-3 text-left">備份代碼／檔名</th><th class="p-3 text-left">版本</th><th class="p-3 text-left">範圍</th><th class="p-3 text-left">SHA-256</th><th class="p-3 text-right">大小</th></tr></thead><tbody id="backupHistoryBody"></tbody></table></div>
+  </div>
+  <div class="rounded-2xl border border-slate-200 bg-white shadow-sm">
+    <div class="border-b border-slate-200 p-4"><h3 class="text-lg font-black">Migration／資料庫指令歷史</h3><p class="text-xs text-slate-500">未來正式資料庫指令一律在此留存。</p></div>
+    <div class="overflow-auto"><table class="w-full min-w-[1100px] text-xs"><thead class="bg-slate-50"><tr><th class="p-3 text-left">時間</th><th class="p-3 text-left">版本</th><th class="p-3 text-left">Migration</th><th class="p-3 text-left">說明</th><th class="p-3 text-left">備份參照</th><th class="p-3 text-left">驗證</th><th class="p-3 text-right">SQL</th></tr></thead><tbody id="migrationHistoryBody"></tbody></table></div>
+  </div>
+</div>
+</section>
 <section class="tabPanel hidden" id="tab-reports">
 <div class="rounded-2xl border border-slate-200 bg-white shadow-sm">
 <div class="no-print border-b border-slate-200 p-4">
@@ -397,8 +441,8 @@
 
 <script src="./config.js"></script>
 <script>
-const APP_VERSION = '6.0.2';
-const CORE_API_VERSION = '6.0';
+const APP_VERSION = '6.1.0';
+const CORE_API_VERSION = '6.1';
 const APP_CONFIG = window.APP_CONFIG || {};
 const SUPABASE_URL = String(APP_CONFIG.supabaseUrl || '').replace(/\/$/, '');
 const SUPABASE_KEY = String(APP_CONFIG.supabaseAnonKey || '');
@@ -494,6 +538,8 @@ let sessionWork = Promise.resolve();
 let refreshWork = null;
 let latestAuthIssuedAt = 0;
 let accountingAmountManual = false;
+let backupCenterOverview = null;
+const BACKUP_OWNER_EMAIL = 'jacky0530@gmail.com';
 
 const $ = id => document.getElementById(id);
 const defaultCompanyName = String(APP_CONFIG.companyName || '旅遊管理系統').trim() || '旅遊管理系統';
@@ -578,6 +624,11 @@ const money = v => `A$${round2(v).toLocaleString('en-AU',{minimumFractionDigits:
 const today = () => new Date().toISOString().slice(0,10);
 const esc = v => String(v ?? '').replace(/[&<>'"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
 const dateInRange = (d,s,e) => !!d && (!s || d >= s) && (!e || d <= e);
+const isBackupOwner = () => currentRole==='admin' && String(currentUser?.email||'').trim().toLowerCase()===BACKUP_OWNER_EMAIL;
+function localDateTime(v=''){ if(!v)return '-'; try{return new Date(v).toLocaleString('zh-TW',{hour12:false});}catch{return String(v);} }
+function bytesLabel(v){ const n=Number(v||0); if(!n)return '-'; if(n<1024)return `${n} B`; if(n<1048576)return `${(n/1024).toFixed(1)} KB`; return `${(n/1048576).toFixed(2)} MB`; }
+function downloadTextFile(filename,content,type='text/plain;charset=utf-8'){ const blob=new Blob([content],{type}); const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download=filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),1000); return blob.size; }
+async function sha256Text(content){ const data=new TextEncoder().encode(content); const hash=await crypto.subtle.digest('SHA-256',data); return [...new Uint8Array(hash)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
 const withTimeout = (promise, ms, label='作業') => Promise.race([promise, new Promise((_,reject)=>setTimeout(()=>reject(new Error(`${label}逾時，請重新整理後再試。`)),ms))]);
 
 async function publicApi(path, options={}) {
@@ -676,6 +727,7 @@ async function handleSession(session) {
   $('app').classList.remove('hidden');
   $('statusText').textContent = `已登入：${session.user.email}（${status.role}）`;
   $('adminUsersTab').classList.toggle('hidden', currentRole !== 'admin' || FEATURES.userManagement===false);
+  $('backupCenterTab')?.classList.toggle('hidden', !isBackupOwner());
   $('editCompanyNameBtn')?.classList.toggle('hidden', currentRole !== 'admin');
   await loadAll();
 }
@@ -807,9 +859,75 @@ function setTab(name) {
   if(name==='tourcosts'){ renderTourCostOptions(); renderTourCostList(); }
   if(name==='dispatch'){ renderDispatchItemChoices(); renderDispatchList(); }
   if(name==='users'){ if(currentRole!=='admin') return setTab('orders'); loadManagedUsers(); }
+  if(name==='backup'){ if(!isBackupOwner()) return setTab('orders'); loadBackupCenter(); }
 }
 document.querySelectorAll('.mainTab').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.tab)));
 
+
+async function loadBackupCenter(){
+  if(!isBackupOwner()) return;
+  const msg=$('backupActionMessage');
+  try{
+    const data=await api('/rest/v1/rpc/get_backup_center_overview',{method:'POST',body:'{}'});
+    backupCenterOverview=data||{};
+    const sv=data?.schemaVersion||{};
+    $('backupCoreVersion').textContent=`V${APP_VERSION}`;
+    $('backupDbVersion').textContent=`V${sv.version||'未知'}`;
+    $('backupApiVersion').textContent=sv.coreApiVersion||CORE_API_VERSION;
+    $('backupOwnerEmail').textContent=data?.ownerEmail||BACKUP_OWNER_EMAIL;
+    const backups=Array.isArray(data?.backups)?data.backups:[];
+    $('backupHistoryBody').innerHTML=backups.length?backups.map(b=>`<tr class="border-t border-slate-100 align-top"><td class="p-3">${esc(localDateTime(b.created_at))}</td><td class="p-3"><b>${esc(b.backup_code||'-')}</b><div class="text-[11px] text-slate-500">${esc(b.file_name||'-')}</div></td><td class="p-3">Core ${esc(b.app_version||'-')}<br>DB ${esc(b.db_version||'-')}</td><td class="p-3">${esc(b.scope||'-')}</td><td class="max-w-[300px] break-all p-3 font-mono text-[10px]">${esc(b.checksum_sha256||'-')}</td><td class="p-3 text-right">${esc(bytesLabel(b.file_size_bytes))}</td></tr>`).join(''):`<tr><td colspan="6" class="p-8 text-center text-slate-500">尚無備份紀錄</td></tr>`;
+    const migrations=Array.isArray(data?.migrations)?data.migrations:[];
+    $('migrationHistoryBody').innerHTML=migrations.length?migrations.map((m,i)=>`<tr class="border-t border-slate-100 align-top"><td class="p-3">${esc(localDateTime(m.applied_at))}</td><td class="p-3 font-bold">${esc(m.version||'-')}</td><td class="p-3"><b>${esc(m.migration_name||'-')}</b><div class="text-[10px] text-slate-500">${esc(m.change_type||'database')}</div></td><td class="p-3">${esc(m.description||'-')}</td><td class="p-3">${esc(m.backup_reference||'-')}</td><td class="p-3">${esc(m.verification_note||'-')}</td><td class="p-3 text-right"><button class="downloadMigrationSqlBtn rounded-lg bg-slate-100 px-3 py-1.5 font-bold" data-mi="${i}" type="button">下載SQL</button></td></tr>`).join(''):`<tr><td colspan="7" class="p-8 text-center text-slate-500">尚無Migration紀錄</td></tr>`;
+    document.querySelectorAll('.downloadMigrationSqlBtn').forEach(btn=>btn.addEventListener('click',()=>downloadMigrationSql(migrations[Number(btn.dataset.mi)])));
+    if(msg)msg.classList.add('hidden');
+  }catch(e){
+    if(msg){msg.textContent=`備份中心讀取失敗：${e.message}`;msg.className='rounded-lg bg-red-50 p-3 text-xs font-bold text-red-700';}
+  }
+}
+async function downloadMigrationSql(m){
+  if(!m||!isBackupOwner())return;
+  try{
+    const data=await api('/rest/v1/rpc/get_registered_migration_sql',{method:'POST',body:JSON.stringify({p_version:m.version,p_migration_name:m.migration_name})});
+    const safe=String(m.migration_name||'migration').replace(/[^a-zA-Z0-9._-]+/g,'_');
+    downloadTextFile(`${m.version}_${safe}.sql`,String(data?.sql||''),'application/sql;charset=utf-8');
+  }catch(e){alert(`Migration SQL下載失敗：${e.message}`);}
+}
+async function downloadPostgresBackup(){
+  if(!isBackupOwner())return alert('目前帳號沒有備份中心權限。');
+  const btn=$('downloadPostgresBackupBtn'),msg=$('backupActionMessage');
+  btn.disabled=true;btn.textContent='產生完整備份中…';
+  try{
+    const sql=await api('/rest/v1/rpc/export_application_postgresql_backup',{method:'POST',body:'{}'});
+    if(typeof sql!=='string'||sql.length<100)throw new Error('資料庫未回傳有效SQL備份內容。');
+    const stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}Z$/,'Z');
+    const filename=`aus_travel_postgresql_${stamp}_db-v6.1.0.sql`;
+    const checksum=await sha256Text(sql);
+    const size=new TextEncoder().encode(sql).byteLength;
+    const code=`PG-${stamp}`;
+    await api('/rest/v1/rpc/register_backup_snapshot',{method:'POST',body:JSON.stringify({p_backup_code:code,p_backup_type:'postgresql_logical',p_app_version:APP_VERSION,p_file_name:filename,p_checksum_sha256:checksum,p_file_size_bytes:size,p_scope:'public+app_private application schemas','p_note':'由V6.1.0備份／移轉中心建立'})});
+    downloadTextFile(filename,sql,'application/sql;charset=utf-8');
+    msg.textContent=`備份完成：${filename}｜${bytesLabel(size)}｜SHA-256 ${checksum}`;msg.className='rounded-lg bg-emerald-50 p-3 text-xs font-bold text-emerald-700';
+    await loadBackupCenter();
+  }catch(e){msg.textContent=`備份失敗：${e.message}`;msg.className='rounded-lg bg-red-50 p-3 text-xs font-bold text-red-700';}
+  finally{btn.disabled=false;btn.textContent='下載 PostgreSQL 完整備份 .sql';}
+}
+async function downloadAuthMapping(){
+  if(!isBackupOwner())return alert('目前帳號沒有備份中心權限。');
+  const btn=$('downloadAuthMappingBtn'),msg=$('backupActionMessage');
+  btn.disabled=true;btn.textContent='產生帳號對照中…';
+  try{
+    const data=await api('/rest/v1/rpc/export_auth_migration_mapping',{method:'POST',body:'{}'});
+    const stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}Z$/,'Z');
+    const filename=`aus_travel_auth_mapping_${stamp}.json`;
+    downloadTextFile(filename,JSON.stringify(data,null,2),'application/json;charset=utf-8');
+    msg.textContent=`Auth移轉對照已下載：${filename}。此檔不包含任何密碼或密碼Hash。`;msg.className='rounded-lg bg-emerald-50 p-3 text-xs font-bold text-emerald-700';
+  }catch(e){msg.textContent=`Auth移轉對照下載失敗：${e.message}`;msg.className='rounded-lg bg-red-50 p-3 text-xs font-bold text-red-700';}
+  finally{btn.disabled=false;btn.textContent='下載 Auth 帳號移轉對照 .json';}
+}
+$('refreshBackupCenterBtn')?.addEventListener('click',loadBackupCenter);
+$('downloadPostgresBackupBtn')?.addEventListener('click',downloadPostgresBackup);
+$('downloadAuthMappingBtn')?.addEventListener('click',downloadAuthMapping);
 
 async function adminUsersApi(payload, retryAuth=true) {
   if (currentRole !== 'admin') throw new Error('僅管理員可管理帳號。');
@@ -1516,7 +1634,7 @@ function editTourProduct(id){const p=tourProductById(id);if(!p)return;setTab('to
 $('tourCostForm').addEventListener('submit',async e=>{e.preventDefault();const id=$('tourProductEditId').value;const body={agent_id:$('tourProductAgent').value,product_name:$('tourProductName').value.trim(),category:$('tourProductCategory').value,adult_cost_aud:num($('tourAdultCost').value),child_cost_aud:num($('tourChildCost').value),infant_cost_aud:num($('tourInfantCost').value),note:$('tourProductNote').value.trim(),is_active:$('tourProductActive').checked,updated_by:currentUser.id,updated_at:new Date().toISOString()};try{if(id)await api(`/rest/v1/tour_products?id=eq.${id}`,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify(body)});else await api('/rest/v1/tour_products',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({...body,created_by:currentUser.id})});resetTourCostForm();await loadAll();}catch(err){alert(`儲存失敗：${err.message}`);}});
 $('resetTourCostBtn').addEventListener('click',resetTourCostForm);
 $('tourCostSearch').addEventListener('input',renderTourCostList);$('tourCostAgentFilter').addEventListener('change',renderTourCostList);
-$('addAgentBtn').addEventListener('click',async()=>{const name=prompt('新增代理名稱');if(!name?.trim())return;try{await api('/rest/v1/tour_agents',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({name:name.trim(),created_by:currentUser.id,updated_by:currentUser.id})});await loadAll();$('tourProductAgent').value=tourAgents.find(a=>a.name===name.trim())?.id||'';}catch(e){alert(`新增代理失敗：${e.message}`);}});
+$('addAgentBtn').addEventListener('click',async()=>{const name=prompt('新增代理名稱');if(!name?.trim())return;const clean=name.trim(),key=clean.toLocaleLowerCase();const existing=tourAgents.find(a=>String(a.name||'').trim().toLocaleLowerCase()===key);if(existing){$('tourProductAgent').value=existing.id;return alert(`代理「${existing.name}」已存在，已自動選取。`);}try{await api('/rest/v1/tour_agents',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({name:clean,created_by:currentUser.id,updated_by:currentUser.id})});await loadAll();const created=tourAgents.find(a=>String(a.name||'').trim().toLocaleLowerCase()===key);$('tourProductAgent').value=created?.id||'';}catch(e){if(/duplicate key|tour_agents_name_key/i.test(String(e.message||''))){await loadAll();const same=tourAgents.find(a=>String(a.name||'').trim().toLocaleLowerCase()===key);if(same)$('tourProductAgent').value=same.id;alert('此代理已存在，已重新載入代理名單。');}else alert(`新增代理失敗：${e.message}`);}});
 
 const reportDefs=[['401','401試算'],['receipts','收款明細'],['prepayment','預收報表'],['payable','應付報表'],['pnl','損益表'],['balance','資產負債表'],['cashflow','現金流量表']];
 function renderReportButtons(){ $('reportButtons').innerHTML=reportDefs.map(([k,n])=>`<button data-report="${k}" class="reportBtn h-[42px] shrink-0 whitespace-nowrap rounded-lg px-3 text-xs font-bold ${activeReport===k?'bg-blue-600 text-white':'bg-slate-100 text-slate-700'}">${n}</button>`).join(''); const isPrepayment=activeReport==='prepayment'; $('prepaymentModeFilterWrap').classList.toggle('hidden',!isPrepayment); $('prepaymentAgentFilterWrap').classList.toggle('hidden',!isPrepayment); document.querySelectorAll('.reportBtn').forEach(b=>b.addEventListener('click',()=>{activeReport=b.dataset.report;renderReportButtons();renderReport();})); }
