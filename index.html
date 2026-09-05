@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>澳洲旅遊訂單、司機名冊與出車系統 V6.1.3</title>
+<title>澳洲旅遊訂單、司機名冊與出車系統 V6.2.0</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -62,10 +62,10 @@
 <div class="mx-auto flex max-w-[1800px] flex-wrap items-center justify-between gap-3 px-4 py-3">
 <div>
 <div class="flex flex-wrap items-center gap-2">
-<h1 class="text-xl font-black" id="mainSystemTitle">澳洲旅遊訂單、司機名冊與出車系統 V6.1.3</h1>
+<h1 class="text-xl font-black" id="mainSystemTitle">澳洲旅遊訂單、司機名冊與出車系統 V6.2.0</h1>
 <button class="no-print rounded-lg bg-slate-100 px-2 py-1 text-[11px] font-bold text-slate-600 hover:bg-slate-200" id="editCompanyNameBtn" type="button" title="自訂左上角顯示公司名稱">✎ 公司名稱</button>
 </div>
-<p class="text-xs font-bold text-emerald-600" id="statusText">登入中...</p><p class="text-[10px] font-bold text-blue-600" id="versionText">Core V6.1.3｜DB 檢查中</p>
+<p class="text-xs font-bold text-emerald-600" id="statusText">登入中...</p><p class="text-[10px] font-bold text-blue-600" id="versionText">Core V6.2.0｜DB 檢查中</p>
 </div>
 <div class="flex flex-wrap items-center gap-2">
 
@@ -291,9 +291,16 @@
 <div><label class="field-label">油錢 AUD</label><input class="field" id="dispatchFuelCost" step="0.01" type="number" value="0"/></div>
 <div><label class="field-label">門票費用 AUD</label><input class="field" id="dispatchTicketCost" step="0.01" type="number" value="0"/></div>
 <div><label class="field-label">其他費用 AUD</label><input class="field" id="dispatchOtherCost" step="0.01" type="number" value="0"/></div>
-<div><label class="field-label">付款狀態</label><select class="field" id="dispatchPaymentStatus"><option value="unpaid">未付款</option><option value="paid">已付款</option></select></div>
-<div><label class="field-label">付款日期</label><input class="field" id="dispatchPaidDate" type="date"/></div>
-<div class="md:col-span-2"><label class="field-label">出車備註</label><input class="field" id="dispatchNote"/></div>
+<div class="md:col-span-3 rounded-xl border border-emerald-200 bg-emerald-50/40 p-3">
+  <div class="mb-2 flex flex-wrap items-center justify-between gap-2"><b class="text-sm text-emerald-900">各項成本付款狀態</b><span class="text-[11px] text-emerald-700">油錢、門票預設已付款，可取消；司機費用、其他費用手動勾選。</span></div>
+  <div class="grid gap-2 md:grid-cols-2">
+    <div class="rounded-lg border border-slate-200 bg-white p-2"><label class="flex items-center gap-2 text-xs font-bold"><input id="dispatchDriverPaid" type="checkbox"/> 司機費用已付款</label><input class="field mt-2" id="dispatchDriverPaidDate" type="date"/></div>
+    <div class="rounded-lg border border-slate-200 bg-white p-2"><label class="flex items-center gap-2 text-xs font-bold"><input id="dispatchFuelPaid" type="checkbox" checked/> 油錢已付款</label><input class="field mt-2" id="dispatchFuelPaidDate" type="date"/></div>
+    <div class="rounded-lg border border-slate-200 bg-white p-2"><label class="flex items-center gap-2 text-xs font-bold"><input id="dispatchTicketPaid" type="checkbox" checked/> 門票費用已付款</label><input class="field mt-2" id="dispatchTicketPaidDate" type="date"/></div>
+    <div class="rounded-lg border border-slate-200 bg-white p-2"><label class="flex items-center gap-2 text-xs font-bold"><input id="dispatchOtherPaid" type="checkbox"/> 其他費用已付款</label><input class="field mt-2" id="dispatchOtherPaidDate" type="date"/></div>
+  </div>
+</div>
+<div class="md:col-span-3"><label class="field-label">出車備註</label><input class="field" id="dispatchNote"/></div>
 </div>
 <div class="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-3">
 <div class="flex flex-wrap items-center justify-between gap-2"><b class="text-sm">多選旅遊訂單／門票</b><label class="flex items-center gap-2 text-xs"><input id="dispatchShowAll" type="checkbox"/> 顯示全部日期</label></div>
@@ -342,7 +349,7 @@
       <button class="rounded-lg bg-white px-4 py-2 text-xs font-bold text-amber-900 shadow-sm" id="refreshBackupCenterBtn" type="button">重新整理</button>
     </div>
     <div class="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4">
-      <div class="metric"><div class="text-xs text-slate-500">Core</div><div class="text-xl font-black" id="backupCoreVersion">V6.1.3</div></div>
+      <div class="metric"><div class="text-xs text-slate-500">Core</div><div class="text-xl font-black" id="backupCoreVersion">V6.2.0</div></div>
       <div class="metric"><div class="text-xs text-slate-500">DB</div><div class="text-xl font-black" id="backupDbVersion">讀取中</div></div>
       <div class="metric"><div class="text-xs text-slate-500">API</div><div class="text-xl font-black" id="backupApiVersion">讀取中</div></div>
       <div class="metric"><div class="text-xs text-slate-500">授權帳號</div><div class="break-all text-sm font-black" id="backupOwnerEmail">jacky0530@gmail.com</div></div>
@@ -441,8 +448,8 @@
 
 <script src="./config.js"></script>
 <script>
-const APP_VERSION = '6.1.3';
-// V6.1.3: 訂單列表「收款」改為開啟多幣別收款輸入區；備份檔名改讀實際DB版本。
+const APP_VERSION = '6.2.0';
+// V6.2.0: 出車成本分項付款、應付/資產負債/現金流報表同步、建議結案；保留V6.1.3多幣別收款輸入與DB版本備份命名。
 const CORE_API_VERSION = '6.1';
 const APP_CONFIG = window.APP_CONFIG || {};
 const SUPABASE_URL = String(APP_CONFIG.supabaseUrl || '').replace(/\/$/, '');
@@ -603,7 +610,7 @@ async function editDisplayCompanyName(){
   }catch(e){ alert(`公司名稱儲存失敗：${e.message}`); }
 }
 $('editCompanyNameBtn')?.addEventListener('click',editDisplayCompanyName);
-const REQUIRED_DB_VERSION = '6.1.2';
+const REQUIRED_DB_VERSION = '6.2.0';
 function versionParts(v){return String(v||'').split('.').map(x=>Number(x)||0);}
 function compareVersions(a,b){
   const av=versionParts(a),bv=versionParts(b),len=Math.max(av.length,bv.length,3);
@@ -1063,7 +1070,28 @@ function dispatchesForOrder(orderId){
   const ids=new Set(dispatchLinks.filter(l=>itemIds.has(l.order_item_id)).map(l=>l.dispatch_id));
   return allDispatches.filter(d=>ids.has(d.id));
 }
-function unpaidDispatchAudForOrder(orderId){ return dispatchesForOrder(orderId).filter(d=>d.payment_status!=='paid').reduce((s,d)=>s+num(d.total_cost_aud),0); }
+const dispatchCostDefs=[
+  ['driver','司機費用','driver_cost_aud','driver_paid','driver_paid_date'],
+  ['fuel','油錢','fuel_cost_aud','fuel_paid','fuel_paid_date'],
+  ['ticket','門票費用','ticket_cost_aud','ticket_paid','ticket_paid_date'],
+  ['other','其他費用','other_cost_aud','other_paid','other_paid_date']
+];
+function dispatchCostComponents(d){
+  return dispatchCostDefs.map(([key,label,amountKey,paidKey,dateKey])=>({
+    key,label,amount:num(d?.[amountKey]),paid:d?.[paidKey]===true,paidDate:d?.[dateKey]||''
+  }));
+}
+function dispatchUnpaidAud(d){return round2(dispatchCostComponents(d).filter(c=>c.amount>0&&!c.paid).reduce((s,c)=>s+c.amount,0));}
+function dispatchPaidAud(d){return round2(dispatchCostComponents(d).filter(c=>c.amount>0&&c.paid).reduce((s,c)=>s+c.amount,0));}
+function dispatchPaidAudInRange(d,start,end){return round2(dispatchCostComponents(d).filter(c=>c.amount>0&&c.paid&&dateInRange(c.paidDate,start,end)).reduce((s,c)=>s+c.amount,0));}
+function unpaidDispatchAudForOrder(orderId){ return round2(dispatchesForOrder(orderId).reduce((s,d)=>s+dispatchUnpaidAud(d),0)); }
+function latestServiceDate(orderId){return orderItemsFor(orderId).map(i=>i.service_date).filter(Boolean).sort().at(-1)||'';}
+function hasOrderAdjustmentException(o){return orderEvents.some(e=>e.order_id===o.id&&['refund','cancel_trip'].includes(e.action_type));}
+function shouldSuggestClose(o){
+  if(!o||o.order_status==='cancelled'||o.case_status==='closed'||arAud(o)>.009||hasOrderAdjustmentException(o))return false;
+  const last=latestServiceDate(o.id);
+  return !!last&&last<today();
+}
 
 function filteredOrders(){
   const search=$('orderSearch').value.trim().toLowerCase();
@@ -1096,7 +1124,7 @@ function renderOrderList(){
   $('metricSalesAud').textContent=moneyAud(rows.reduce((s,o)=>s+num(o.amount),0));
   $('metricReceived').textContent=moneyAud(rows.reduce((s,o)=>s+receivedAud(o),0));
   $('metricAr').textContent=moneyAud(rows.reduce((s,o)=>s+arAud(o),0));
-  $('metricAp').textContent=moneyAud(allDispatches.filter(d=>d.payment_status!=='paid').reduce((s,d)=>s+num(d.total_cost_aud),0));
+  $('metricAp').textContent=moneyAud(allDispatches.reduce((s,d)=>s+dispatchUnpaidAud(d),0));
   $('orderEmpty').classList.toggle('hidden',rows.length>0);
   $('orderListBody').innerHTML=rows.map(o=>{
     const cancelled=o.order_status==='cancelled';
@@ -1106,7 +1134,9 @@ function renderOrderList(){
     const dispatchHtml=dispatchRows.length?dispatchRows.map(d=>`<div class="mb-1 rounded bg-violet-50 px-2 py-1"><b>${esc(d.dispatch_number)}</b>｜${esc(driverName(d.driver_id)||'-')}<div class="text-[11px]">${esc(d.dispatch_date)}／${moneyAud(d.total_cost_aud)}</div></div>`).join(''):'<span class="text-slate-400">尚未安排</span>';
     const canReceive=!cancelled&&arAud(o)>.009;
     const canClose=!cancelled&&o.case_status!=='closed';
-    const quickStatusHtml=cancelled?'':`<div class="mt-2 flex flex-wrap gap-1">${canReceive?`<button data-receive="${esc(o.id)}" class="receiveBtn rounded bg-emerald-600 px-2 py-1 text-[11px] font-bold text-white hover:bg-emerald-700">收款</button>`:`<span class="rounded bg-emerald-50 px-2 py-1 text-[11px] font-bold text-emerald-700">已收清</span>`}${canClose?`<button data-close="${esc(o.id)}" class="closeBtn rounded bg-slate-700 px-2 py-1 text-[11px] font-bold text-white hover:bg-slate-800">結案</button>`:''}</div>`;
+    const suggestClose=canClose&&shouldSuggestClose(o);
+    const closeBtnHtml=canClose?`<button data-close="${esc(o.id)}" class="closeBtn rounded ${suggestClose?'bg-amber-500 hover:bg-amber-600':'bg-slate-700 hover:bg-slate-800'} px-2 py-1 text-[11px] font-bold text-white">${suggestClose?'建議結案':'結案'}</button>`:'';
+    const quickStatusHtml=cancelled?'':`<div class="mt-2 flex flex-wrap gap-1">${canReceive?`<button data-receive="${esc(o.id)}" class="receiveBtn rounded bg-emerald-600 px-2 py-1 text-[11px] font-bold text-white hover:bg-emerald-700">收款</button>`:`<span class="rounded bg-emerald-50 px-2 py-1 text-[11px] font-bold text-emerald-700">已收清</span>`}${suggestClose?`<span class="rounded bg-amber-50 px-2 py-1 text-[11px] font-bold text-amber-700">行程已過，可結案</span>`:''}${closeBtnHtml}</div>`;
     return `<tr class="border-b border-slate-100 align-top hover:bg-slate-50 ${cancelled?'opacity-60':''}">
       <td class="p-2 break-words"><b class="text-blue-700">${esc(o.order_number)}</b><div class="text-[11px] text-slate-500">${esc(o.external_order_number||'-')} ${o.agent_name?`／${esc(o.agent_name)}`:''}</div></td>
       <td class="p-2 break-words"><b>${esc(o.customer)}</b><div class="text-[11px] text-slate-500">${esc(o.contact_phone||'-')}／${esc(o.contact_email||'-')}</div></td>
@@ -1642,17 +1672,88 @@ $('resetDriverBtn').addEventListener('click',resetDriverForm);
 $('driverForm').addEventListener('submit',async e=>{e.preventDefault();const id=$('driverEditId').value;const body={name:$('driverName').value.trim(),phone:$('driverPhone').value.trim(),vehicle_plate:$('driverPlate').value.trim(),vehicle_type:$('driverVehicleType').value.trim(),capacity:num($('driverCapacity').value),note:$('driverNote').value.trim(),is_active:true,updated_by:currentUser.id};if(!body.name)return;try{if(id)await api(`/rest/v1/drivers?id=eq.${id}`,{method:'PATCH',headers:{Prefer:'return=representation'},body:JSON.stringify(body)});else await api('/rest/v1/drivers',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify({...body,created_by:currentUser.id})});resetDriverForm();await loadAll();}catch(e){alert(`司機儲存失敗：${e.message}`);}});
 function renderDriverList(){$('driverListBody').innerHTML=drivers.map(d=>`<tr class="border-t border-slate-100 ${d.is_active?'':'opacity-50'}"><td class="p-3 font-bold">${esc(d.name)}<div class="text-[11px] text-slate-500">${esc(d.note||'')}</div></td><td class="p-3">${esc(d.vehicle_plate||'-')}／${esc(d.vehicle_type||'-')}<div class="text-[11px]">${d.capacity?`${d.capacity}座`:''}</div></td><td class="p-3">${esc(d.phone||'-')}</td><td class="p-3">${d.is_active?'啟用':'停用'}</td><td class="p-3 text-right"><button data-driver-edit="${d.id}" class="rounded bg-blue-50 px-2 py-1 font-bold text-blue-700">編輯</button> <button data-driver-toggle="${d.id}" class="rounded bg-slate-100 px-2 py-1 font-bold">${d.is_active?'停用':'啟用'}</button></td></tr>`).join('');document.querySelectorAll('[data-driver-edit]').forEach(b=>b.addEventListener('click',()=>{const d=drivers.find(x=>x.id===b.dataset.driverEdit);$('driverEditId').value=d.id;$('driverName').value=d.name;$('driverPhone').value=d.phone;$('driverPlate').value=d.vehicle_plate;$('driverVehicleType').value=d.vehicle_type;$('driverCapacity').value=d.capacity;$('driverNote').value=d.note;$('saveDriverBtn').textContent='更新司機';window.scrollTo({top:0,behavior:'smooth'});}));document.querySelectorAll('[data-driver-toggle]').forEach(b=>b.addEventListener('click',async()=>{const d=drivers.find(x=>x.id===b.dataset.driverToggle);try{await api(`/rest/v1/drivers?id=eq.${d.id}`,{method:'PATCH',body:JSON.stringify({is_active:!d.is_active,updated_by:currentUser.id})});await loadAll();}catch(e){alert(e.message);}}));}
 
-function resetDispatch(){$('dispatchForm').reset();$('dispatchEditId').value='';$('dispatchHeading').textContent='新增出車單';$('dispatchDate').value=today();$('dispatchPaymentStatus').value='unpaid';selectedDispatchItemIds=new Set();refreshDriverOptions();renderDispatchItemChoices();calculateDispatchTotal();}
+function syncDispatchPaidDate(checkId,dateId){
+  const checked=$(checkId).checked;
+  const dateEl=$(dateId);
+  dateEl.disabled=!checked;
+  if(checked&&!dateEl.value)dateEl.value=$('dispatchDate').value||today();
+  if(!checked)dateEl.value='';
+}
+const dispatchPaidControls=[
+  ['dispatchDriverPaid','dispatchDriverPaidDate'],
+  ['dispatchFuelPaid','dispatchFuelPaidDate'],
+  ['dispatchTicketPaid','dispatchTicketPaidDate'],
+  ['dispatchOtherPaid','dispatchOtherPaidDate']
+];
+dispatchPaidControls.forEach(([checkId,dateId])=>{
+  $(checkId).addEventListener('change',()=>syncDispatchPaidDate(checkId,dateId));
+});
+function resetDispatch(){
+  $('dispatchForm').reset();
+  $('dispatchEditId').value='';
+  $('dispatchHeading').textContent='新增出車單';
+  $('dispatchDate').value=today();
+  $('dispatchDriverPaid').checked=false;
+  $('dispatchFuelPaid').checked=true;
+  $('dispatchTicketPaid').checked=true;
+  $('dispatchOtherPaid').checked=false;
+  dispatchPaidControls.forEach(([c,d])=>syncDispatchPaidDate(c,d));
+  selectedDispatchItemIds=new Set();
+  refreshDriverOptions();
+  renderDispatchItemChoices();
+  calculateDispatchTotal();
+}
 $('resetDispatchBtn').addEventListener('click',resetDispatch);
 function calculateDispatchTotal(){const aud=num($('dispatchDriverCost').value)+num($('dispatchFuelCost').value)+num($('dispatchTicketCost').value)+num($('dispatchOtherCost').value);$('dispatchTotalPreview').textContent=moneyAud(aud);}
 ['dispatchDriverCost','dispatchFuelCost','dispatchTicketCost','dispatchOtherCost'].forEach(id=>$(id).addEventListener('input',calculateDispatchTotal));
 $('dispatchDriverId').addEventListener('change',()=>{const d=drivers.find(x=>x.id===$('dispatchDriverId').value);if(d){$('dispatchVehiclePlate').value=d.vehicle_plate||'';$('dispatchVehicleType').value=d.vehicle_type||'';}});
-$('dispatchDate').addEventListener('change',renderDispatchItemChoices);$('dispatchShowAll').addEventListener('change',renderDispatchItemChoices);$('dispatchItemSearch').addEventListener('input',renderDispatchItemChoices);
+$('dispatchDate').addEventListener('change',()=>{dispatchPaidControls.forEach(([c,d])=>{if($(c).checked&&!$(d).value)$(d).value=$('dispatchDate').value||today();});renderDispatchItemChoices();});
+$('dispatchShowAll').addEventListener('change',renderDispatchItemChoices);$('dispatchItemSearch').addEventListener('input',renderDispatchItemChoices);
 function renderDispatchItemChoices(){if(!$('dispatchItemChoices'))return;const date=$('dispatchDate').value,showAll=$('dispatchShowAll').checked,search=$('dispatchItemSearch').value.trim().toLowerCase();const rows=allOrderItems.filter(i=>{const o=allOrders.find(x=>x.id===i.order_id);if(!o||o.order_status==='cancelled')return false;if(!showAll&&date&&i.service_date!==date)return false;const hay=[o.order_number,o.customer,i.trip_detail,i.category,i.ticket_info].join(' ').toLowerCase();return !search||hay.includes(search);});$('dispatchItemChoices').innerHTML=rows.length?rows.map(i=>{const o=allOrders.find(x=>x.id===i.order_id);const checked=selectedDispatchItemIds.has(i.id);const prior=dispatchLinks.filter(l=>l.order_item_id===i.id).map(l=>allDispatches.find(d=>d.id===l.dispatch_id)).filter(Boolean);return`<label class="flex cursor-pointer items-start gap-2 rounded-lg border p-2 ${checked?'border-violet-400 bg-violet-50':'border-slate-200'}"><input data-dispatch-item="${i.id}" type="checkbox" class="mt-1" ${checked?'checked':''}><span class="min-w-0"><b>${esc(i.service_date)}｜${esc(o.customer)}｜${esc(i.category)}</b>${prior.length?`<span class="ml-2 text-[10px] text-amber-700">已有：${prior.map(d=>esc(d.dispatch_number)).join('、')}</span>`:''}<div class="truncate text-[11px] text-slate-500">${esc(o.order_number)}｜${esc(i.trip_detail||i.ticket_info||'-')}｜${moneyAud(i.amount_aud)}</div></span></label>`;}).join(''):'<div class="p-4 text-center text-xs text-slate-500">此日期沒有可選的訂單／門票</div>';document.querySelectorAll('[data-dispatch-item]').forEach(c=>c.addEventListener('change',()=>{if(c.checked)selectedDispatchItemIds.add(c.dataset.dispatchItem);else selectedDispatchItemIds.delete(c.dataset.dispatchItem);renderDispatchItemChoices();}));}
-$('dispatchForm').addEventListener('submit',async e=>{e.preventDefault();if(!$('dispatchDriverId').value)return alert('請選擇司機。');if(!selectedDispatchItemIds.size)return alert('請至少選擇一筆訂單或門票明細。');const body={id:$('dispatchEditId').value||null,dispatch_date:$('dispatchDate').value,start_time:$('dispatchStartTime').value,driver_id:$('dispatchDriverId').value,vehicle_plate:$('dispatchVehiclePlate').value.trim(),vehicle_type:$('dispatchVehicleType').value.trim(),dispatch_cost_aud:0,driver_cost_aud:num($('dispatchDriverCost').value),fuel_cost_aud:num($('dispatchFuelCost').value),ticket_cost_aud:num($('dispatchTicketCost').value),other_cost_aud:num($('dispatchOtherCost').value),accounting_fx_twd_per_aud:23,payment_status:$('dispatchPaymentStatus').value,paid_date:$('dispatchPaidDate').value,note:$('dispatchNote').value.trim()};const btn=$('saveDispatchBtn');btn.disabled=true;btn.textContent='寫入中...';try{const r=await api('/rest/v1/rpc/save_dispatch_v2',{method:'POST',body:JSON.stringify({p_dispatch:body,p_order_item_ids:[...selectedDispatchItemIds]})});alert(`出車單已${r.updated?'更新':'建立'}：${r.dispatchNumber}`);resetDispatch();await loadAll();}catch(e){alert(`出車單儲存失敗：${e.message}`);}finally{btn.disabled=false;btn.textContent='儲存出車單';}});
+$('dispatchForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(!$('dispatchDriverId').value)return alert('請選擇司機。');
+  if(!selectedDispatchItemIds.size)return alert('請至少選擇一筆訂單或門票明細。');
+  const body={
+    id:$('dispatchEditId').value||null,dispatch_date:$('dispatchDate').value,start_time:$('dispatchStartTime').value,driver_id:$('dispatchDriverId').value,
+    vehicle_plate:$('dispatchVehiclePlate').value.trim(),vehicle_type:$('dispatchVehicleType').value.trim(),dispatch_cost_aud:0,
+    driver_cost_aud:num($('dispatchDriverCost').value),fuel_cost_aud:num($('dispatchFuelCost').value),ticket_cost_aud:num($('dispatchTicketCost').value),other_cost_aud:num($('dispatchOtherCost').value),
+    driver_paid:$('dispatchDriverPaid').checked,driver_paid_date:$('dispatchDriverPaidDate').value,
+    fuel_paid:$('dispatchFuelPaid').checked,fuel_paid_date:$('dispatchFuelPaidDate').value,
+    ticket_paid:$('dispatchTicketPaid').checked,ticket_paid_date:$('dispatchTicketPaidDate').value,
+    other_paid:$('dispatchOtherPaid').checked,other_paid_date:$('dispatchOtherPaidDate').value,
+    accounting_fx_twd_per_aud:23,note:$('dispatchNote').value.trim()
+  };
+  const btn=$('saveDispatchBtn');btn.disabled=true;btn.textContent='寫入中...';
+  try{
+    const r=await api('/rest/v1/rpc/save_dispatch_v2',{method:'POST',body:JSON.stringify({p_dispatch:body,p_order_item_ids:[...selectedDispatchItemIds]})});
+    alert(`出車單已${r.updated?'更新':'建立'}：${r.dispatchNumber}`);
+    resetDispatch();await loadAll();
+  }catch(e){alert(`出車單儲存失敗：${e.message}`);}
+  finally{btn.disabled=false;btn.textContent='儲存出車單';}
+});
 function dispatchItemsFor(id){return dispatchLinks.filter(l=>l.dispatch_id===id).map(l=>allOrderItems.find(i=>i.id===l.order_item_id)).filter(Boolean);}
-function renderDispatchList(){if(!$('dispatchListBody'))return;$('dispatchEmpty').classList.toggle('hidden',allDispatches.length>0);$('dispatchListBody').innerHTML=allDispatches.map(d=>{const items=dispatchItemsFor(d.id);return`<tr class="border-t border-slate-100 align-top"><td class="p-3 font-bold text-violet-700">${esc(d.dispatch_number)}</td><td class="p-3"><b>${esc(d.dispatch_date)} ${esc((d.start_time||'').slice(0,5))}</b><div class="text-[11px]">${esc(driverName(d.driver_id)||'-')}／${esc(d.vehicle_plate||'')}</div></td><td class="p-3">${items.map(i=>{const o=allOrders.find(x=>x.id===i.order_id);return`<div class="mb-1 rounded bg-slate-50 p-1.5"><b>${esc(o?.customer||'-')}</b>｜${esc(i.category)}<div class="text-[11px]">${esc(o?.order_number||'-')}｜${esc(i.trip_detail||i.ticket_info||'-')}</div></div>`;}).join('')}</td><td class="p-3 text-right"><b>${moneyAud(d.total_cost_aud)}</b><div class="text-[11px] text-slate-500">司機 ${moneyAud(d.driver_cost_aud)}／油錢 ${moneyAud(d.fuel_cost_aud)}／門票 ${moneyAud(d.ticket_cost_aud)}／其他 ${moneyAud(d.other_cost_aud)}</div></td><td class="p-3">${d.payment_status==='paid'?'已付款':'未付款'}<div class="text-[11px]">${esc(d.paid_date||'')}</div></td><td class="p-3">${esc(d.note||'')}</td><td class="p-3 text-right"><button data-dispatch-edit="${d.id}" class="rounded bg-blue-50 px-2 py-1 font-bold text-blue-700">編輯</button> <button data-dispatch-delete="${d.id}" class="rounded bg-red-50 px-2 py-1 font-bold text-red-700">刪除</button></td></tr>`;}).join('');document.querySelectorAll('[data-dispatch-edit]').forEach(b=>b.addEventListener('click',()=>editDispatch(b.dataset.dispatchEdit)));document.querySelectorAll('[data-dispatch-delete]').forEach(b=>b.addEventListener('click',async()=>{if(!confirm('刪除此出車單？'))return;try{await api(`/rest/v1/dispatches?id=eq.${b.dataset.dispatchDelete}`,{method:'DELETE'});await loadAll();}catch(e){alert(e.message);}}));}
-function editDispatch(id){const d=allDispatches.find(x=>x.id===id);if(!d)return;setTab('dispatch');$('dispatchEditId').value=d.id;$('dispatchHeading').textContent=`編輯 ${d.dispatch_number}`;$('dispatchDate').value=d.dispatch_date;$('dispatchStartTime').value=(d.start_time||'').slice(0,5);$('dispatchDriverId').value=d.driver_id;$('dispatchVehiclePlate').value=d.vehicle_plate;$('dispatchVehicleType').value=d.vehicle_type;$('dispatchDriverCost').value=d.driver_cost_aud;$('dispatchFuelCost').value=d.fuel_cost_aud;$('dispatchTicketCost').value=d.ticket_cost_aud||0;$('dispatchOtherCost').value=d.other_cost_aud;$('dispatchPaymentStatus').value=d.payment_status;$('dispatchPaidDate').value=d.paid_date||'';$('dispatchNote').value=d.note;selectedDispatchItemIds=new Set(dispatchLinks.filter(l=>l.dispatch_id===id).map(l=>l.order_item_id));renderDispatchItemChoices();calculateDispatchTotal();window.scrollTo({top:0,behavior:'smooth'});}
+function dispatchPaymentHtml(d){
+  const rows=dispatchCostComponents(d).filter(c=>c.amount>0);
+  if(!rows.length)return '<span class="text-slate-400">無成本</span>';
+  return rows.map(c=>`<div class="mb-1 flex items-center justify-between gap-2 rounded px-2 py-1 ${c.paid?'bg-emerald-50 text-emerald-700':'bg-red-50 text-red-700'}"><span>${esc(c.label)} ${moneyAud(c.amount)}</span><b>${c.paid?'已付':'未付'}</b>${c.paid&&c.paidDate?`<span class="text-[10px]">${esc(c.paidDate)}</span>`:''}</div>`).join('');
+}
+function renderDispatchList(){if(!$('dispatchListBody'))return;$('dispatchEmpty').classList.toggle('hidden',allDispatches.length>0);$('dispatchListBody').innerHTML=allDispatches.map(d=>{const items=dispatchItemsFor(d.id);return`<tr class="border-t border-slate-100 align-top"><td class="p-3 font-bold text-violet-700">${esc(d.dispatch_number)}</td><td class="p-3"><b>${esc(d.dispatch_date)} ${esc((d.start_time||'').slice(0,5))}</b><div class="text-[11px]">${esc(driverName(d.driver_id)||'-')}／${esc(d.vehicle_plate||'')}</div></td><td class="p-3">${items.map(i=>{const o=allOrders.find(x=>x.id===i.order_id);return`<div class="mb-1 rounded bg-slate-50 p-1.5"><b>${esc(o?.customer||'-')}</b>｜${esc(i.category)}<div class="text-[11px]">${esc(o?.order_number||'-')}｜${esc(i.trip_detail||i.ticket_info||'-')}</div></div>`;}).join('')}</td><td class="p-3 text-right"><b>${moneyAud(d.total_cost_aud)}</b><div class="text-[11px] text-slate-500">司機 ${moneyAud(d.driver_cost_aud)}／油錢 ${moneyAud(d.fuel_cost_aud)}／門票 ${moneyAud(d.ticket_cost_aud)}／其他 ${moneyAud(d.other_cost_aud)}</div></td><td class="p-3">${dispatchPaymentHtml(d)}<div class="mt-1 text-[10px] font-bold text-slate-500">已付 ${moneyAud(dispatchPaidAud(d))}／未付 ${moneyAud(dispatchUnpaidAud(d))}</div></td><td class="p-3">${esc(d.note||'')}</td><td class="p-3 text-right"><button data-dispatch-edit="${d.id}" class="rounded bg-blue-50 px-2 py-1 font-bold text-blue-700">編輯</button> <button data-dispatch-delete="${d.id}" class="rounded bg-red-50 px-2 py-1 font-bold text-red-700">刪除</button></td></tr>`;}).join('');document.querySelectorAll('[data-dispatch-edit]').forEach(b=>b.addEventListener('click',()=>editDispatch(b.dataset.dispatchEdit)));document.querySelectorAll('[data-dispatch-delete]').forEach(b=>b.addEventListener('click',async()=>{if(!confirm('刪除此出車單？'))return;try{await api(`/rest/v1/dispatches?id=eq.${b.dataset.dispatchDelete}`,{method:'DELETE'});await loadAll();}catch(e){alert(e.message);}}));}
+function editDispatch(id){
+  const d=allDispatches.find(x=>x.id===id);if(!d)return;
+  setTab('dispatch');
+  $('dispatchEditId').value=d.id;$('dispatchHeading').textContent=`編輯 ${d.dispatch_number}`;$('dispatchDate').value=d.dispatch_date;$('dispatchStartTime').value=(d.start_time||'').slice(0,5);
+  $('dispatchDriverId').value=d.driver_id;$('dispatchVehiclePlate').value=d.vehicle_plate;$('dispatchVehicleType').value=d.vehicle_type;
+  $('dispatchDriverCost').value=d.driver_cost_aud;$('dispatchFuelCost').value=d.fuel_cost_aud;$('dispatchTicketCost').value=d.ticket_cost_aud||0;$('dispatchOtherCost').value=d.other_cost_aud;
+  $('dispatchDriverPaid').checked=d.driver_paid===true;$('dispatchDriverPaidDate').value=d.driver_paid_date||'';
+  $('dispatchFuelPaid').checked=d.fuel_paid!==false;$('dispatchFuelPaidDate').value=d.fuel_paid_date||'';
+  $('dispatchTicketPaid').checked=d.ticket_paid!==false;$('dispatchTicketPaidDate').value=d.ticket_paid_date||'';
+  $('dispatchOtherPaid').checked=d.other_paid===true;$('dispatchOtherPaidDate').value=d.other_paid_date||'';
+  dispatchPaidControls.forEach(([c,dateId])=>syncDispatchPaidDate(c,dateId));
+  $('dispatchNote').value=d.note;
+  selectedDispatchItemIds=new Set(dispatchLinks.filter(l=>l.dispatch_id===id).map(l=>l.order_item_id));
+  renderDispatchItemChoices();calculateDispatchTotal();window.scrollTo({top:0,behavior:'smooth'});
+}
 
 
 function renderTourCostOptions(){
@@ -1831,10 +1932,16 @@ function renderPrepayment(start,end){
 }
 
 function renderPayable(start,end){
-  const dispatchRows=allDispatches.filter(d=>d.payment_status!=='paid'&&(!end||d.dispatch_date<=end)).map(d=>({type:'出車',ref:d.dispatch_number,supplier:driverName(d.driver_id)||'-',date:d.dispatch_date,detail:`司機 ${moneyAud(d.driver_cost_aud)}／油錢 ${moneyAud(d.fuel_cost_aud)}／門票 ${moneyAud(d.ticket_cost_aud)}／其他 ${moneyAud(d.other_cost_aud)}`,amount:num(d.total_cost_aud)}));
+  const allDispatchCostRows=allDispatches.flatMap(d=>dispatchCostComponents(d).filter(c=>c.amount>0).map(c=>({
+    type:`出車-${c.label}`,ref:d.dispatch_number,supplier:c.key==='driver'?(driverName(d.driver_id)||'-'):(c.label),
+    date:d.dispatch_date,detail:`${c.label} ${moneyAud(c.amount)}`,amount:c.amount,paid:c.paid,paidDate:c.paidDate||''
+  }))).filter(r=>!end||r.date<=end);
+  const dispatchRows=allDispatchCostRows.filter(r=>!r.paid);
+  const paidDispatchRows=allDispatchCostRows.filter(r=>r.paid);
   const tourRows=allOrderItems.filter(i=>i.cost_payment_status!=='paid'&&num(i.actual_cost_aud)>0&&(!end||i.service_date<=end)).map(i=>{const o=allOrders.find(x=>x.id===i.order_id)||{};return {type:'旅遊項目',ref:o.order_number||i.order_id,supplier:tourAgentName(i.cost_agent_id)||o.agent_name||'-',date:i.service_date,detail:i.trip_detail||tourProductById(i.cost_product_id)?.product_name||'-',amount:num(i.actual_cost_aud)};});
   const rows=[...dispatchRows,...tourRows].sort((a,b)=>a.date.localeCompare(b.date));
   const total=rows.reduce((s,r)=>s+r.amount,0),overdue=rows.filter(r=>r.date<today()).length;
+  const dispatchPaidTotal=paidDispatchRows.reduce((s,r)=>s+r.amount,0);
 
   const supplierMap=new Map();
   rows.forEach(r=>{
@@ -1859,11 +1966,20 @@ function renderPayable(start,end){
     ['類型','單號','供應商／代理','日期','明細','未付餘額 AUD'],
     rows.map(r=>[esc(r.type),esc(r.ref),esc(r.supplier),esc(r.date),esc(r.detail),`<b class="text-red-700">${moneyAud(r.amount)}</b>`])
   );
+  const dispatchStatusTable=simpleTable(
+    ['出車單','日期','成本項目','金額 AUD','付款狀態','付款日期'],
+    allDispatchCostRows.sort((a,b)=>b.date.localeCompare(a.date)).map(r=>[
+      esc(r.ref),esc(r.date),esc(r.detail),moneyAud(r.amount),
+      r.paid?'<b class="text-emerald-700">已付款</b>':'<b class="text-red-700">未付款</b>',
+      esc(r.paidDate||'-')
+    ])
+  );
 
-  return reportTitle('應付帳款報表（AUD）',`截至 ${end||'目前'}；包含出車成本與代理／一日遊項目成本`) +
-    summaryCards([['應付總額',moneyAud(total),'text-red-700'],['未付項目',rows.length,'text-blue-700'],['代理／供應商數',supplierGroups.length,'text-violet-700'],['逾期筆數',overdue,'text-amber-700']]) +
+  return reportTitle('應付帳款報表（AUD）',`截至 ${end||'目前'}；出車成本依司機／油錢／門票／其他四項分別追蹤付款狀態`) +
+    summaryCards([['應付總額',moneyAud(total),'text-red-700'],['未付項目',rows.length,'text-blue-700'],['出車已付款',moneyAud(dispatchPaidTotal),'text-emerald-700'],['代理／供應商數',supplierGroups.length,'text-violet-700'],['逾期筆數',overdue,'text-amber-700']]) +
     `<h3 class="mb-2 font-black">依代理／供應商應付彙總</h3>${supplierTable}`+
-    `<h3 class="mb-2 mt-6 font-black">未付明細</h3>${detailTable}`;
+    `<h3 class="mb-2 mt-6 font-black">未付明細</h3>${detailTable}`+
+    `<h3 class="mb-2 mt-6 font-black">出車成本付款明細</h3>${dispatchStatusTable}`;
 }
 
 function renderPnl(start,end){
@@ -1875,14 +1991,14 @@ function cumulativeManual(end,type){return financeEntries.filter(e=>(!end||e.ent
 function renderBalance(_start,end){
   const openingCash=cumulativeManual(end,'opening_cash')+cumulativeManual(end,'opening_bank');
   const receipts=orderReceipts.filter(r=>!end||r.receipt_date<=end).reduce((s,r)=>s+num(r.amount_aud),0);
-  const dispatchPaid=allDispatches.filter(d=>d.payment_status==='paid'&&(!end||d.paid_date<=end)).reduce((s,d)=>s+num(d.total_cost_aud),0);
+  const dispatchPaid=allDispatches.reduce((s,d)=>s+dispatchPaidAudInRange(d,'',end),0);
   const tourPaid=allOrderItems.filter(i=>i.cost_payment_status==='paid'&&(!end||i.cost_paid_date<=end)).reduce((s,i)=>s+num(i.actual_cost_aud),0);
   const refunds=orderEvents.filter(e=>e.action_type==='refund'&&(!end||e.action_date<=end)).reduce((s,e)=>s+num(e.amount),0);
   const manualCash=financeEntries.filter(e=>(!end||e.entry_date<=end)&&!['opening_cash','opening_bank'].includes(e.entry_type)).reduce((s,e)=>s+(e.direction==='inflow'?financeAud(e):e.direction==='outflow'?-financeAud(e):0),0);
   const cash=openingCash+receipts-dispatchPaid-tourPaid-refunds+manualCash;
   const ar=allOrders.filter(o=>o.order_status!=='cancelled'&&(!end||(o.order_date||o.departure_time)<=end)).reduce((s,o)=>s+arAud(o),0);
   const otherAssets=cumulativeManual(end,'opening_other_asset')+cumulativeManual(end,'asset_purchase')-cumulativeManual(end,'asset_sale');
-  const dispatchAp=allDispatches.filter(d=>d.payment_status!=='paid'&&(!end||d.dispatch_date<=end)).reduce((s,d)=>s+num(d.total_cost_aud),0);
+  const dispatchAp=allDispatches.filter(d=>!end||d.dispatch_date<=end).reduce((s,d)=>s+dispatchUnpaidAud(d),0);
   const tourAp=allOrderItems.filter(i=>i.cost_payment_status!=='paid'&&num(i.actual_cost_aud)>0&&(!end||i.service_date<=end)).reduce((s,i)=>s+num(i.actual_cost_aud),0);
   const ap=dispatchAp+tourAp;
   const advances=orderReceipts.filter(r=>{const o=allOrders.find(x=>x.id===r.order_id);const first=firstServiceDate(r.order_id);return o&&o.order_status!=='cancelled'&&(!end||r.receipt_date<=end)&&first&&(!end||first>end)&&r.receipt_date<first;}).reduce((s,r)=>s+num(r.amount_aud),0);
@@ -1897,14 +2013,31 @@ function renderBalance(_start,end){
 
 function renderCashflow(start,end){
   const customer=orderReceipts.filter(r=>dateInRange(r.receipt_date,start,end)).reduce((s,r)=>s+num(r.amount_aud),0);
-  const dispatchPaid=allDispatches.filter(d=>d.payment_status==='paid'&&dateInRange(d.paid_date,start,end)).reduce((s,d)=>s+num(d.total_cost_aud),0);
+  const paidByType={driver:0,fuel:0,ticket:0,other:0};
+  allDispatches.forEach(d=>dispatchCostComponents(d).forEach(c=>{if(c.amount>0&&c.paid&&dateInRange(c.paidDate,start,end))paidByType[c.key]+=c.amount;}));
+  const dispatchPaid=round2(Object.values(paidByType).reduce((s,v)=>s+v,0));
   const tourPaid=allOrderItems.filter(i=>i.cost_payment_status==='paid'&&dateInRange(i.cost_paid_date,start,end)).reduce((s,i)=>s+num(i.actual_cost_aud),0);
   const refunds=orderEvents.filter(e=>e.action_type==='refund'&&dateInRange(e.action_date,start,end)).reduce((s,e)=>s+num(e.amount),0);
   const entries=financeEntries.filter(e=>dateInRange(e.entry_date,start,end));
   const section=(sec)=>entries.filter(e=>e.cash_flow_section===sec).reduce((s,e)=>s+(e.direction==='inflow'?financeAud(e):e.direction==='outflow'?-financeAud(e):0),0);
   const operating=customer-dispatchPaid-tourPaid-refunds+section('operating'), investing=section('investing'), financing=section('financing'), net=operating+investing+financing;
-  currentReportRows=[['營業活動','客戶收款',customer],['營業活動','旅遊項目成本付款',-tourPaid],['營業活動','出車成本付款',-dispatchPaid],['營業活動','退款',-refunds],['營業活動','其他營業現金流',section('operating')],['投資活動','淨現金流',investing],['籌資活動','淨現金流',financing],['合計','淨現金增減',net]];
-  return reportTitle('現金流量表（AUD直接法）',`${start||'起始'} ～ ${end||'目前'}，以實際收付款日計算`) + summaryCards([['營業活動',moneyAud(operating),operating>=0?'text-emerald-700':'text-red-700'],['投資活動',moneyAud(investing),investing>=0?'text-emerald-700':'text-red-700'],['籌資活動',moneyAud(financing),financing>=0?'text-emerald-700':'text-red-700'],['現金淨增減',moneyAud(net),net>=0?'text-blue-700':'text-red-700']]) + simpleTable(['現金流量項目','流入／（流出）AUD'],[['客戶收款',moneyAud(customer)],['旅遊項目成本付款',moneyAud(-tourPaid)],['出車成本付款',moneyAud(-dispatchPaid)],['退款',moneyAud(-refunds)],['其他營業活動',moneyAud(section('operating'))],['營業活動淨額',`<b>${moneyAud(operating)}</b>`],['投資活動淨額',moneyAud(investing)],['籌資活動淨額',moneyAud(financing)],['本期現金淨增減',`<b>${moneyAud(net)}</b>`]]);
+  currentReportRows=[
+    ['營業活動','客戶收款',customer],['營業活動','旅遊項目成本付款',-tourPaid],
+    ['營業活動','司機費用付款',-paidByType.driver],['營業活動','油錢付款',-paidByType.fuel],
+    ['營業活動','門票費用付款',-paidByType.ticket],['營業活動','其他出車費用付款',-paidByType.other],
+    ['營業活動','退款',-refunds],['營業活動','其他營業現金流',section('operating')],
+    ['投資活動','淨現金流',investing],['籌資活動','淨現金流',financing],['合計','淨現金增減',net]
+  ];
+  return reportTitle('現金流量表（AUD直接法）',`${start||'起始'} ～ ${end||'目前'}，出車成本依各項實際付款日期計算`) +
+    summaryCards([['營業活動',moneyAud(operating),operating>=0?'text-emerald-700':'text-red-700'],['投資活動',moneyAud(investing),investing>=0?'text-emerald-700':'text-red-700'],['籌資活動',moneyAud(financing),financing>=0?'text-emerald-700':'text-red-700'],['現金淨增減',moneyAud(net),net>=0?'text-blue-700':'text-red-700']]) +
+    simpleTable(['現金流量項目','流入／（流出）AUD'],[
+      ['客戶收款',moneyAud(customer)],['旅遊項目成本付款',moneyAud(-tourPaid)],
+      ['司機費用付款',moneyAud(-paidByType.driver)],['油錢付款',moneyAud(-paidByType.fuel)],
+      ['門票費用付款',moneyAud(-paidByType.ticket)],['其他出車費用付款',moneyAud(-paidByType.other)],
+      ['退款',moneyAud(-refunds)],['其他營業活動',moneyAud(section('operating'))],
+      ['營業活動淨額',`<b>${moneyAud(operating)}</b>`],['投資活動淨額',moneyAud(investing)],
+      ['籌資活動淨額',moneyAud(financing)],['本期現金淨增減',`<b>${moneyAud(net)}</b>`]
+    ]);
 }
 
 function renderReport(){ if(!$('reportOutput'))return; const {start,end}=reportRange(); let html=''; if(activeReport==='401')html=render401(start,end); if(activeReport==='receipts')html=renderReceipts(start,end); if(activeReport==='prepayment')html=renderPrepayment(start,end); if(activeReport==='payable')html=renderPayable(start,end); if(activeReport==='pnl')html=renderPnl(start,end); if(activeReport==='balance')html=renderBalance(start,end); if(activeReport==='cashflow')html=renderCashflow(start,end); $('reportOutput').innerHTML=html; }
