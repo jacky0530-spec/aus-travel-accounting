@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>澳洲旅遊訂單、司機名冊與出車系統 V6.1.0</title>
+<title>澳洲旅遊訂單、司機名冊與出車系統 V6.1.3</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -62,10 +62,10 @@
 <div class="mx-auto flex max-w-[1800px] flex-wrap items-center justify-between gap-3 px-4 py-3">
 <div>
 <div class="flex flex-wrap items-center gap-2">
-<h1 class="text-xl font-black" id="mainSystemTitle">澳洲旅遊訂單、司機名冊與出車系統 V6.1.0</h1>
+<h1 class="text-xl font-black" id="mainSystemTitle">澳洲旅遊訂單、司機名冊與出車系統 V6.1.3</h1>
 <button class="no-print rounded-lg bg-slate-100 px-2 py-1 text-[11px] font-bold text-slate-600 hover:bg-slate-200" id="editCompanyNameBtn" type="button" title="自訂左上角顯示公司名稱">✎ 公司名稱</button>
 </div>
-<p class="text-xs font-bold text-emerald-600" id="statusText">登入中...</p><p class="text-[10px] font-bold text-blue-600" id="versionText">Core V6.1.0｜DB 檢查中</p>
+<p class="text-xs font-bold text-emerald-600" id="statusText">登入中...</p><p class="text-[10px] font-bold text-blue-600" id="versionText">Core V6.1.3｜DB 檢查中</p>
 </div>
 <div class="flex flex-wrap items-center gap-2">
 
@@ -149,7 +149,7 @@
 <div><label class="field-label">買受人名稱</label><input class="field" id="buyerName"/></div>
 </div>
 </details>
-<details class="rounded-xl border border-slate-200 p-3" open>
+<details class="rounded-xl border border-slate-200 p-3" id="receiptDetails" open>
 <summary class="section-title"><span>④ 多幣別收款明細</span><span class="text-xs text-slate-400">可分次收AUD／TWD／CNY</span></summary>
 <div class="mt-3 space-y-3">
 <div class="flex items-center justify-between"><div class="text-xs text-slate-500">每筆收款分別輸入日期、幣別、原幣金額與匯率。</div><button class="rounded-lg bg-emerald-600 px-3 py-2 text-xs font-bold text-white" id="addReceiptBtn" type="button">＋新增收款</button></div>
@@ -342,7 +342,7 @@
       <button class="rounded-lg bg-white px-4 py-2 text-xs font-bold text-amber-900 shadow-sm" id="refreshBackupCenterBtn" type="button">重新整理</button>
     </div>
     <div class="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4">
-      <div class="metric"><div class="text-xs text-slate-500">Core</div><div class="text-xl font-black" id="backupCoreVersion">V6.1.0</div></div>
+      <div class="metric"><div class="text-xs text-slate-500">Core</div><div class="text-xl font-black" id="backupCoreVersion">V6.1.3</div></div>
       <div class="metric"><div class="text-xs text-slate-500">DB</div><div class="text-xl font-black" id="backupDbVersion">讀取中</div></div>
       <div class="metric"><div class="text-xs text-slate-500">API</div><div class="text-xl font-black" id="backupApiVersion">讀取中</div></div>
       <div class="metric"><div class="text-xs text-slate-500">授權帳號</div><div class="break-all text-sm font-black" id="backupOwnerEmail">jacky0530@gmail.com</div></div>
@@ -441,7 +441,8 @@
 
 <script src="./config.js"></script>
 <script>
-const APP_VERSION = '6.1.0';
+const APP_VERSION = '6.1.3';
+// V6.1.3: 訂單列表「收款」改為開啟多幣別收款輸入區；備份檔名改讀實際DB版本。
 const CORE_API_VERSION = '6.1';
 const APP_CONFIG = window.APP_CONFIG || {};
 const SUPABASE_URL = String(APP_CONFIG.supabaseUrl || '').replace(/\/$/, '');
@@ -602,10 +603,16 @@ async function editDisplayCompanyName(){
   }catch(e){ alert(`公司名稱儲存失敗：${e.message}`); }
 }
 $('editCompanyNameBtn')?.addEventListener('click',editDisplayCompanyName);
+const REQUIRED_DB_VERSION = '6.1.2';
 function versionParts(v){return String(v||'').split('.').map(x=>Number(x)||0);}
+function compareVersions(a,b){
+  const av=versionParts(a),bv=versionParts(b),len=Math.max(av.length,bv.length,3);
+  for(let i=0;i<len;i++){const d=(av[i]||0)-(bv[i]||0);if(d)return d>0?1:-1;}
+  return 0;
+}
 function isSchemaCompatible(dbVersion){
-  const [a,b]=versionParts(dbVersion), [ea,eb]=versionParts(APP_VERSION);
-  return a===ea && b>=eb;
+  const [dbMajor]=versionParts(dbVersion),[requiredMajor]=versionParts(REQUIRED_DB_VERSION);
+  return dbMajor===requiredMajor && compareVersions(dbVersion,REQUIRED_DB_VERSION)>=0;
 }
 async function checkSchemaVersion(){
   let info;
@@ -898,14 +905,16 @@ async function downloadPostgresBackup(){
   const btn=$('downloadPostgresBackupBtn'),msg=$('backupActionMessage');
   btn.disabled=true;btn.textContent='產生完整備份中…';
   try{
+    const schemaInfo=await api('/rest/v1/rpc/get_app_schema_version',{method:'POST',body:'{}'});
+    const dbVersion=String(schemaInfo?.version||backupCenterOverview?.schemaVersion?.version||'unknown').replace(/[^0-9A-Za-z._-]+/g,'_');
     const sql=await api('/rest/v1/rpc/export_application_postgresql_backup',{method:'POST',body:'{}'});
     if(typeof sql!=='string'||sql.length<100)throw new Error('資料庫未回傳有效SQL備份內容。');
     const stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}Z$/,'Z');
-    const filename=`aus_travel_postgresql_${stamp}_db-v6.1.0.sql`;
+    const filename=`aus_travel_postgresql_${stamp}_db-v${dbVersion}.sql`;
     const checksum=await sha256Text(sql);
     const size=new TextEncoder().encode(sql).byteLength;
     const code=`PG-${stamp}`;
-    await api('/rest/v1/rpc/register_backup_snapshot',{method:'POST',body:JSON.stringify({p_backup_code:code,p_backup_type:'postgresql_logical',p_app_version:APP_VERSION,p_file_name:filename,p_checksum_sha256:checksum,p_file_size_bytes:size,p_scope:'public+app_private application schemas','p_note':'由V6.1.0備份／移轉中心建立'})});
+    await api('/rest/v1/rpc/register_backup_snapshot',{method:'POST',body:JSON.stringify({p_backup_code:code,p_backup_type:'postgresql_logical',p_app_version:APP_VERSION,p_file_name:filename,p_checksum_sha256:checksum,p_file_size_bytes:size,p_scope:'public+app_private application schemas','p_note':`由Core V${APP_VERSION}備份／移轉中心建立；DB V${dbVersion}`})});
     downloadTextFile(filename,sql,'application/sql;charset=utf-8');
     msg.textContent=`備份完成：${filename}｜${bytesLabel(size)}｜SHA-256 ${checksum}`;msg.className='rounded-lg bg-emerald-50 p-3 text-xs font-bold text-emerald-700';
     await loadBackupCenter();
@@ -1270,7 +1279,7 @@ $('agentName').addEventListener('change',()=>{if(syncBlankItemCostAgentsFromOrde
 $('agentName').addEventListener('blur',()=>{if(syncBlankItemCostAgentsFromOrder(true))renderOrderItems();});
 
 function resetOrder(){
-  $('orderForm').reset(); receipts=[newReceipt()]; $('editingId').value=''; $('orderNumber').value='儲存時自動產生'; $('formHeading').textContent='新增訂單'; $('orderStatusDisplay').value='有效';
+  $('orderForm').reset(); receipts=[newReceipt()]; $('editingId').value=''; $('orderNumber').value='儲存時自動產生'; $('formHeading').textContent='新增訂單'; $('orderStatusDisplay').value='有效'; if($('saveOrderBtn'))$('saveOrderBtn').textContent='儲存訂單';
   $('orderDate').value=today(); $('pax').value=1; $('currency').value='AUD'; $('fxRate').value=23; $('discountAud').value=0; accountingAmountManual=false; $('taxInclusive').value='true'; $('salesTaxType').value='unclassified'; $('receiptType').value='unpaid'; $('paymentCurrency').value='AUD'; $('paymentFxToAud').value=1; $('costTaxType').value='unclassified'; $('caseStatus').value='open'; $('rawOrderText').value=''; $('parseMessage').classList.add('hidden'); $('revenueRecognitionDate').value=today(); $('receivableDueDate').value=today(); $('payableDueDate').value=today(); renderReceiptRows();
   orderItems=[newOrderItem({service_date:today()})]; renderOrderItems(); calculateFinancials();
 }
@@ -1436,16 +1445,45 @@ function editOrder(id){
   receipts=receiptsForOrder(o.id).map(newReceipt);if(!receipts.length)receipts=[newReceipt()];renderReceiptRows();const existing=orderItemsFor(o.id);orderItems=(existing.length?existing:[{category:o.category,service_date:o.departure_time,service_time:o.service_time,trip_detail:o.note,pax:o.pax,unit_price_aud:o.unit_price,amount_aud:o.amount,pickup_location:o.pickup_location,pickup_address:o.pickup_address,dropoff_address:o.dropoff_address,ticket_info:o.flight_info}]).map(newOrderItem);syncBlankItemCostAgentsFromOrder(true);renderOrderItems();calculateFinancials();window.scrollTo({top:0,behavior:'smooth'});
 }
 window.editOrder=editOrder;
-async function quickReceiveOrder(id){
+function quickReceiveOrder(id){
   const o=allOrders.find(x=>x.id===id);if(!o)return;
   if(o.order_status==='cancelled')return alert('已取消訂單不能收款。');
-  const due=arAud(o);if(due<=.009)return alert('此訂單已收清。');
-  if(!confirm(`確認將 ${o.order_number} 尚欠 ${moneyAud(due)} 標記為今天全額收款？\n系統會保留原收款幣別與匯率。`))return;
-  try{
-    const result=await api('/rest/v1/rpc/quick_receive_order',{method:'POST',body:JSON.stringify({p_order_id:id,p_receipt_date:today()})});
-    alert(`收款完成：${moneyAud(result.receivedAud)}（${result.receiptDate}）`);
-    await loadAll();
-  }catch(e){alert(`收款失敗：${e.message}`);}
+  const due=round2(arAud(o));if(due<=.009)return alert('此訂單已收清。');
+
+  // 載入完整訂單，保留既有收款，再新增一筆可編輯的收款列。
+  editOrder(id);
+  const receipt=newReceipt({
+    receipt_date:today(),
+    currency:'AUD',
+    fx_to_aud:1,
+    expected_amount_foreign:due,
+    discount_foreign:0,
+    amount_foreign:due,
+    calculated_amount_aud:due,
+    amount_aud:due,
+    calculated_discount_aud:0,
+    discount_aud:0,
+    payment_method:'',
+    receipt_account:'',
+    note:''
+  });
+  const hasReceiptValue = r => num(r?.amount_foreign)>0 || num(r?.discount_foreign)>0 || num(r?.amount_aud)>0 || num(r?.discount_aud)>0 || String(r?.payment_method||r?.receipt_account||r?.note||'').trim();
+  if(receipts.length===1 && !hasReceiptValue(receipts[0])) receipts=[receipt];
+  else receipts.push(receipt);
+  renderReceiptRows();
+  calculateFinancials();
+
+  $('formHeading').textContent=`收款 ${o.order_number}`;
+  $('saveOrderBtn').textContent='儲存訂單與收款';
+  const details=$('receiptDetails');if(details)details.open=true;
+  setTimeout(()=>{
+    const rows=$('receiptRows');
+    const last=rows?.lastElementChild;
+    if(last){
+      last.scrollIntoView({behavior:'smooth',block:'center'});
+      last.querySelector('[data-rfield="receipt_date"]')?.focus();
+    }
+  },120);
 }
 async function quickCloseOrder(id){
   const o=allOrders.find(x=>x.id===id);if(!o)return;
