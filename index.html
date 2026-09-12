@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>澳洲旅遊訂單、司機名冊與出車系統 V6.2.2</title>
+<title>澳洲旅遊訂單、司機名冊與出車系統 V6.2.1</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -62,10 +62,10 @@
 <div class="mx-auto flex max-w-[1800px] flex-wrap items-center justify-between gap-3 px-4 py-3">
 <div>
 <div class="flex flex-wrap items-center gap-2">
-<h1 class="text-xl font-black" id="mainSystemTitle">澳洲旅遊訂單、司機名冊與出車系統 V6.2.2</h1>
+<h1 class="text-xl font-black" id="mainSystemTitle">澳洲旅遊訂單、司機名冊與出車系統 V6.2.1</h1>
 <button class="no-print rounded-lg bg-slate-100 px-2 py-1 text-[11px] font-bold text-slate-600 hover:bg-slate-200" id="editCompanyNameBtn" type="button" title="自訂左上角顯示公司名稱">✎ 公司名稱</button>
 </div>
-<p class="text-xs font-bold text-emerald-600" id="statusText">登入中...</p><p class="text-[10px] font-bold text-blue-600" id="versionText">Core V6.2.2｜DB 檢查中</p>
+<p class="text-xs font-bold text-emerald-600" id="statusText">登入中...</p><p class="text-[10px] font-bold text-blue-600" id="versionText">Core V6.2.1｜DB 檢查中</p>
 </div>
 <div class="flex flex-wrap items-center gap-2">
 
@@ -349,7 +349,7 @@
       <button class="rounded-lg bg-white px-4 py-2 text-xs font-bold text-amber-900 shadow-sm" id="refreshBackupCenterBtn" type="button">重新整理</button>
     </div>
     <div class="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4">
-      <div class="metric"><div class="text-xs text-slate-500">Core</div><div class="text-xl font-black" id="backupCoreVersion">V6.2.2</div></div>
+      <div class="metric"><div class="text-xs text-slate-500">Core</div><div class="text-xl font-black" id="backupCoreVersion">V6.2.1</div></div>
       <div class="metric"><div class="text-xs text-slate-500">DB</div><div class="text-xl font-black" id="backupDbVersion">讀取中</div></div>
       <div class="metric"><div class="text-xs text-slate-500">API</div><div class="text-xl font-black" id="backupApiVersion">讀取中</div></div>
       <div class="metric"><div class="text-xs text-slate-500">授權帳號</div><div class="break-all text-sm font-black" id="backupOwnerEmail">jacky0530@gmail.com</div></div>
@@ -419,19 +419,18 @@
 <section class="tabPanel hidden" id="tab-finance">
 <div class="grid gap-4 xl:grid-cols-[480px_minmax(0,1fr)]">
 <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-<div class="flex items-start justify-between gap-3"><div><h2 class="text-lg font-black" id="financeFormHeading">其他帳務輸入</h2><p class="mb-4 text-xs text-slate-500">可用 AUD、TWD 或 CNY 輸入；預設 23 TWD/AUD、4.75 CNY/AUD，總帳統一換算為 AUD。</p></div><button class="hidden rounded-lg bg-slate-100 px-3 py-2 text-xs font-bold" id="cancelFinanceEditBtn" type="button">取消編輯</button></div>
+<div class="flex items-start justify-between gap-3"><div><h2 class="text-lg font-black" id="financeFormHeading">其他帳務輸入</h2><p class="mb-4 text-xs text-slate-500">可用 AUD 或 TWD 輸入；TWD 以匯率換算 AUD 總帳，預設 23 TWD/AUD。</p></div><button class="hidden rounded-lg bg-slate-100 px-3 py-2 text-xs font-bold" id="cancelFinanceEditBtn" type="button">取消編輯</button></div>
 <form class="space-y-3" id="financeForm">
 <input id="financeEditId" type="hidden"/>
 <div class="grid grid-cols-2 gap-3">
 <div><label class="field-label">日期</label><input class="field" id="financeDate" required="" type="date"/></div>
 <div><label class="field-label">類型</label><select class="field" id="financeType" required=""></select></div>
-<div><label class="field-label">輸入幣別</label><select class="field" id="financeCurrency"><option value="AUD">AUD 澳幣</option><option value="TWD">TWD 台幣</option><option value="CNY">CNY 人民幣</option></select></div>
-<div><label class="field-label" id="financeFxLabel">原幣匯率／AUD</label><input class="field" id="financeFx" min="0.0001" step="0.0001" type="number" value="1"/></div>
+<div><label class="field-label">輸入幣別</label><select class="field" id="financeCurrency"><option value="AUD">AUD 澳幣</option><option value="TWD">TWD 台幣</option></select></div>
+<div><label class="field-label">匯率 TWD／AUD</label><input class="field" id="financeFx" min="0.0001" step="0.0001" type="number" value="23"/></div>
 <div class="col-span-2"><label class="field-label" id="financeAmountLabel">金額 AUD</label><input class="field" id="financeAmount" min="0" required="" step="0.01" type="number"/></div>
-<div class="col-span-2 grid grid-cols-3 gap-2">
+<div class="col-span-2 grid grid-cols-2 gap-2">
 <div class="rounded-lg bg-blue-50 p-3"><span class="block text-[11px] text-slate-500">AUD 總帳金額</span><b class="text-lg text-blue-700" id="financePreviewAud">A$0.00</b></div>
-<div class="rounded-lg bg-amber-50 p-3"><span class="block text-[11px] text-slate-500">TWD 換算</span><b class="text-lg text-amber-700" id="financePreviewTwd">NT$0</b></div>
-<div class="rounded-lg bg-rose-50 p-3"><span class="block text-[11px] text-slate-500">CNY 換算</span><b class="text-lg text-rose-700" id="financePreviewCny">¥0</b></div>
+<div class="rounded-lg bg-amber-50 p-3"><span class="block text-[11px] text-slate-500">TWD 金額</span><b class="text-lg text-amber-700" id="financePreviewTwd">NT$0</b></div>
 </div>
 <div><label class="field-label">帳戶／科目</label><input class="field" id="financeAccount" placeholder="現金、銀行、設備、借款"/></div>
 <div><label class="field-label">對象</label><input class="field" id="financeCounterparty"/></div>
@@ -439,10 +438,7 @@
 <div class="col-span-2"><label class="field-label">備註</label><textarea class="field" id="financeNote" rows="3"></textarea></div>
 </div>
 <div class="rounded-lg bg-slate-50 p-3 text-xs font-bold text-slate-600" id="financeMapping"></div>
-<div class="grid grid-cols-2 gap-2">
-<div class="rounded-xl border border-amber-200 bg-amber-50 p-3"><div class="text-[11px] font-bold text-amber-800">目前台幣現金／銀行餘額</div><div class="mt-1 text-xl font-black text-amber-900" id="financeTwdBalance">NT$0</div><div class="mt-1 text-[10px] text-amber-700">僅計 TWD 原幣交易；流入增加、流出扣減。</div></div>
-<div class="rounded-xl border border-rose-200 bg-rose-50 p-3"><div class="text-[11px] font-bold text-rose-800">目前人民幣現金／銀行餘額</div><div class="mt-1 text-xl font-black text-rose-900" id="financeCnyBalance">¥0</div><div class="mt-1 text-[10px] text-rose-700">僅計 CNY 原幣交易；流入增加、流出扣減。</div></div>
-</div>
+<div class="rounded-xl border border-amber-200 bg-amber-50 p-3"><div class="text-[11px] font-bold text-amber-800">目前台幣現金／銀行餘額（僅計 TWD 原幣交易）</div><div class="mt-1 text-xl font-black text-amber-900" id="financeTwdBalance">NT$0</div><div class="mt-1 text-[10px] text-amber-700">期初現金／期初銀行以 TWD 輸入可建立台幣起始餘額；TWD 流入增加、TWD 流出扣減。AUD總帳仍以每筆儲存匯率換算。</div></div>
 <button class="w-full rounded-xl bg-indigo-600 py-3 font-black text-white" id="saveFinanceBtn">儲存其他帳務</button>
 </form>
 </div>
@@ -459,8 +455,8 @@
 
 <script src="./config.js"></script>
 <script>
-const APP_VERSION = '6.2.2';
-// V6.2.2: 其他帳務支援AUD/TWD/CNY原幣輸入、TWD/CNY餘額與編輯；預設匯率23 TWD/AUD、4.75 CNY/AUD，總帳仍以AUD計算。
+const APP_VERSION = '6.2.1';
+// V6.2.1: 其他帳務支援AUD/TWD原幣輸入、TWD餘額與編輯；TWD以儲存匯率（預設23）換算AUD總帳。
 const CORE_API_VERSION = '6.1';
 const APP_CONFIG = window.APP_CONFIG || {};
 const SUPABASE_URL = String(APP_CONFIG.supabaseUrl || '').replace(/\/$/, '');
@@ -621,7 +617,7 @@ async function editDisplayCompanyName(){
   }catch(e){ alert(`公司名稱儲存失敗：${e.message}`); }
 }
 $('editCompanyNameBtn')?.addEventListener('click',editDisplayCompanyName);
-const REQUIRED_DB_VERSION = '6.2.2';
+const REQUIRED_DB_VERSION = '6.2.1';
 function versionParts(v){return String(v||'').split('.').map(x=>Number(x)||0);}
 function compareVersions(a,b){
   const av=versionParts(a),bv=versionParts(b),len=Math.max(av.length,bv.length,3);
@@ -2063,59 +2059,41 @@ const financeTypes={
   opening_cash:['期初現金','noncash','none'], opening_bank:['期初銀行存款','noncash','none'], opening_other_asset:['期初其他資產','noncash','none'], opening_liability:['期初負債／借款','noncash','none'], opening_equity:['期初權益','noncash','none'], capital_in:['股東／業主投入','inflow','financing'], owner_draw:['業主提領','outflow','financing'], loan_in:['借款收入','inflow','financing'], loan_repayment:['償還借款','outflow','financing'], asset_purchase:['購置固定資產','outflow','investing'], asset_sale:['出售固定資產','inflow','investing'], operating_expense:['營業費用','outflow','operating'], other_income:['其他收入','inflow','operating'], other_expense:['其他費用','outflow','operating'], tax_payment:['稅款支付','outflow','operating']
 };
 $('financeType').innerHTML=Object.entries(financeTypes).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');
-function financeEntryCurrency(e){const c=String(e?.entry_currency||'AUD').toUpperCase();return ['AUD','TWD','CNY'].includes(c)?c:'AUD';}
-function financeDefaultFx(currency){return currency==='TWD'?23:currency==='CNY'?4.75:1;}
+function financeEntryCurrency(e){return String(e?.entry_currency||'AUD').toUpperCase()==='TWD'?'TWD':'AUD';}
 function financeFormAmounts(){
-  const currency=['AUD','TWD','CNY'].includes($('financeCurrency').value)?$('financeCurrency').value:'AUD';
-  const fx=Math.max(.0001,num($('financeFx').value)||financeDefaultFx(currency));
+  const currency=$('financeCurrency').value==='TWD'?'TWD':'AUD';
+  const fx=Math.max(.0001,num($('financeFx').value)||23);
   const source=Math.max(0,num($('financeAmount').value));
-  const amountAud=currency==='AUD'?round2(source):round2(source/fx);
-  return {
-    currency,fx,source_amount:round2(source),source_fx_per_aud:fx,
-    amount_aud:amountAud,
-    amount_twd:currency==='TWD'?round2(source):round2(amountAud*23),
-    amount_cny:currency==='CNY'?round2(source):round2(amountAud*4.75)
-  };
+  return currency==='TWD'
+    ? {currency,fx,amount_twd:round2(source),amount_aud:round2(source/fx)}
+    : {currency,fx,amount_aud:round2(source),amount_twd:round2(source*fx)};
 }
-function financeSourceAmount(e){
-  const c=financeEntryCurrency(e);
-  if(num(e.source_amount)>0)return num(e.source_amount);
-  if(c==='TWD')return num(e.amount_twd);
-  if(c==='CNY')return num(e.amount_cny);
-  return num(e.amount_aud);
-}
-function financeCurrencyBalanceValue(currency){
+function financeTwdBalanceValue(){
   return round2(financeEntries.reduce((sum,e)=>{
-    if(financeEntryCurrency(e)!==currency)return sum;
-    const amount=financeSourceAmount(e);
+    if(financeEntryCurrency(e)!=='TWD')return sum;
+    const amount=num(e.amount_twd);
     if(['opening_cash','opening_bank'].includes(e.entry_type))return sum+amount;
     if(e.direction==='inflow')return sum+amount;
     if(e.direction==='outflow')return sum-amount;
     return sum;
   },0));
 }
-function financeTwdBalanceValue(){return financeCurrencyBalanceValue('TWD');}
-function financeCnyBalanceValue(){return financeCurrencyBalanceValue('CNY');}
 function twdMoney(v){return `NT$${round2(v).toLocaleString('zh-TW',{minimumFractionDigits:0,maximumFractionDigits:2})}`;}
-function cnyMoney(v){return `¥${round2(v).toLocaleString('zh-TW',{minimumFractionDigits:0,maximumFractionDigits:2})}`;}
 function updateFinanceMapping(){
   const v=financeTypes[$('financeType').value]||['','noncash','none'];
   const a=financeFormAmounts();
   $('financeAmountLabel').textContent=`金額 ${a.currency}`;
-  $('financeFxLabel').textContent=`匯率 ${a.currency}／AUD`;
   $('financePreviewAud').textContent=moneyAud(a.amount_aud);
   $('financePreviewTwd').textContent=twdMoney(a.amount_twd);
-  $('financePreviewCny').textContent=cnyMoney(a.amount_cny);
-  $('financeMapping').textContent=`原幣：${a.currency}；匯率：${a.fx} ${a.currency}/AUD；現金方向：${v[1]}；現金流分類：${v[2]}；AUD總帳：${moneyAud(a.amount_aud)}`;
+  $('financeMapping').textContent=`原幣：${a.currency}；匯率：${a.fx} TWD/AUD；現金方向：${v[1]}；現金流分類：${v[2]}；AUD總帳：${moneyAud(a.amount_aud)}`;
   if($('financeTwdBalance'))$('financeTwdBalance').textContent=twdMoney(financeTwdBalanceValue());
-  if($('financeCnyBalance'))$('financeCnyBalance').textContent=cnyMoney(financeCnyBalanceValue());
 }
 function resetFinanceForm(){
   $('financeForm').reset();
   $('financeEditId').value='';
   $('financeDate').value=today();
   $('financeCurrency').value='AUD';
-  $('financeFx').value=1;
+  $('financeFx').value=23;
   $('financeFormHeading').textContent='其他帳務輸入';
   $('saveFinanceBtn').textContent='儲存其他帳務';
   $('cancelFinanceEditBtn').classList.add('hidden');
@@ -2129,8 +2107,8 @@ function editFinanceEntry(id){
   $('financeType').value=e.entry_type||'other_expense';
   const currency=financeEntryCurrency(e);
   $('financeCurrency').value=currency;
-  $('financeFx').value=num(e.source_fx_per_aud)||financeDefaultFx(currency);
-  $('financeAmount').value=financeSourceAmount(e);
+  $('financeFx').value=num(e.fx_twd_per_aud)||23;
+  $('financeAmount').value=currency==='TWD'?num(e.amount_twd):num(e.amount_aud);
   $('financeAccount').value=e.account_name||'';
   $('financeCounterparty').value=e.counterparty||'';
   $('financeDocument').value=e.document_number||'';
@@ -2142,7 +2120,7 @@ function editFinanceEntry(id){
   window.scrollTo({top:0,behavior:'smooth'});
 }
 $('financeType').addEventListener('change',updateFinanceMapping);
-$('financeCurrency').addEventListener('change',()=>{$('financeFx').value=financeDefaultFx($('financeCurrency').value);updateFinanceMapping();});
+$('financeCurrency').addEventListener('change',updateFinanceMapping);
 $('financeAmount').addEventListener('input',updateFinanceMapping);
 $('financeFx').addEventListener('input',updateFinanceMapping);
 $('cancelFinanceEditBtn').addEventListener('click',resetFinanceForm);
@@ -2153,8 +2131,7 @@ $('financeForm').addEventListener('submit',async e=>{
   if(amounts.amount_aud<=0)return alert('請輸入大於0的金額。');
   const body={
     entry_date:$('financeDate').value,entry_type:type,entry_currency:amounts.currency,
-    source_amount:amounts.source_amount,source_fx_per_aud:amounts.source_fx_per_aud,
-    amount_aud:amounts.amount_aud,amount_twd:amounts.amount_twd,amount_cny:amounts.amount_cny,fx_twd_per_aud:23,
+    amount_aud:amounts.amount_aud,amount_twd:amounts.amount_twd,fx_twd_per_aud:amounts.fx,
     direction:map[1],cash_flow_section:map[2],account_name:$('financeAccount').value.trim(),
     counterparty:$('financeCounterparty').value.trim(),document_number:$('financeDocument').value.trim(),
     note:$('financeNote').value.trim(),updated_by:currentUser.id,updated_at:new Date().toISOString()
@@ -2173,13 +2150,10 @@ $('financeForm').addEventListener('submit',async e=>{
 });
 function renderFinanceList(){
   if($('financeTwdBalance'))$('financeTwdBalance').textContent=twdMoney(financeTwdBalanceValue());
-  if($('financeCnyBalance'))$('financeCnyBalance').textContent=cnyMoney(financeCnyBalanceValue());
   $('financeListBody').innerHTML=financeEntries.map(e=>{
-    const currency=financeEntryCurrency(e),fx=num(e.source_fx_per_aud)||financeDefaultFx(currency),source=financeSourceAmount(e);
-    const original=currency==='TWD'?`<b>${twdMoney(source)}</b>`:currency==='CNY'?`<b>${cnyMoney(source)}</b>`:`<b>${moneyAud(source)}</b>`;
-    const ledger=currency==='AUD'
-      ? `<div class="text-[11px] text-slate-500">TWD換算 ${twdMoney(e.amount_twd)}｜CNY換算 ${cnyMoney(e.amount_cny)}</div>`
-      : `<div class="text-[11px] text-blue-700">總帳 ${moneyAud(e.amount_aud)}｜@ ${fx} ${currency}/AUD</div>`;
+    const currency=financeEntryCurrency(e),fx=num(e.fx_twd_per_aud)||23;
+    const original=currency==='TWD'?`<b>${twdMoney(e.amount_twd)}</b>`:`<b>${moneyAud(e.amount_aud)}</b>`;
+    const ledger=currency==='TWD'?`<div class="text-[11px] text-blue-700">總帳 ${moneyAud(e.amount_aud)}｜@ ${fx}</div>`:`<div class="text-[11px] text-slate-500">換算 ${twdMoney(e.amount_twd)}｜@ ${fx}</div>`;
     return `<tr class="border-t border-slate-100"><td class="p-3">${esc(e.entry_date)}</td><td class="p-3 font-bold">${esc(financeTypes[e.entry_type]?.[0]||e.entry_type)}<div class="text-[10px] text-slate-500">${currency}</div></td><td class="p-3">${esc(e.account_name||'-')}<div class="text-[11px] text-slate-500">${esc(e.counterparty||'')}</div></td><td class="p-3 text-right ${e.direction==='inflow'?'text-emerald-700':e.direction==='outflow'?'text-red-700':''}">${original}${ledger}</td><td class="p-3">${esc(e.cash_flow_section)}／${esc(e.direction)}</td><td class="p-3">${esc(e.note||'')}</td><td class="p-3 text-right"><div class="flex justify-end gap-1"><button data-fin-edit="${e.id}" class="finEdit rounded bg-blue-50 px-2 py-1 font-bold text-blue-700">編輯</button><button data-fin-del="${e.id}" class="finDelete rounded bg-red-50 px-2 py-1 font-bold text-red-700">刪除</button></div></td></tr>`;
   }).join('');
   document.querySelectorAll('.finEdit').forEach(b=>b.addEventListener('click',()=>editFinanceEntry(b.dataset.finEdit)));
