@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>澳洲旅遊訂單、司機名冊與出車系統 V6.2.2</title>
+<title>澳洲旅遊訂單、司機名冊與出車系統 V6.2.3</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -62,10 +62,10 @@
 <div class="mx-auto flex max-w-[1800px] flex-wrap items-center justify-between gap-3 px-4 py-3">
 <div>
 <div class="flex flex-wrap items-center gap-2">
-<h1 class="text-xl font-black" id="mainSystemTitle">澳洲旅遊訂單、司機名冊與出車系統 V6.2.2</h1>
+<h1 class="text-xl font-black" id="mainSystemTitle">澳洲旅遊訂單、司機名冊與出車系統 V6.2.3</h1>
 <button class="no-print rounded-lg bg-slate-100 px-2 py-1 text-[11px] font-bold text-slate-600 hover:bg-slate-200" id="editCompanyNameBtn" type="button" title="自訂左上角顯示公司名稱">✎ 公司名稱</button>
 </div>
-<p class="text-xs font-bold text-emerald-600" id="statusText">登入中...</p><p class="text-[10px] font-bold text-blue-600" id="versionText">Core V6.2.2｜DB 檢查中</p>
+<p class="text-xs font-bold text-emerald-600" id="statusText">登入中...</p><p class="text-[10px] font-bold text-blue-600" id="versionText">Core V6.2.3｜DB 檢查中</p>
 </div>
 <div class="flex flex-wrap items-center gap-2">
 
@@ -349,7 +349,7 @@
       <button class="rounded-lg bg-white px-4 py-2 text-xs font-bold text-amber-900 shadow-sm" id="refreshBackupCenterBtn" type="button">重新整理</button>
     </div>
     <div class="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4">
-      <div class="metric"><div class="text-xs text-slate-500">Core</div><div class="text-xl font-black" id="backupCoreVersion">V6.2.2</div></div>
+      <div class="metric"><div class="text-xs text-slate-500">Core</div><div class="text-xl font-black" id="backupCoreVersion">V6.2.3</div></div>
       <div class="metric"><div class="text-xs text-slate-500">DB</div><div class="text-xl font-black" id="backupDbVersion">讀取中</div></div>
       <div class="metric"><div class="text-xs text-slate-500">API</div><div class="text-xl font-black" id="backupApiVersion">讀取中</div></div>
       <div class="metric"><div class="text-xs text-slate-500">授權帳號</div><div class="break-all text-sm font-black" id="backupOwnerEmail">jacky0530@gmail.com</div></div>
@@ -440,8 +440,8 @@
 </div>
 <div class="rounded-lg bg-slate-50 p-3 text-xs font-bold text-slate-600" id="financeMapping"></div>
 <div class="grid grid-cols-2 gap-2">
-<div class="rounded-xl border border-amber-200 bg-amber-50 p-3"><div class="text-[11px] font-bold text-amber-800">目前台幣現金／銀行餘額</div><div class="mt-1 text-xl font-black text-amber-900" id="financeTwdBalance">NT$0</div><div class="mt-1 text-[10px] text-amber-700">僅計 TWD 原幣交易；流入增加、流出扣減。</div></div>
-<div class="rounded-xl border border-rose-200 bg-rose-50 p-3"><div class="text-[11px] font-bold text-rose-800">目前人民幣現金／銀行餘額</div><div class="mt-1 text-xl font-black text-rose-900" id="financeCnyBalance">¥0</div><div class="mt-1 text-[10px] text-rose-700">僅計 CNY 原幣交易；流入增加、流出扣減。</div></div>
+<div class="rounded-xl border border-amber-200 bg-amber-50 p-3"><div class="text-[11px] font-bold text-amber-800">目前台幣現金／銀行餘額</div><div class="mt-1 text-xl font-black text-amber-900" id="financeTwdBalance">NT$0</div><div class="mt-1 text-[10px] text-amber-700">訂單TWD實收＋其他帳務TWD流入－流出；收款當日即計入，與結案無關。</div></div>
+<div class="rounded-xl border border-rose-200 bg-rose-50 p-3"><div class="text-[11px] font-bold text-rose-800">目前人民幣現金／銀行餘額</div><div class="mt-1 text-xl font-black text-rose-900" id="financeCnyBalance">¥0</div><div class="mt-1 text-[10px] text-rose-700">訂單CNY實收＋其他帳務CNY流入－流出；收款當日即計入，與結案無關。</div></div>
 </div>
 <button class="w-full rounded-xl bg-indigo-600 py-3 font-black text-white" id="saveFinanceBtn">儲存其他帳務</button>
 </form>
@@ -459,8 +459,8 @@
 
 <script src="./config.js"></script>
 <script>
-const APP_VERSION = '6.2.2';
-// V6.2.2: 其他帳務支援AUD/TWD/CNY原幣輸入、TWD/CNY餘額與編輯；預設匯率23 TWD/AUD、4.75 CNY/AUD，總帳仍以AUD計算。
+const APP_VERSION = '6.2.3';
+// V6.2.3: 其他帳務支援AUD/TWD/CNY原幣輸入、TWD/CNY餘額與編輯；預設匯率23 TWD/AUD、4.75 CNY/AUD，總帳仍以AUD計算。
 const CORE_API_VERSION = '6.1';
 const APP_CONFIG = window.APP_CONFIG || {};
 const SUPABASE_URL = String(APP_CONFIG.supabaseUrl || '').replace(/\/$/, '');
@@ -2084,15 +2084,29 @@ function financeSourceAmount(e){
   if(c==='CNY')return num(e.amount_cny);
   return num(e.amount_aud);
 }
-function financeCurrencyBalanceValue(currency){
+function financeCurrencyManualBalanceValue(currency){
+  const asOf=today();
   return round2(financeEntries.reduce((sum,e)=>{
     if(financeEntryCurrency(e)!==currency)return sum;
+    if(e.entry_date && e.entry_date>asOf)return sum;
     const amount=financeSourceAmount(e);
     if(['opening_cash','opening_bank'].includes(e.entry_type))return sum+amount;
     if(e.direction==='inflow')return sum+amount;
     if(e.direction==='outflow')return sum-amount;
     return sum;
   },0));
+}
+function financeCurrencyReceiptBalanceValue(currency){
+  const asOf=today();
+  return round2(orderReceipts.reduce((sum,r)=>{
+    if(String(r.currency||'').toUpperCase()!==currency)return sum;
+    if(r.receipt_date && r.receipt_date>asOf)return sum;
+    // Only actual cash received changes the native-currency balance. Discounts/tail differences are non-cash.
+    return sum+Math.max(0,num(r.amount_foreign));
+  },0));
+}
+function financeCurrencyBalanceValue(currency){
+  return round2(financeCurrencyManualBalanceValue(currency)+financeCurrencyReceiptBalanceValue(currency));
 }
 function financeTwdBalanceValue(){return financeCurrencyBalanceValue('TWD');}
 function financeCnyBalanceValue(){return financeCurrencyBalanceValue('CNY');}
