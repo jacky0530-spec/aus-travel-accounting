@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>澳洲旅遊訂單、司機名冊與出車系統 V6.2.5</title>
+<title>澳洲旅遊訂單、司機名冊與出車系統 V6.3.0</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -72,16 +72,16 @@
 <div class="mx-auto flex max-w-[1800px] flex-wrap items-center justify-between gap-3 px-4 py-3">
 <div>
 <div class="flex flex-wrap items-center gap-2">
-<h1 class="text-xl font-black" id="mainSystemTitle">澳洲旅遊訂單、司機名冊與出車系統 V6.2.5</h1>
+<h1 class="text-xl font-black" id="mainSystemTitle">澳洲旅遊訂單、司機名冊與出車系統 V6.3.0</h1>
 <button class="no-print rounded-lg bg-slate-100 px-2 py-1 text-[11px] font-bold text-slate-600 hover:bg-slate-200" id="editCompanyNameBtn" type="button" title="自訂左上角顯示公司名稱">✎ 公司名稱</button>
 </div>
-<p class="text-xs font-bold text-emerald-600" id="statusText">登入中...</p><p class="text-[10px] font-bold text-blue-600" id="versionText">Core V6.2.5｜DB 檢查中</p>
+<p class="text-xs font-bold text-emerald-600" id="statusText">登入中...</p><p class="text-[10px] font-bold text-blue-600" id="versionText">Core V6.3.0｜DB 檢查中</p>
 </div>
 <div class="flex flex-wrap items-center gap-2">
 
 
 
-<button class="mainTab rounded-lg bg-blue-600 px-4 py-2 text-sm font-bold text-white" data-tab="orders">訂單作業</button><button class="mainTab rounded-lg bg-slate-100 px-4 py-2 text-sm font-bold text-slate-700" data-tab="tourcosts">代理／一日遊成本</button><button class="mainTab rounded-lg bg-slate-100 px-4 py-2 text-sm font-bold text-slate-700" data-tab="drivers">司機名冊</button><button class="mainTab rounded-lg bg-slate-100 px-4 py-2 text-sm font-bold text-slate-700" data-tab="dispatch">出車單</button><button class="mainTab rounded-lg bg-slate-100 px-4 py-2 text-sm font-bold text-slate-700" data-tab="reports">會計報表</button><button class="mainTab rounded-lg bg-slate-100 px-4 py-2 text-sm font-bold text-slate-700" data-tab="finance">其他帳務</button><button class="mainTab hidden rounded-lg bg-slate-100 px-4 py-2 text-sm font-bold text-slate-700" data-tab="users" id="adminUsersTab">帳號管理</button><button class="mainTab hidden rounded-lg bg-amber-50 px-4 py-2 text-sm font-bold text-amber-800" data-tab="backup" id="backupCenterTab">備份／移轉</button><button class="rounded-lg bg-red-50 px-4 py-2 text-sm font-bold text-red-700 hover:bg-red-100" id="logoutBtn">登出</button>
+<button class="mainTab rounded-lg bg-blue-600 px-4 py-2 text-sm font-bold text-white" data-tab="orders">訂單作業</button><button class="mainTab rounded-lg bg-slate-100 px-4 py-2 text-sm font-bold text-slate-700" data-tab="tourcosts">代理／一日遊成本</button><button class="mainTab rounded-lg bg-slate-100 px-4 py-2 text-sm font-bold text-slate-700" data-tab="drivers">司機名冊</button><button class="mainTab rounded-lg bg-slate-100 px-4 py-2 text-sm font-bold text-slate-700" data-tab="dispatch">出車單</button><button class="mainTab rounded-lg bg-slate-100 px-4 py-2 text-sm font-bold text-slate-700" data-tab="reports">會計報表</button><button class="mainTab rounded-lg bg-slate-100 px-4 py-2 text-sm font-bold text-slate-700" data-tab="finance">其他帳務</button><button class="mainTab rounded-lg bg-slate-100 px-4 py-2 text-sm font-bold text-slate-700" data-tab="cashbook">流水帳</button><button class="mainTab hidden rounded-lg bg-slate-100 px-4 py-2 text-sm font-bold text-slate-700" data-tab="users" id="adminUsersTab">帳號管理</button><button class="mainTab hidden rounded-lg bg-amber-50 px-4 py-2 text-sm font-bold text-amber-800" data-tab="backup" id="backupCenterTab">備份／移轉</button><button class="rounded-lg bg-red-50 px-4 py-2 text-sm font-bold text-red-700 hover:bg-red-100" id="logoutBtn">登出</button>
 </div>
 </div>
 </header>
@@ -370,7 +370,7 @@
       <button class="rounded-lg bg-white px-4 py-2 text-xs font-bold text-amber-900 shadow-sm" id="refreshBackupCenterBtn" type="button">重新整理</button>
     </div>
     <div class="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4">
-      <div class="metric"><div class="text-xs text-slate-500">Core</div><div class="text-xl font-black" id="backupCoreVersion">V6.2.5</div></div>
+      <div class="metric"><div class="text-xs text-slate-500">Core</div><div class="text-xl font-black" id="backupCoreVersion">V6.3.0</div></div>
       <div class="metric"><div class="text-xs text-slate-500">DB</div><div class="text-xl font-black" id="backupDbVersion">讀取中</div></div>
       <div class="metric"><div class="text-xs text-slate-500">API</div><div class="text-xl font-black" id="backupApiVersion">讀取中</div></div>
       <div class="metric"><div class="text-xs text-slate-500">授權帳號</div><div class="break-all text-sm font-black" id="backupOwnerEmail">jacky0530@gmail.com</div></div>
@@ -437,6 +437,28 @@
 <div class="min-h-[650px] p-4 md:p-6" id="reportOutput"></div>
 </div>
 </section>
+<section class="tabPanel hidden" id="tab-cashbook">
+<div class="grid gap-4 xl:grid-cols-[400px_minmax(0,1fr)]">
+<div class="rounded-2xl border bg-white p-4 no-print">
+<h2 class="text-lg font-black" id="cbHeading">新增流水帳</h2><p class="text-xs text-slate-500 mb-3">收入、支出與期初使用其他帳務原始紀錄；既有訂單收款自動帶入，請勿重複登記。</p>
+<form id="cbForm" class="space-y-3"><input type="hidden" id="cbEditId">
+<div><label class="field-label">日期</label><input type="date" id="cbDate" class="field" required></div>
+<div><label class="field-label">交易類型</label><select id="cbType" class="field"><option value="other_income">其他收入</option><option value="operating_expense">營業費用</option><option value="other_expense">其他費用</option><option value="opening_bank">期初銀行餘額</option><option value="opening_cash">期初現金</option><option value="capital_in">業主投入</option><option value="owner_draw">業主提領</option><option value="loan_in">借款收入</option><option value="loan_repayment">償還借款</option><option value="transfer">帳戶轉帳</option></select></div>
+<div><label class="field-label">帳戶</label><select id="cbAccount" class="field" required></select></div>
+<div id="cbToWrap" class="hidden"><label class="field-label">轉入帳戶（同幣別）</label><select id="cbTo" class="field"></select></div>
+<div class="grid grid-cols-2 gap-2"><div><label class="field-label">幣別</label><select id="cbCurrency" class="field"><option>AUD</option><option>TWD</option><option>CNY</option></select></div><div><label class="field-label">原幣／AUD</label><input id="cbFx" class="field" type="number" min="0.000001" step="0.000001" required></div></div>
+<div><label class="field-label">原幣金額</label><input id="cbAmount" class="field" type="number" min="0.01" step="0.01" required></div>
+<div class="metric text-blue-700">AUD 換算：<b id="cbPreview">A$0.00</b></div>
+<div><label class="field-label">對象</label><input id="cbParty" class="field"></div>
+<div><label class="field-label">摘要／備註</label><textarea id="cbNote" class="field" rows="3"></textarea></div>
+<button id="cbSave" class="w-full rounded-xl bg-blue-600 py-3 font-bold text-white">儲存流水帳</button><button type="button" id="cbCancel" class="w-full rounded-lg bg-slate-100 p-2">清空／取消編輯</button>
+<p id="cbMessage" class="text-xs text-slate-600"></p></form></div>
+<div class="space-y-3"><div id="cbCards" class="grid grid-cols-2 lg:grid-cols-3 gap-2"></div>
+<div class="rounded-2xl border bg-white p-4"><h2 class="font-black text-lg">流水帳明細與報表</h2><p class="text-xs text-slate-500 mb-3">依實際交易日；未指定帳戶及未確認原幣的退款／成本另外列示，請核對。原幣餘額不混加。</p>
+<div class="grid grid-cols-2 lg:grid-cols-5 gap-2 no-print mb-3"><select id="cbFilterAccount" class="field"></select><select id="cbFilterCurrency" class="field"><option value="">全部幣別</option><option>AUD</option><option>TWD</option><option>CNY</option></select><input id="cbStart" type="date" class="field"><input id="cbEnd" type="date" class="field"><select id="cbDirection" class="field"><option value="">全部收支</option><option value="in">收入</option><option value="out">支出</option></select></div>
+<div class="flex gap-2 no-print mb-3"><button id="cbRefresh" class="rounded bg-slate-100 px-3 py-2 text-xs font-bold">重新整理</button><button id="cbExport" class="rounded bg-blue-50 px-3 py-2 text-xs font-bold text-blue-700">匯出 CSV</button><button id="cbPrint" class="rounded bg-slate-100 px-3 py-2 text-xs font-bold">列印</button></div>
+<div id="cbReport"></div></div></div></div></section>
+<datalist id="cashbookAccountOptions"><option value="老莫"><option value="MA"><option value="支付寶"><option value="元大(韋名)"><option value="現金帳戶"></datalist>
 <section class="tabPanel hidden" id="tab-finance">
 <div class="grid gap-4 xl:grid-cols-[480px_minmax(0,1fr)]">
 <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
@@ -454,7 +476,7 @@
 <div class="rounded-lg bg-amber-50 p-3"><span class="block text-[11px] text-slate-500">TWD 換算</span><b class="text-lg text-amber-700" id="financePreviewTwd">NT$0</b></div>
 <div class="rounded-lg bg-rose-50 p-3"><span class="block text-[11px] text-slate-500">CNY 換算</span><b class="text-lg text-rose-700" id="financePreviewCny">¥0</b></div>
 </div>
-<div><label class="field-label">帳戶／科目</label><input class="field" id="financeAccount" placeholder="現金、銀行、設備、借款"/></div>
+<div><label class="field-label">帳戶／科目</label><input class="field" id="financeAccount" list="cashbookAccountOptions" placeholder="現金、銀行、設備、借款"/></div>
 <div><label class="field-label">對象</label><input class="field" id="financeCounterparty"/></div>
 <div><label class="field-label">憑證號碼</label><input class="field" id="financeDocument"/></div>
 <div class="col-span-2"><label class="field-label">備註</label><textarea class="field" id="financeNote" rows="3"></textarea></div>
@@ -480,10 +502,11 @@
 
 <script src="./config.js"></script>
 <script>
-const APP_VERSION = '6.2.5';
-// V6.2.5: admin password reset with server-side authorization and password reauthentication; DB unchanged.
-// V6.2.5 (2026-12-07): recovery email, verified recovery session, password update, bounded login requests; DB unchanged.
-// V6.2.5: 其他帳務支援AUD/TWD/CNY原幣輸入、TWD/CNY餘額與編輯；預設匯率23 TWD/AUD、4.75 CNY/AUD，總帳仍以AUD計算。
+const APP_VERSION = '6.3.0';
+// V6.3.0: five-account cashbook, source-linked receipts and finance entries, atomic same-currency transfers, date filters and CSV.
+// V6.3.0: admin password reset with server-side authorization and password reauthentication; DB unchanged.
+// V6.3.0 (2026-12-07): recovery email, verified recovery session, password update, bounded login requests; DB unchanged.
+// V6.3.0: 其他帳務支援AUD/TWD/CNY原幣輸入、TWD/CNY餘額與編輯；預設匯率23 TWD/AUD、4.75 CNY/AUD，總帳仍以AUD計算。
 const CORE_API_VERSION = '6.1';
 const APP_CONFIG = window.APP_CONFIG || {};
 const SUPABASE_URL = String(APP_CONFIG.supabaseUrl || '').replace(/\/$/, '');
@@ -586,6 +609,7 @@ let orderEvents = [];
 let orderReceipts = [];
 let receipts = [];
 let financeEntries = [];
+let cashbookTransfers = [];
 let allOrderItems = [];
 let drivers = [];
 let tourAgents = [];
@@ -668,7 +692,7 @@ async function editDisplayCompanyName(){
   }catch(e){ alert(`公司名稱儲存失敗：${e.message}`); }
 }
 $('editCompanyNameBtn')?.addEventListener('click',editDisplayCompanyName);
-const REQUIRED_DB_VERSION = '6.2.2';
+const REQUIRED_DB_VERSION = '6.3.0';
 function versionParts(v){return String(v||'').split('.').map(x=>Number(x)||0);}
 function compareVersions(a,b){
   const av=versionParts(a),bv=versionParts(b),len=Math.max(av.length,bv.length,3);
@@ -944,21 +968,23 @@ window.addEventListener('DOMContentLoaded',()=>{ const email=localStorage.getIte
 
 
 async function loadAll() {
-  const [orders,events,entries,items,driverRows,dispatchRows,links,receiptRows,agentRows,productRows] = await Promise.all([
+  const [orders,events,entries,items,driverRows,dispatchRows,links,receiptRows,agentRows,productRows,transferRows] = await Promise.all([
     api('/rest/v1/orders?select=*&order=timestamp.desc'),
     api('/rest/v1/order_events?select=*&order=created_at.desc'),
-    api('/rest/v1/finance_entries?select=*&order=entry_date.desc,created_at.desc'),
+    cashbookFetchAll('finance_entries','entry_date.desc,id.asc'),
     api('/rest/v1/order_items?select=*&order=service_date.asc,line_no.asc'),
     api('/rest/v1/drivers?select=*&order=is_active.desc,name.asc'),
     api('/rest/v1/dispatches?select=*&order=dispatch_date.desc,created_at.desc'),
     api('/rest/v1/dispatch_items?select=*'),
-    api('/rest/v1/order_receipts?select=*&order=receipt_date.asc,created_at.asc'),
+    cashbookFetchAll('order_receipts','receipt_date.asc,id.asc'),
     api('/rest/v1/tour_agents?select=*&order=is_active.desc,name.asc'),
-    api('/rest/v1/tour_products?select=*&order=is_active.desc,product_name.asc')
+    api('/rest/v1/tour_products?select=*&order=is_active.desc,product_name.asc'),
+    cashbookFetchAll('cashbook_transfers','entry_date.asc,id.asc')
   ]);
   allOrders = orders || [];
   orderEvents = events || [];
   financeEntries = entries || [];
+  cashbookTransfers = transferRows || [];
   allOrderItems = items || [];
   drivers = driverRows || [];
   allDispatches = dispatchRows || [];
@@ -972,7 +998,7 @@ async function loadAll() {
     syncBlankItemCostAgentsFromOrder(false);
     renderOrderItems();
   }
-  renderOrderList(); renderFinanceList(); renderReport(); renderDriverList(); renderDispatchList(); renderDispatchItemChoices(); renderTourCostOptions(); renderTourCostList();
+  renderOrderList(); renderFinanceList(); renderCashbook(); renderReport(); renderDriverList(); renderDispatchList(); renderDispatchItemChoices(); renderTourCostOptions(); renderTourCostList();
 }
 
 function setTab(name) {
@@ -983,6 +1009,7 @@ function setTab(name) {
     b.className=`mainTab rounded-lg px-4 py-2 text-sm font-bold ${active?'bg-blue-600 text-white':'bg-slate-100 text-slate-700'}`;
   });
   if(name==='reports') renderReport();
+  if(name==='cashbook') renderCashbook();
   if(name==='drivers') renderDriverList();
   if(name==='tourcosts'){ renderTourCostOptions(); renderTourCostList(); }
   if(name==='dispatch'){ renderDispatchItemChoices(); renderDispatchList(); }
@@ -1491,7 +1518,7 @@ function renderReceiptRows(){
     <div><label class="field-label">匯率試算優惠 AUD</label><input class="field readonly" data-receipt-auto-discount-aud="${i}" readonly value="${autoDisc.toFixed(2)}"></div>
     <div><label class="field-label">會計優惠 AUD（可修正）</label><div class="flex gap-1"><input class="field receiptInput" data-ri="${i}" data-rfield="discount_aud" type="number" min="0" step="0.01" value="${num(r.discount_aud).toFixed(2)}"><button type="button" data-reset-receipt-discount-aud="${i}" class="rounded bg-slate-100 px-2 text-[10px] font-bold">套用</button></div></div>
     <div><label class="field-label">付款方式</label><select class="field receiptInput" data-ri="${i}" data-rfield="payment_method"><option value="">未設定</option>${['刷卡','現金','銀行轉帳','平台代收','微信','支付寶','其他'].map(x=>`<option ${r.payment_method===x?'selected':''}>${x}</option>`).join('')}</select></div>
-    <div><label class="field-label">收款帳戶</label><input class="field receiptInput" data-ri="${i}" data-rfield="receipt_account" value="${esc(r.receipt_account)}"></div>
+    <div><label class="field-label">收款帳戶</label><input class="field receiptInput" data-ri="${i}" data-rfield="receipt_account" list="cashbookAccountOptions" value="${esc(r.receipt_account)}"></div>
     <div class="md:col-span-2"><label class="field-label">備註</label><input class="field receiptInput" data-ri="${i}" data-rfield="note" value="${esc(r.note)}"></div></div>
     <div class="mt-2 text-[11px] font-bold text-slate-500">原幣與匯率只產生試算值；會計實收AUD與會計優惠AUD可人工修正，報表與結清以會計值為準。</div></div>`;
   }).join('');
@@ -1923,7 +1950,7 @@ $('resetTourCostBtn').addEventListener('click',resetTourCostForm);
 $('tourCostSearch').addEventListener('input',renderTourCostList);$('tourCostAgentFilter').addEventListener('change',renderTourCostList);
 $('addAgentBtn').addEventListener('click',async()=>{const name=prompt('新增代理名稱');if(!name?.trim())return;const clean=name.trim(),key=clean.toLocaleLowerCase();const existing=tourAgents.find(a=>String(a.name||'').trim().toLocaleLowerCase()===key);if(existing){$('tourProductAgent').value=existing.id;return alert(`代理「${existing.name}」已存在，已自動選取。`);}try{await api('/rest/v1/tour_agents',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({name:clean,created_by:currentUser.id,updated_by:currentUser.id})});await loadAll();const created=tourAgents.find(a=>String(a.name||'').trim().toLocaleLowerCase()===key);$('tourProductAgent').value=created?.id||'';}catch(e){if(/duplicate key|tour_agents_name_key/i.test(String(e.message||''))){await loadAll();const same=tourAgents.find(a=>String(a.name||'').trim().toLocaleLowerCase()===key);if(same)$('tourProductAgent').value=same.id;alert('此代理已存在，已重新載入代理名單。');}else alert(`新增代理失敗：${e.message}`);}});
 
-const reportDefs=[['401','401試算'],['receipts','收款明細'],['prepayment','預收報表'],['payable','應付報表'],['pnl','損益表'],['balance','資產負債表'],['cashflow','現金流量表']];
+const reportDefs=[['401','401試算'],['receipts','收款明細'],['prepayment','預收報表'],['payable','應付報表'],['pnl','損益表'],['balance','資產負債表'],['cashflow','現金流量表'],['cashbook','流水帳報表']];
 function renderReportButtons(){ $('reportButtons').innerHTML=reportDefs.map(([k,n])=>`<button data-report="${k}" class="reportBtn h-[42px] shrink-0 whitespace-nowrap rounded-lg px-3 text-xs font-bold ${activeReport===k?'bg-blue-600 text-white':'bg-slate-100 text-slate-700'}">${n}</button>`).join(''); const isPrepayment=activeReport==='prepayment'; $('prepaymentModeFilterWrap').classList.toggle('hidden',!isPrepayment); $('prepaymentAgentFilterWrap').classList.toggle('hidden',!isPrepayment); document.querySelectorAll('.reportBtn').forEach(b=>b.addEventListener('click',()=>{activeReport=b.dataset.report;renderReportButtons();renderReport();})); }
 renderReportButtons();
 function reportRange(){ return {start:$('reportStartDate').value,end:$('reportEndDate').value}; }
@@ -2188,7 +2215,7 @@ function renderCashflow(start,end){
     ]);
 }
 
-function renderReport(){ if(!$('reportOutput'))return; const {start,end}=reportRange(); let html=''; if(activeReport==='401')html=render401(start,end); if(activeReport==='receipts')html=renderReceipts(start,end); if(activeReport==='prepayment')html=renderPrepayment(start,end); if(activeReport==='payable')html=renderPayable(start,end); if(activeReport==='pnl')html=renderPnl(start,end); if(activeReport==='balance')html=renderBalance(start,end); if(activeReport==='cashflow')html=renderCashflow(start,end); $('reportOutput').innerHTML=html; }
+function renderReport(){ if(!$('reportOutput'))return; const {start,end}=reportRange(); let html=''; if(activeReport==='401')html=render401(start,end); if(activeReport==='receipts')html=renderReceipts(start,end); if(activeReport==='prepayment')html=renderPrepayment(start,end); if(activeReport==='payable')html=renderPayable(start,end); if(activeReport==='pnl')html=renderPnl(start,end); if(activeReport==='balance')html=renderBalance(start,end); if(activeReport==='cashflow')html=renderCashflow(start,end); if(activeReport==='cashbook')html=cashbookReport(start,end,'','','',true); $('reportOutput').innerHTML=html; }
 $('reportStartDate').addEventListener('change',renderReport); $('reportEndDate').addEventListener('change',renderReport); $('prepaymentModeFilter').addEventListener('change',()=>{$('prepaymentAgentFilter').value='ALL';renderReport();}); $('prepaymentAgentFilter').addEventListener('change',renderReport);
 
 $('exportReportBtn').addEventListener('click',()=>{
@@ -2343,6 +2370,135 @@ function renderFinanceList(){
     }catch(err){alert(err.message);}
   }));
 }
+// Cashbook is a projection of source records, not a second income ledger.
+const CB_ACCOUNTS=['老莫','MA','支付寶','元大(韋名)','現金帳戶'];
+const CB_CURRENCIES=['AUD','TWD','CNY'];
+const CB_UNASSIGNED='待分配';
+function cbAccountName(value){
+ const raw=String(value||'').trim().replaceAll('（','(').replaceAll('）',')');
+ return CB_ACCOUNTS.find(a=>a.toLowerCase()===raw.toLowerCase())||CB_UNASSIGNED;
+}
+async function cashbookFetchAll(table,order){
+ const rows=[];const page=500;
+ for(let offset=0;;offset+=page){
+  const part=await api('/rest/v1/'+table+'?select=*&order='+order+'&limit='+page+'&offset='+offset);
+  if(!Array.isArray(part))throw new Error('流水帳讀取失敗');
+  rows.push(...part);if(part.length<page)return rows;
+ }
+}
+function cbRows(){
+ const rows=[];
+ function add(date,account,currency,delta,aud,type,note,source,id,raw='',party=''){
+  if(!date||!Number.isFinite(delta)||!CB_CURRENCIES.includes(currency)||delta===0)return;
+  rows.push({date,account,currency,delta:round2(delta),aud:round2(aud),type,note:String(note||''),source,id,raw,party});
+ }
+ for(const r of orderReceipts){
+  const o=allOrders.find(o=>o.id===r.order_id)||{};
+  add(r.receipt_date,cbAccountName(r.receipt_account),r.currency,num(r.amount_foreign),num(r.amount_aud),'訂單收款',String(o.order_number||r.order_id)+' '+String(r.note||''),'receipt',r.order_id,r.receipt_account,o.customer||'');
+ }
+ for(const e of financeEntries){
+  const opening=['opening_cash','opening_bank'].includes(e.entry_type);
+  const sign=opening||e.direction==='inflow'?1:e.direction==='outflow'?-1:0;
+  if(sign)add(e.entry_date,cbAccountName(e.account_name),financeEntryCurrency(e),sign*financeSourceAmount(e),sign*financeAud(e),opening?'期初':financeTypes[e.entry_type]?.[0]||e.entry_type,e.note,'finance',e.id,e.account_name,e.counterparty);
+ }
+ for(const t of cashbookTransfers){
+  const amount=num(t.amount),aud=round2(amount/num(t.fx_per_aud));
+  add(t.entry_date,t.from_account,t.currency,-amount,-aud,'轉出',t.to_account+' '+t.note,'transfer',t.id);
+  add(t.entry_date,t.to_account,t.currency,amount,aud,'轉入',t.from_account+' '+t.note,'transfer',t.id);
+ }
+ // Existing cost/refund records do not establish which bank or native currency actually paid.
+ for(const d of allDispatches)for(const x of dispatchCostComponents(d))if(x.paid&&x.paidDate&&x.amount>0)add(x.paidDate,CB_UNASSIGNED,'AUD',-x.amount,-x.amount,'出車成本（待核）',x.label+' '+(d.dispatch_number||d.id),'cost',d.id);
+ for(const i of allOrderItems)if(i.cost_payment_status==='paid'&&i.cost_paid_date&&num(i.actual_cost_aud)>0)add(i.cost_paid_date,CB_UNASSIGNED,'AUD',-num(i.actual_cost_aud),-num(i.actual_cost_aud),'代理成本（待核）',i.product_name||i.order_id,'cost',i.id);
+ for(const e of orderEvents)if(e.action_type==='refund'&&num(e.amount)>0)add(e.action_date,CB_UNASSIGNED,'AUD',-num(e.amount),-num(e.amount),'退款（原幣待核）',e.order_id,'refund',e.id);
+ return rows.sort((a,b)=>a.date.localeCompare(b.date)||String(a.id).localeCompare(String(b.id))||a.type.localeCompare(b.type));
+}
+function cbMoney(c,v){return c==='AUD'?moneyAud(v):c==='TWD'?twdMoney(v):cnyMoney(v);}
+function cbReportData(start,end,account,currency,direction){
+ const all=cbRows().filter(r=>(!account||r.account===account)&&(!currency||r.currency===currency));
+ const balances=new Map(),summary=new Map(),details=[];
+ const key=r=>r.account+'|'+r.currency;
+ for(const r of all){
+  if(end&&r.date>end)continue;
+  const k=key(r);if(!summary.has(k))summary.set(k,{account:r.account,currency:r.currency,opening:0,income:0,expense:0,transferIn:0,transferOut:0,openingAdded:0,closing:0});
+  const s=summary.get(k);const balance=round2((balances.get(k)||0)+r.delta);balances.set(k,balance);s.closing=balance;
+  if(start&&r.date<start){s.opening=round2(s.opening+r.delta);continue;}
+  if(r.type==='期初')s.openingAdded+=r.delta;
+  else if(r.type==='轉入')s.transferIn+=r.delta;
+  else if(r.type==='轉出')s.transferOut-=r.delta;
+  else if(r.delta>0)s.income+=r.delta;else s.expense-=r.delta;
+  if(!direction||(direction==='in'?r.delta>0:r.delta<0))details.push({...r,balance});
+ }
+ return {summary:[...summary.values()],details};
+}
+function cashbookReport(start,end,account='',currency='',direction='',forReport=false){
+ const {summary,details}=cbReportData(start,end,account,currency,direction);
+ const headers=['日期','帳戶','幣別','摘要','收入','支出','原幣餘額','AUD 異動','來源'];
+ const raw=details.map(r=>[r.date,r.account,r.currency,r.type+' '+r.note+(r.raw&&r.account===CB_UNASSIGNED?' ['+r.raw+']':''),r.delta>0?r.delta:'',r.delta<0?-r.delta:'',r.balance,r.aud,r.source]);
+ if(forReport)currentReportRows=[headers,...raw];
+ const rows=details.map(r=>[esc(r.date),esc(r.account),esc(r.currency),esc(r.type+' '+r.note+(r.raw&&r.account===CB_UNASSIGNED?' ['+r.raw+']':'')),r.delta>0?cbMoney(r.currency,r.delta):'—',r.delta<0?cbMoney(r.currency,-r.delta):'—',cbMoney(r.currency,r.balance),moneyAud(r.aud),!forReport&&currentRole!=='viewer'&&['finance','transfer','receipt'].includes(r.source)?'<button class="cbEdit text-blue-700 font-bold" data-source="'+esc(r.source)+'" data-id="'+esc(r.id)+'">編輯來源</button>'+(r.source==='transfer'?' <button class="cbDelete text-red-700 font-bold" data-id="'+esc(r.id)+'">刪除</button>':''):esc(r.source)]);
+ return reportTitle('帳戶流水帳', (start||'全部')+' ～ '+(end||'全部')+'；待分配項目不是已核對銀行餘額。')+simpleTable(['帳戶','幣別','期初','本期新增期初','收入','支出','轉入','轉出','期末'],summary.map(s=>[esc(s.account),s.currency,...['opening','openingAdded','income','expense','transferIn','transferOut','closing'].map(k=>cbMoney(s.currency,s[k]))]))+'<div class="mt-4">'+simpleTable(headers,rows)+'</div>';
+}
+function renderCashbook(){
+ if(!$('cbCards'))return;
+ const balances=cbReportData('',today(),'','','').summary;
+ $('cbCards').innerHTML=[...CB_ACCOUNTS,CB_UNASSIGNED].map(a=>'<div class="metric"><div class="font-bold">'+esc(a)+'</div>'+CB_CURRENCIES.map(c=>'<div class="text-sm">'+c+' <b>'+cbMoney(c,balances.find(s=>s.account===a&&s.currency===c)?.closing||0)+'</b></div>').join('')+'</div>').join('');
+ $('cbReport').innerHTML=cashbookReport($('cbStart').value,$('cbEnd').value,$('cbFilterAccount').value,$('cbFilterCurrency').value,$('cbDirection').value);
+ $('cbSave').disabled=currentRole==='viewer';
+ $('cbReport').querySelectorAll('.cbEdit').forEach(b=>b.addEventListener('click',()=>{
+  if(b.dataset.source==='finance')editFinanceEntry(b.dataset.id);
+  else if(b.dataset.source==='receipt'){setTab('orders');const el=[...document.querySelectorAll('[data-edit-order]')].find(x=>x.dataset.editOrder===b.dataset.id);if(el)el.click();else alert('請於訂單作業搜尋 '+b.dataset.id+' 並編輯收款帳戶。');}
+  else{const t=cashbookTransfers.find(t=>t.id===b.dataset.id);if(!t)return;$('cbEditId').value=t.id;$('cbHeading').textContent='編輯轉帳';$('cbType').value='transfer';$('cbDate').value=t.entry_date;$('cbAccount').value=t.from_account;$('cbTo').value=t.to_account;$('cbCurrency').value=t.currency;$('cbFx').value=t.fx_per_aud;$('cbAmount').value=t.amount;$('cbNote').value=t.note;cbUpdate();}
+ }));
+ $('cbReport').querySelectorAll('.cbDelete').forEach(b=>b.addEventListener('click',async()=>{if(!confirm('刪除整筆轉帳（同時移除轉入及轉出）？'))return;try{const result=await api('/rest/v1/cashbook_transfers?id=eq.'+encodeURIComponent(b.dataset.id),{method:'DELETE',headers:{Prefer:'return=representation'}});if(!result?.length)throw new Error('未刪除紀錄');cbReset();await loadAll();}catch(e){alert(e.message);}}));
+}
+function cbUpdate(){
+ const transfer=$('cbType').value==='transfer';
+ $('cbToWrap').classList.toggle('hidden',!transfer);
+ $('cbParty').disabled=transfer;
+ $('cbFx').readOnly=$('cbCurrency').value==='AUD';
+ $('cbPreview').textContent=moneyAud(num($('cbAmount').value)/(num($('cbFx').value)||1));
+}
+function cbReset(){
+ $('cbForm').reset();$('cbEditId').value='';$('cbHeading').textContent='新增流水帳';$('cbDate').value=today();$('cbFx').value=1;$('cbTo').value='MA';$('cbMessage').textContent='';cbUpdate();
+}
+for(const id of ['cbAccount','cbTo'])$(id).innerHTML=CB_ACCOUNTS.map(a=>'<option>'+esc(a)+'</option>').join('');
+$('cbFilterAccount').innerHTML='<option value="">全部帳戶</option>'+[...CB_ACCOUNTS,CB_UNASSIGNED].map(a=>'<option>'+esc(a)+'</option>').join('');
+for(const id of ['cbStart','cbEnd','cbFilterAccount','cbFilterCurrency','cbDirection'])$(id).addEventListener('change',renderCashbook);
+$('cbCurrency').addEventListener('change',()=>{$('cbFx').value=financeDefaultFx($('cbCurrency').value);cbUpdate();});
+for(const id of ['cbAmount','cbFx','cbType'])$(id).addEventListener('input',cbUpdate);
+$('cbCancel').addEventListener('click',cbReset);
+$('cbRefresh').addEventListener('click',async()=>{try{await loadAll();}catch(e){alert(e.message);}});
+$('cbPrint').addEventListener('click',()=>window.print());
+$('cbExport').addEventListener('click',()=>{
+ const {details}=cbReportData($('cbStart').value,$('cbEnd').value,$('cbFilterAccount').value,$('cbFilterCurrency').value,$('cbDirection').value);
+ const rows=[['日期','帳戶','幣別','類型','摘要','收入','支出','原幣餘額','AUD異動'],...details.map(r=>[r.date,r.account,r.currency,r.type,r.note,r.delta>0?r.delta:'',r.delta<0?-r.delta:'',r.balance,r.aud])];
+ const cell=v=>{let s=String(v??'');if(typeof v==='string'&&/^[=+@\-\t\r]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"';};
+ downloadTextFile('cashbook_'+today()+'.csv','\uFEFF'+rows.map(r=>r.map(cell).join(',')).join('\r\n'),'text/csv;charset=utf-8');
+});
+$('cbForm').addEventListener('submit',async e=>{
+ e.preventDefault();if(!currentUser||!['admin','accounting','user'].includes(currentRole))return;
+ const btn=$('cbSave'),msg=$('cbMessage');if(btn.disabled)return;
+ const id=$('cbEditId').value,date=$('cbDate').value,type=$('cbType').value,account=$('cbAccount').value,currency=$('cbCurrency').value,fx=num($('cbFx').value),amount=round2(num($('cbAmount').value)),aud=round2(amount/fx),note=$('cbNote').value.trim();
+ if(!date||!CB_ACCOUNTS.includes(account)||!CB_CURRENCIES.includes(currency)||!Number.isFinite(amount)||!Number.isFinite(fx)||amount<=0||fx<=0||aud<=0||(currency==='AUD'&&fx!==1))return alert('請確認日期、幣別、金額及匯率。');
+ if(id&&type!=='transfer')return alert('編輯轉帳時不可變更交易類型，請先取消編輯。');
+ btn.disabled=true;
+ try{
+  let result;
+  if(type==='transfer'){
+   const to=$('cbTo').value;if(to===account||!CB_ACCOUNTS.includes(to))throw new Error('轉入與轉出帳戶不可相同');
+   const body={entry_date:date,from_account:account,to_account:to,currency,amount,fx_per_aud:fx,note};
+   result=await api('/rest/v1/cashbook_transfers'+(id?'?id=eq.'+encodeURIComponent(id):''),{method:id?'PATCH':'POST',headers:{Prefer:'return=representation'},body:JSON.stringify(body)});
+  }else{
+   const map=financeTypes[type];if(!map)throw new Error('未知帳務類型');
+   const body={entry_date:date,entry_type:type,entry_currency:currency,source_amount:amount,source_fx_per_aud:fx,amount_aud:aud,amount_twd:currency==='TWD'?amount:round2(aud*23),amount_cny:currency==='CNY'?amount:round2(aud*4.75),fx_twd_per_aud:23,direction:map[1],cash_flow_section:map[2],account_name:account,counterparty:$('cbParty').value.trim(),note,created_by:currentUser.id,updated_by:currentUser.id};
+   result=await api('/rest/v1/finance_entries',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify(body)});
+  }
+  if(!result?.length)throw new Error('未確認儲存成功');
+  cbReset();msg.textContent='已儲存';await loadAll();
+ }catch(e){msg.textContent='操作未確認完成：'+e.message+'。請先重新整理核對紀錄，再決定是否重試。';}
+ finally{btn.disabled=false;}
+});
+cbReset();
 resetFinanceForm();
 const monthStart=new Date(); monthStart.setDate(1); $('reportStartDate').value=monthStart.toISOString().slice(0,10); $('reportEndDate').value=today();
 resetOrder(); resetDispatch(); renderReport(); setTab('orders');
