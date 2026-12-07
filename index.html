@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>澳洲旅遊訂單、司機名冊與出車系統 V6.2.4</title>
+<title>澳洲旅遊訂單、司機名冊與出車系統 V6.2.5</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -72,10 +72,10 @@
 <div class="mx-auto flex max-w-[1800px] flex-wrap items-center justify-between gap-3 px-4 py-3">
 <div>
 <div class="flex flex-wrap items-center gap-2">
-<h1 class="text-xl font-black" id="mainSystemTitle">澳洲旅遊訂單、司機名冊與出車系統 V6.2.4</h1>
+<h1 class="text-xl font-black" id="mainSystemTitle">澳洲旅遊訂單、司機名冊與出車系統 V6.2.5</h1>
 <button class="no-print rounded-lg bg-slate-100 px-2 py-1 text-[11px] font-bold text-slate-600 hover:bg-slate-200" id="editCompanyNameBtn" type="button" title="自訂左上角顯示公司名稱">✎ 公司名稱</button>
 </div>
-<p class="text-xs font-bold text-emerald-600" id="statusText">登入中...</p><p class="text-[10px] font-bold text-blue-600" id="versionText">Core V6.2.4｜DB 檢查中</p>
+<p class="text-xs font-bold text-emerald-600" id="statusText">登入中...</p><p class="text-[10px] font-bold text-blue-600" id="versionText">Core V6.2.5｜DB 檢查中</p>
 </div>
 <div class="flex flex-wrap items-center gap-2">
 
@@ -343,7 +343,7 @@
 </form>
 </div>
 <div class="rounded-2xl border border-slate-200 bg-white shadow-sm">
-<div class="flex items-center justify-between border-b border-slate-200 p-4"><div><h2 class="text-lg font-black">登入帳號名冊</h2><p class="text-xs text-slate-500">可調整角色或停用帳號；不可停用自己。</p></div><button class="rounded-lg bg-slate-100 px-3 py-2 text-xs font-bold" id="refreshUsersBtn">重新整理</button></div>
+<div class="flex items-center justify-between border-b border-slate-200 p-4"><div><h2 class="text-lg font-black">登入帳號名冊</h2><p class="text-xs text-slate-500">可調整角色、重設使用者密碼或停用帳號；不可停用自己。</p></div><button class="rounded-lg bg-slate-100 px-3 py-2 text-xs font-bold" id="refreshUsersBtn">重新整理</button></div>
 <div class="max-h-[calc(100vh-180px)] overflow-auto thin-scroll">
 <table class="w-full min-w-[760px] text-xs"><thead class="table-head"><tr><th class="p-3">Email</th><th class="p-3">角色</th><th class="p-3">狀態</th><th class="p-3">建立日期</th><th class="p-3 text-right">操作</th></tr></thead><tbody id="usersListBody"></tbody></table>
 <div class="hidden p-10 text-center text-sm text-slate-500" id="usersEmpty">尚無帳號</div>
@@ -351,6 +351,17 @@
 </div>
 </div>
 </section>
+<dialog id="adminPasswordDialog" class="w-[min(92vw,440px)] rounded-2xl p-5 shadow-2xl backdrop:bg-slate-900/60">
+<form id="adminPasswordForm" class="space-y-3">
+<h2 class="text-lg font-black">管理員重設密碼</h2>
+<p id="adminPasswordTarget" class="break-all text-sm font-bold text-blue-700"></p>
+<p class="text-xs text-slate-500">請重新驗證目前管理員密碼。新密碼不會儲存在應用程式或備份紀錄中。</p>
+<div><label class="field-label" for="adminVerifyPassword">目前管理員密碼</label><input id="adminVerifyPassword" type="password" class="field" required autocomplete="current-password"/></div>
+<div><label class="field-label" for="adminResetNew">新密碼（至少12字元）</label><input id="adminResetNew" type="password" class="field" required minlength="12" autocomplete="new-password"/></div>
+<div><label class="field-label" for="adminResetConfirm">確認新密碼</label><input id="adminResetConfirm" type="password" class="field" required minlength="12" autocomplete="new-password"/></div>
+<p id="adminPasswordMessage" role="status" class="text-sm text-red-700"></p>
+<div class="flex gap-2"><button type="submit" id="adminPasswordSubmit" class="flex-1 rounded-lg bg-blue-600 p-3 font-bold text-white">確認重設</button><button type="button" id="adminPasswordCancel" class="rounded-lg bg-slate-100 p-3 font-bold">取消</button></div>
+</form></dialog>
 <section class="tabPanel hidden" id="tab-backup">
 <div class="space-y-4">
   <div class="rounded-2xl border border-amber-200 bg-amber-50 p-5 shadow-sm">
@@ -359,7 +370,7 @@
       <button class="rounded-lg bg-white px-4 py-2 text-xs font-bold text-amber-900 shadow-sm" id="refreshBackupCenterBtn" type="button">重新整理</button>
     </div>
     <div class="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4">
-      <div class="metric"><div class="text-xs text-slate-500">Core</div><div class="text-xl font-black" id="backupCoreVersion">V6.2.4</div></div>
+      <div class="metric"><div class="text-xs text-slate-500">Core</div><div class="text-xl font-black" id="backupCoreVersion">V6.2.5</div></div>
       <div class="metric"><div class="text-xs text-slate-500">DB</div><div class="text-xl font-black" id="backupDbVersion">讀取中</div></div>
       <div class="metric"><div class="text-xs text-slate-500">API</div><div class="text-xl font-black" id="backupApiVersion">讀取中</div></div>
       <div class="metric"><div class="text-xs text-slate-500">授權帳號</div><div class="break-all text-sm font-black" id="backupOwnerEmail">jacky0530@gmail.com</div></div>
@@ -469,9 +480,10 @@
 
 <script src="./config.js"></script>
 <script>
-const APP_VERSION = '6.2.4';
-// V6.2.4 (2026-12-07): recovery email, verified recovery session, password update, bounded login requests; DB unchanged.
-// V6.2.4: 其他帳務支援AUD/TWD/CNY原幣輸入、TWD/CNY餘額與編輯；預設匯率23 TWD/AUD、4.75 CNY/AUD，總帳仍以AUD計算。
+const APP_VERSION = '6.2.5';
+// V6.2.5: admin password reset with server-side authorization and password reauthentication; DB unchanged.
+// V6.2.5 (2026-12-07): recovery email, verified recovery session, password update, bounded login requests; DB unchanged.
+// V6.2.5: 其他帳務支援AUD/TWD/CNY原幣輸入、TWD/CNY餘額與編輯；預設匯率23 TWD/AUD、4.75 CNY/AUD，總帳仍以AUD計算。
 const CORE_API_VERSION = '6.1';
 const APP_CONFIG = window.APP_CONFIG || {};
 const SUPABASE_URL = String(APP_CONFIG.supabaseUrl || '').replace(/\/$/, '');
@@ -1077,6 +1089,10 @@ async function adminUsersApi(payload, retryAuth=true) {
     }
     if(!res.ok || data?.error){
       if(res.status===401) throw new Error('帳號管理授權失敗，請重新登入後再試。');
+      if(data?.error==='REAUTH_FAILED'||data?.error==='REAUTH_REQUIRED')throw new Error('目前管理員密碼驗證失敗。');
+      if(data?.error==='OTHER_ADMIN_PROTECTED')throw new Error('不可重設其他管理員密碼。');
+      if(data?.error==='PASSWORD_LENGTH_INVALID')throw new Error('新密碼長度不符合規則。');
+      if(data?.error==='PASSWORD_UPDATE_FAILED')throw new Error('Supabase 拒絕新密碼，請使用符合安全規則的不同密碼。');
       if(res.status===403) throw new Error('目前帳號沒有帳號管理權限。');
       throw new Error(data?.error || data?.message || `HTTP ${res.status}`);
     }
@@ -1087,6 +1103,35 @@ async function adminUsersApi(payload, retryAuth=true) {
   } finally { clearTimeout(timer); }
 }
 
+let adminPasswordTargetId='';
+let adminPasswordBusy=false;
+function openAdminPasswordDialog(id){
+ if(currentRole!=='admin'||adminPasswordBusy)return;
+ const target=managedUsers.find(u=>u.id===id);
+ if(!target||(target.role==='admin'&&id!==currentUser?.id))return;
+ adminPasswordTargetId=id;$('adminPasswordForm').reset();$('adminPasswordMessage').textContent='';
+ $('adminPasswordTarget').textContent=target.email||'';
+ $('adminPasswordDialog').showModal();
+}
+$('adminPasswordCancel').addEventListener('click',()=>{if(!adminPasswordBusy)$('adminPasswordDialog').close();});
+$('adminPasswordDialog').addEventListener('cancel',e=>{if(adminPasswordBusy)e.preventDefault();});
+$('adminPasswordDialog').addEventListener('close',()=>{$('adminPasswordForm').reset();adminPasswordTargetId='';});
+$('adminPasswordForm').addEventListener('submit',async e=>{
+ e.preventDefault();if(adminPasswordBusy||currentRole!=='admin'||!adminPasswordTargetId)return;
+ const password=$('adminResetNew').value,currentPassword=$('adminVerifyPassword').value,msg=$('adminPasswordMessage');
+ if(password.length<12||new TextEncoder().encode(password).length>72){msg.textContent='新密碼至少12字元，UTF-8 不超過72位元組。';return;}
+ if(password!==$('adminResetConfirm').value){msg.textContent='兩次新密碼不一致。';return;}
+ if(!confirm('確定重設 '+$('adminPasswordTarget').textContent+' 的登入密碼？'))return;
+ adminPasswordBusy=true;$('adminPasswordSubmit').disabled=true;$('adminPasswordCancel').disabled=true;msg.textContent='處理中…';
+ const self=adminPasswordTargetId===currentUser?.id;
+ try{
+  const result=await adminUsersApi({action:'reset_password',userId:adminPasswordTargetId,password,currentPassword});
+  if(!result?.success)throw new Error('未確認更新成功');
+  $('adminPasswordDialog').close();alert('密碼已更新，請使用新密碼登入。');
+  if(self){await supabase.auth.signOut();showLogin('密碼已更新，請重新登入。');}
+ }catch(err){msg.textContent='重設失敗：'+authMessage(err);$('adminVerifyPassword').value='';$('adminResetNew').value='';$('adminResetConfirm').value='';}
+ finally{adminPasswordBusy=false;$('adminPasswordSubmit').disabled=false;$('adminPasswordCancel').disabled=false;}
+});
 const roleLabels={admin:'管理員',user:'一般使用者',accounting:'會計',viewer:'唯讀'};
 async function loadManagedUsers(){
   if(currentRole!=='admin') return;
@@ -1105,8 +1150,9 @@ function renderManagedUsers(){
     <td class="p-3"><select class="userRoleSelect field py-1" data-id="${u.id}" ${u.id===currentUser?.id?'disabled':''}>${Object.entries(roleLabels).map(([k,v])=>`<option value="${k}" ${u.role===k?'selected':''}>${v}</option>`).join('')}</select></td>
     <td class="p-2"><span class="rounded-full px-2 py-1 font-bold ${u.is_active?'bg-emerald-50 text-emerald-700':'bg-red-50 text-red-700'}">${u.is_active?'啟用':'停用'}</span></td>
     <td class="p-3">${esc((u.created_at||'').slice(0,10))}</td>
-    <td class="p-3 text-right"><button class="toggleUserBtn rounded-lg px-3 py-1.5 font-bold ${u.is_active?'bg-red-50 text-red-700':'bg-emerald-50 text-emerald-700'}" data-id="${u.id}" data-active="${u.is_active}" ${u.id===currentUser?.id?'disabled title="不可停用自己"':''}>${u.is_active?'停用':'啟用'}</button></td>
+    <td class="p-3 text-right"><button type="button" class="resetUserPasswordBtn mr-2 rounded-lg bg-blue-50 px-3 py-1.5 font-bold text-blue-700" data-id="${esc(u.id)}" ${u.role==='admin'&&u.id!==currentUser?.id?'disabled title="不可重設其他管理員密碼"':''}>重設密碼</button><button class="toggleUserBtn rounded-lg px-3 py-1.5 font-bold ${u.is_active?'bg-red-50 text-red-700':'bg-emerald-50 text-emerald-700'}" data-id="${u.id}" data-active="${u.is_active}" ${u.id===currentUser?.id?'disabled title="不可停用自己"':''}>${u.is_active?'停用':'啟用'}</button></td>
   </tr>`).join('');
+  document.querySelectorAll('.resetUserPasswordBtn').forEach(btn=>btn.addEventListener('click',()=>openAdminPasswordDialog(btn.dataset.id)));
   document.querySelectorAll('.userRoleSelect').forEach(el=>el.addEventListener('change',async()=>{
     try{await adminUsersApi({action:'update',userId:el.dataset.id,role:el.value});await loadManagedUsers();}
     catch(e){alert(`角色更新失敗：${e.message}`);await loadManagedUsers();}
