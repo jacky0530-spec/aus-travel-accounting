@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>澳洲旅遊訂單、司機名冊與出車系統 V6.2.3</title>
+<title>澳洲旅遊訂單、司機名冊與出車系統 V6.2.4</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -50,7 +50,17 @@
 <div><label class="field-label">帳號 Email</label><input autocomplete="username" class="field" id="loginEmail" type="email"/></div>
 <div><label class="field-label">密碼</label><input autocomplete="current-password" class="field" id="loginPassword" type="password"/></div>
 <label class="flex items-center gap-2 text-sm"><input class="rounded" id="rememberMe" type="checkbox"/> 記住帳號</label>
+<div class="flex justify-between text-sm"><button type="button" id="toggleLoginPassword" class="text-slate-600">顯示密碼</button><button type="button" id="forgotPasswordBtn" class="font-bold text-blue-700">忘記密碼？</button></div>
 <button class="w-full rounded-xl bg-blue-600 py-3 font-bold text-white hover:bg-blue-700" id="loginBtn">登入系統</button>
+<p id="recoveryNotice" role="status" class="hidden rounded-lg bg-blue-50 p-3 text-sm text-blue-800"></p>
+<div id="recoveryPanel" class="hidden space-y-3 border-t pt-3">
+<h2 class="font-black text-lg">設定新密碼</h2>
+<p id="recoveryAccount" class="text-xs text-slate-600"></p>
+<label class="field-label" for="newPassword">新密碼（至少12個字元）</label><input id="newPassword" class="field" type="password" autocomplete="new-password"/>
+<label class="field-label" for="confirmNewPassword">再次確認新密碼</label><input id="confirmNewPassword" class="field" type="password" autocomplete="new-password"/>
+<button type="button" id="saveNewPassword" disabled class="w-full rounded-xl bg-blue-600 py-3 font-bold text-white disabled:opacity-50">儲存新密碼</button>
+<button type="button" id="cancelRecovery" class="w-full text-sm text-slate-600">取消，返回登入</button>
+</div>
 <button class="hidden w-full rounded-xl bg-slate-100 py-2.5 font-bold text-slate-700 hover:bg-slate-200" id="registerBtn">建立第一位管理員帳號</button>
 <p class="text-center text-xs font-bold text-slate-500" id="registerHint">公開註冊已關閉；請使用既有帳號登入。</p>
 <p class="hidden rounded-lg bg-red-50 p-3 text-sm font-bold text-red-700" id="loginError"></p>
@@ -62,10 +72,10 @@
 <div class="mx-auto flex max-w-[1800px] flex-wrap items-center justify-between gap-3 px-4 py-3">
 <div>
 <div class="flex flex-wrap items-center gap-2">
-<h1 class="text-xl font-black" id="mainSystemTitle">澳洲旅遊訂單、司機名冊與出車系統 V6.2.3</h1>
+<h1 class="text-xl font-black" id="mainSystemTitle">澳洲旅遊訂單、司機名冊與出車系統 V6.2.4</h1>
 <button class="no-print rounded-lg bg-slate-100 px-2 py-1 text-[11px] font-bold text-slate-600 hover:bg-slate-200" id="editCompanyNameBtn" type="button" title="自訂左上角顯示公司名稱">✎ 公司名稱</button>
 </div>
-<p class="text-xs font-bold text-emerald-600" id="statusText">登入中...</p><p class="text-[10px] font-bold text-blue-600" id="versionText">Core V6.2.3｜DB 檢查中</p>
+<p class="text-xs font-bold text-emerald-600" id="statusText">登入中...</p><p class="text-[10px] font-bold text-blue-600" id="versionText">Core V6.2.4｜DB 檢查中</p>
 </div>
 <div class="flex flex-wrap items-center gap-2">
 
@@ -349,7 +359,7 @@
       <button class="rounded-lg bg-white px-4 py-2 text-xs font-bold text-amber-900 shadow-sm" id="refreshBackupCenterBtn" type="button">重新整理</button>
     </div>
     <div class="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4">
-      <div class="metric"><div class="text-xs text-slate-500">Core</div><div class="text-xl font-black" id="backupCoreVersion">V6.2.3</div></div>
+      <div class="metric"><div class="text-xs text-slate-500">Core</div><div class="text-xl font-black" id="backupCoreVersion">V6.2.4</div></div>
       <div class="metric"><div class="text-xs text-slate-500">DB</div><div class="text-xl font-black" id="backupDbVersion">讀取中</div></div>
       <div class="metric"><div class="text-xs text-slate-500">API</div><div class="text-xl font-black" id="backupApiVersion">讀取中</div></div>
       <div class="metric"><div class="text-xs text-slate-500">授權帳號</div><div class="break-all text-sm font-black" id="backupOwnerEmail">jacky0530@gmail.com</div></div>
@@ -459,8 +469,9 @@
 
 <script src="./config.js"></script>
 <script>
-const APP_VERSION = '6.2.3';
-// V6.2.3: 其他帳務支援AUD/TWD/CNY原幣輸入、TWD/CNY餘額與編輯；預設匯率23 TWD/AUD、4.75 CNY/AUD，總帳仍以AUD計算。
+const APP_VERSION = '6.2.4';
+// V6.2.4 (2026-12-07): recovery email, verified recovery session, password update, bounded login requests; DB unchanged.
+// V6.2.4: 其他帳務支援AUD/TWD/CNY原幣輸入、TWD/CNY餘額與編輯；預設匯率23 TWD/AUD、4.75 CNY/AUD，總帳仍以AUD計算。
 const CORE_API_VERSION = '6.1';
 const APP_CONFIG = window.APP_CONFIG || {};
 const SUPABASE_URL = String(APP_CONFIG.supabaseUrl || '').replace(/\/$/, '');
@@ -479,6 +490,29 @@ if (!localStorage.getItem(AUTH_STORAGE_KEY) && LEGACY_AUTH_STORAGE_KEY && localS
 }
 const FEATURES = {orders:true,tourCosts:true,drivers:true,dispatch:true,reports:true,finance:true,userManagement:true,...(APP_CONFIG.features||{})};
 const authListeners = new Set();
+const recoveryParams = new URLSearchParams(location.hash.slice(1));
+const recoveryQuery = new URLSearchParams(location.search);
+let recoveryMode = recoveryParams.get('type')==='recovery' || recoveryQuery.get('type')==='recovery' || recoveryQuery.get('recover')==='1' || recoveryParams.has('error') || recoveryQuery.has('error');
+let recoveryToken = '';
+let recoveryBusy = false;
+async function authFetch(path, options={}, timeout=30000){
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),timeout);
+  try{
+    const response=await fetch(SUPABASE_URL+path,{...options,signal:controller.signal,headers:{apikey:SUPABASE_KEY,'Content-Type':'application/json',...(options.headers||{})}});
+    if(!response.ok)throw await parseAuthError(response);
+    return await response.json().catch(()=>({}));
+  }catch(e){if(e.name==='AbortError')throw new Error('連線逾時，請確認網路後再試。');throw e;}
+  finally{clearTimeout(timer);}
+}
+function authMessage(e){
+ const m=String(e?.message||e||'');
+ if(/invalid login credentials|invalid_credentials/i.test(m))return '帳號或密碼不正確，請重新輸入或使用忘記密碼。';
+ if(/otp_expired|expired|invalid.*token/i.test(m))return '驗證連結已失效，請重新申請密碼重設。';
+ if(e?.status===429||/rate limit|too many/i.test(m))return '操作過於頻繁，請稍後再試。';
+ if(/failed to fetch|networkerror|network request/i.test(m))return '無法連線至登入服務，請檢查網路。';
+ return m;
+}
 const emitAuth = (event, session) => authListeners.forEach(fn => { try { fn(event, session); } catch (e) { console.error(e); } });
 const parseAuthError = async res => { const data = await res.json().catch(()=>({})); const err = new Error(data?.msg || data?.message || data?.error_description || data?.error || `HTTP ${res.status}`); err.status=res.status; return err; };
 const saveSession = session => { if(session) localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(session)); else localStorage.removeItem(AUTH_STORAGE_KEY); };
@@ -525,7 +559,7 @@ async function ensureFreshSession(force=false){
 const supabase = { auth: {
   onAuthStateChange(fn){ authListeners.add(fn); queueMicrotask(()=>fn('INITIAL_SESSION',readSession())); return {data:{subscription:{unsubscribe:()=>authListeners.delete(fn)}}}; },
   async getSession(){ let session=readSession(); if(session?.expires_at && session.expires_at<=Math.floor(Date.now()/1000)+30) session=await refreshStoredSession(session); return {data:{session},error:null}; },
-  async signInWithPassword({email,password}){ try { latestAuthIssuedAt=Date.now(); const res=await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`,{method:'POST',headers:{apikey:SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify({email,password})}); if(!res.ok) throw await parseAuthError(res); const data=await res.json(); const session={...data,expires_at:Math.floor(Date.now()/1000)+Number(data.expires_in||3600)}; saveSession(session); emitAuth('SIGNED_IN',session); return {data:{session,user:session.user},error:null}; } catch(error){ return {data:{session:null,user:null},error}; } },
+  async signInWithPassword({email,password}){try{latestAuthIssuedAt=Date.now();const data=await authFetch('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email,password})});if(!data.access_token||!data.user)throw new Error('未取得有效登入憑證');const session={...data,expires_at:Math.floor(Date.now()/1000)+Number(data.expires_in||3600)};saveSession(session);emitAuth('SIGNED_IN',session);return {data:{session,user:session.user},error:null};}catch(error){return {data:{session:null,user:null},error};}},
   async signUp({email,password}){ try { const res=await fetch(`${SUPABASE_URL}/auth/v1/signup`,{method:'POST',headers:{apikey:SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify({email,password})}); if(!res.ok) throw await parseAuthError(res); const data=await res.json(); const session=data.access_token?{...data,expires_at:Math.floor(Date.now()/1000)+Number(data.expires_in||3600)}:null; if(session){saveSession(session);emitAuth('SIGNED_IN',session);} return {data:{session,user:data.user||session?.user||null},error:null}; } catch(error){ return {data:{session:null,user:null},error}; } },
   async signOut(){ const session=readSession(); try { if(session?.access_token) await fetch(`${SUPABASE_URL}/auth/v1/logout`,{method:'POST',headers:{apikey:SUPABASE_KEY,Authorization:`Bearer ${session.access_token}`}}); } catch{} saveSession(null); emitAuth('SIGNED_OUT',null); return {error:null}; }
 }};
@@ -577,6 +611,7 @@ function renderBranding(){
 async function loadPublicCompanyName(){
   try{
     const res=await fetch(`${SUPABASE_URL}/rest/v1/rpc/get_app_settings`,{
+      signal:AbortSignal.timeout(15000),
       method:'POST',
       headers:{apikey:SUPABASE_KEY,'Content-Type':'application/json'},
       body:'{}'
@@ -735,6 +770,7 @@ function showLogin(message='') {
 }
 
 async function handleSession(session) {
+  if(recoveryMode)return;
   accessToken = session?.access_token || '';
   currentUser = session?.user || null;
   if (!session?.user) { await refreshBootstrapStatus(); showLogin(); return; }
@@ -758,6 +794,7 @@ async function handleSession(session) {
 }
 
 function scheduleSession(session, delay=80) {
+  if(recoveryMode)return;
   const seq = ++authSequence;
   clearTimeout(sessionTimer);
   sessionTimer = setTimeout(() => {
@@ -790,20 +827,74 @@ $('loginBtn').addEventListener('click', async()=>{
   if (!email || !password) return showLogin('請輸入帳號與密碼。');
   const btn = $('loginBtn'); btn.disabled=true; btn.textContent='登入中...';
   try {
-    const { data, error } = await withTimeout(supabase.auth.signInWithPassword({email,password}),15000,'登入');
+    const { data, error } = await supabase.auth.signInWithPassword({email,password});
     if (error) throw error;
     if (!data?.session) throw new Error('登入成功但未取得Session，請重新整理後再試。');
     if ($('rememberMe').checked) localStorage.setItem(EMAIL_STORAGE_KEY,email); else localStorage.removeItem(EMAIL_STORAGE_KEY);
     $('loginError').classList.add('hidden');
     // 直接處理本次登入回傳的Session，避免等待Auth事件時畫面卡住。
     scheduleSession(data.session, 0);
-  } catch(e) { showLogin(`登入失敗：${e.message}`); }
+  } catch(e) { showLogin(`登入失敗：${authMessage(e)}`); }
   finally { btn.disabled=false; btn.textContent='登入系統'; }
 });
 
 
+// Password recovery stays separate from the normal application session.
+function recoveryNotice(message){$('recoveryNotice').textContent=message;$('recoveryNotice').classList.remove('hidden');}
+function showRecoveryPanel(){
+ $('loginScreen').classList.remove('hidden');$('app').classList.add('hidden');
+ for(const id of ['loginEmail','loginPassword','rememberMe','toggleLoginPassword','forgotPasswordBtn','loginBtn','registerBtn','registerHint']) $(id).disabled=true;
+ $('recoveryPanel').classList.remove('hidden');
+}
+function clearRecoveryURL(){const url=new URL(location.href);url.hash='';for(const k of ['recover','type','token_hash','code','error','error_code','error_description'])url.searchParams.delete(k);history.replaceState(null,'',url.pathname+url.search);}
+function exitRecovery(message){
+ recoveryToken='';recoveryMode=false;clearRecoveryURL();saveSession(null);accessToken='';currentUser=null;currentRole='';
+ $('newPassword').value='';$('confirmNewPassword').value='';$('loginPassword').value='';
+ $('recoveryPanel').classList.add('hidden');
+ for(const id of ['loginEmail','loginPassword','rememberMe','toggleLoginPassword','forgotPasswordBtn','loginBtn','registerBtn','registerHint']) $(id).disabled=false;
+ $('loginError').classList.add('hidden');showLogin();recoveryNotice(message);refreshBootstrapStatus();
+}
+$('toggleLoginPassword').addEventListener('click',()=>{const p=$('loginPassword');p.type=p.type==='password'?'text':'password';$('toggleLoginPassword').textContent=p.type==='password'?'顯示密碼':'隱藏密碼';});
+$('forgotPasswordBtn').addEventListener('click',async()=>{
+ const email=$('loginEmail').value.trim();
+ if(!email||!$('loginEmail').checkValidity())return showLogin('請先輸入有效的 Email。');
+ const btn=$('forgotPasswordBtn');btn.disabled=true;$('loginError').classList.add('hidden');
+ try{
+   const redirect=new URL('./',location.href);redirect.search='?recover=1';redirect.hash='';
+   await authFetch('/auth/v1/recover?redirect_to='+encodeURIComponent(redirect.href),{method:'POST',body:JSON.stringify({email})});
+   recoveryNotice('若此帳號存在且可接收信件，請至信箱查看最新密碼重設信件。');
+ }catch(e){showLogin('寄送失敗：'+authMessage(e));}finally{btn.disabled=false;}
+});
+async function initRecovery(){
+ showRecoveryPanel();$('saveNewPassword').disabled=true;
+ if(recoveryParams.has('error')||recoveryQuery.has('error')){exitRecovery('重設連結已失效，請重新申請。');return;}
+ const token=recoveryParams.get('access_token');
+ clearRecoveryURL();
+ if(!token||recoveryParams.get('type')!=='recovery'){exitRecovery('缺少有效重設憑證，請重新申請。');return;}
+ try{
+   const user=await authFetch('/auth/v1/user',{headers:{Authorization:'Bearer '+token}});
+   if(!user.id)throw new Error('驗證失敗');
+   recoveryToken=token;$('recoveryAccount').textContent=user.email||'';$('saveNewPassword').disabled=false;
+   recoveryNotice('驗證完成，請設定新密碼。');
+ }catch(e){exitRecovery('驗證失敗：'+authMessage(e));}
+}
+$('cancelRecovery').addEventListener('click',()=>{if(!recoveryBusy)exitRecovery('已取消密碼重設。');});
+$('saveNewPassword').addEventListener('click',async()=>{
+ if(recoveryBusy||!recoveryToken)return;
+ const password=$('newPassword').value;
+ if(password.length<12)return recoveryNotice('新密碼至少需要12個字元。');
+ if(password!==$('confirmNewPassword').value)return recoveryNotice('兩次輸入的密碼不一致。');
+ recoveryBusy=true;$('saveNewPassword').disabled=true;$('cancelRecovery').disabled=true;
+ try{
+   await authFetch('/auth/v1/user',{method:'PUT',headers:{Authorization:'Bearer '+recoveryToken},body:JSON.stringify({password})});
+   try{await authFetch('/auth/v1/logout?scope=global',{method:'POST',headers:{Authorization:'Bearer '+recoveryToken}},10000);}catch(e){console.warn('Recovery session logout failed');}
+   exitRecovery('密碼已更新，請使用新密碼登入。');
+ }catch(e){recoveryNotice('更新失敗：'+authMessage(e));}
+ finally{recoveryBusy=false;$('saveNewPassword').disabled=!recoveryToken;$('cancelRecovery').disabled=false;}
+});
 // 背景初始化，不使用頂層 await，避免登入頁卡死。
 (async()=>{
+  if(recoveryMode){await initRecovery();return;}
   try { await refreshBootstrapStatus(); }
   catch (e) { console.error('bootstrap status failed', e); }
   try {
