@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>澳洲旅遊訂單、司機名冊與出車系統 V6.3.1</title>
+<title>澳洲旅遊訂單、司機名冊與出車系統 V6.3.2</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -72,10 +72,10 @@
 <div class="mx-auto flex max-w-[1800px] flex-wrap items-center justify-between gap-3 px-4 py-3">
 <div>
 <div class="flex flex-wrap items-center gap-2">
-<h1 class="text-xl font-black" id="mainSystemTitle">澳洲旅遊訂單、司機名冊與出車系統 V6.3.1</h1>
+<h1 class="text-xl font-black" id="mainSystemTitle">澳洲旅遊訂單、司機名冊與出車系統 V6.3.2</h1>
 <button class="no-print rounded-lg bg-slate-100 px-2 py-1 text-[11px] font-bold text-slate-600 hover:bg-slate-200" id="editCompanyNameBtn" type="button" title="自訂左上角顯示公司名稱">✎ 公司名稱</button>
 </div>
-<p class="text-xs font-bold text-emerald-600" id="statusText">登入中...</p><p class="text-[10px] font-bold text-blue-600" id="versionText">Core V6.3.1｜DB 檢查中</p>
+<p class="text-xs font-bold text-emerald-600" id="statusText">登入中...</p><p class="text-[10px] font-bold text-blue-600" id="versionText">Core V6.3.2｜DB 檢查中</p>
 </div>
 <div class="flex flex-wrap items-center gap-2">
 
@@ -370,7 +370,7 @@
       <button class="rounded-lg bg-white px-4 py-2 text-xs font-bold text-amber-900 shadow-sm" id="refreshBackupCenterBtn" type="button">重新整理</button>
     </div>
     <div class="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4">
-      <div class="metric"><div class="text-xs text-slate-500">Core</div><div class="text-xl font-black" id="backupCoreVersion">V6.3.1</div></div>
+      <div class="metric"><div class="text-xs text-slate-500">Core</div><div class="text-xl font-black" id="backupCoreVersion">V6.3.2</div></div>
       <div class="metric"><div class="text-xs text-slate-500">DB</div><div class="text-xl font-black" id="backupDbVersion">讀取中</div></div>
       <div class="metric"><div class="text-xs text-slate-500">API</div><div class="text-xl font-black" id="backupApiVersion">讀取中</div></div>
       <div class="metric"><div class="text-xs text-slate-500">授權帳號</div><div class="break-all text-sm font-black" id="backupOwnerEmail">jacky0530@gmail.com</div></div>
@@ -511,7 +511,8 @@
 
 <script src="./config.js"></script>
 <script>
-const APP_VERSION = '6.3.1';
+const APP_VERSION = '6.3.2';
+// V6.3.2: 訂單報表新增代理成本、出車成本、毛利及毛利率；共用出車按不同訂單均分至分，CSV同步，DB不變。
 // V6.3.1: 訂單報表、篩選、逐單匯出與完整分頁讀取；DB不變。
 // V6.3.0: five-account cashbook, source-linked receipts and finance entries, atomic same-currency transfers, date filters and CSV.
 // V6.3.0: admin password reset with server-side authorization and password reauthentication; DB unchanged.
@@ -984,8 +985,8 @@ async function loadAll() {
     cashbookFetchAll('finance_entries','entry_date.desc,id.asc'),
     cashbookFetchAll('order_items','service_date.asc,line_no.asc,id.asc'),
     api('/rest/v1/drivers?select=*&order=is_active.desc,name.asc'),
-    api('/rest/v1/dispatches?select=*&order=dispatch_date.desc,created_at.desc'),
-    api('/rest/v1/dispatch_items?select=*'),
+    cashbookFetchAll('dispatches','dispatch_date.desc,id.asc'),
+    cashbookFetchAll('dispatch_items','dispatch_id.asc,order_item_id.asc'),
     cashbookFetchAll('order_receipts','receipt_date.asc,id.asc'),
     api('/rest/v1/tour_agents?select=*&order=is_active.desc,name.asc'),
     api('/rest/v1/tour_products?select=*&order=is_active.desc,product_name.asc'),
@@ -2225,11 +2226,25 @@ function renderCashflow(start,end){
     ]);
 }
 
+function allocateOrderDispatchCosts(items,links,dispatches){
+ const itemOwners=new Map(items.map(i=>[i.id,i.order_id])),owners=new Map(),allocated=new Map();
+ for(const l of links){const owner=itemOwners.get(l.order_item_id);if(!owner)continue;if(!owners.has(l.dispatch_id))owners.set(l.dispatch_id,new Set());owners.get(l.dispatch_id).add(owner);}
+ let unallocatedCents=0;
+ for(const d of dispatches){
+  const cents=Math.round(num(d.total_cost_aud)*100);
+  const ids=[...(owners.get(d.id)||[])].sort();
+  if(!ids.length){unallocatedCents+=cents;continue;}
+  const base=Math.trunc(cents/ids.length),rem=cents-base*ids.length;
+  ids.forEach((id,i)=>allocated.set(id,(allocated.get(id)||0)+base+(i<Math.abs(rem)?Math.sign(rem):0)));
+ }
+ return {allocated,unallocatedCents};
+}
 function buildOrderReportRows(start,end,filters){
  const itemsByOrder=new Map(),receiptsByOrder=new Map();
  for(const i of allOrderItems){if(!itemsByOrder.has(i.order_id))itemsByOrder.set(i.order_id,[]);itemsByOrder.get(i.order_id).push(i);}
  for(const r of orderReceipts){if(!receiptsByOrder.has(r.order_id))receiptsByOrder.set(r.order_id,[]);receiptsByOrder.get(r.order_id).push(r);}
  const out=[];
+ const dispatchAllocation=allocateOrderDispatchCosts(allOrderItems,dispatchLinks,allDispatches).allocated;
  for(const o of allOrders){
   const items=(itemsByOrder.get(o.id)||[]).slice().sort((a,b)=>String(a.service_date||'').localeCompare(String(b.service_date||''))||num(a.line_no)-num(b.line_no));
   const receipts=receiptsByOrder.get(o.id)||[];
@@ -2249,7 +2264,12 @@ function buildOrderReportRows(start,end,filters){
   const dates=items.map(i=>i.service_date).filter(Boolean);
   const details=items.map(i=>[i.service_date,i.category,i.trip_detail||i.ticket_info].filter(Boolean).join(' ')).join('；');
   const currencies=['AUD','TWD','CNY'].map(c=>round2(receipts.filter(r=>r.currency===c).reduce((s,r)=>s+num(r.amount_foreign),0)));
-  out.push({number:o.order_number||o.id,external:o.external_order_number||'',date:o.order_date||'',first:dates[0]||'',last:dates.at(-1)||'',customer:o.customer||'',agent:o.agent_name||'',mode:reportModeName(o.mode),categories:[...new Set(items.map(itemCategory))].join('、'),details,pax:num(o.pax),itemCount:items.length,cancelled,closed,due,sales:round2(o.amount),accounting:round2(accountingOrderAmount(o)),received:round2(receivedAud(o)),discount:round2(receiptDiscountAud(o)),refund:round2(orderRefundAud(o)),currencies,note:o.note||''});
+  const agentCost=round2(items.reduce((s,i)=>s+num(i.actual_cost_aud),0));
+  const dispatchCost=round2((dispatchAllocation.get(o.id)||0)/100);
+  const totalCost=round2(agentCost+dispatchCost);
+  const netSales=round2(orderSalesExTaxAud(o)-receiptDiscountAud(o)-orderRefundAud(o));
+  const profit=round2(netSales-totalCost),margin=netSales>0?round2(profit/netSales*100):null;
+  out.push({agentCost,dispatchCost,totalCost,netSales,profit,margin,number:o.order_number||o.id,external:o.external_order_number||'',date:o.order_date||'',first:dates[0]||'',last:dates.at(-1)||'',customer:o.customer||'',agent:o.agent_name||'',mode:reportModeName(o.mode),categories:[...new Set(items.map(itemCategory))].join('、'),details,pax:num(o.pax),itemCount:items.length,cancelled,closed,due,sales:round2(o.amount),accounting:round2(accountingOrderAmount(o)),received:round2(receivedAud(o)),discount:round2(receiptDiscountAud(o)),refund:round2(orderRefundAud(o)),currencies,note:o.note||''});
  }
  return out.sort((a,b)=>b.date.localeCompare(a.date)||String(a.number).localeCompare(String(b.number)));
 }
@@ -2258,13 +2278,15 @@ function renderOrderReport(start,end){
  currentReportRows=[];
  if(start&&end&&start>end)return '<p class="text-red-700">開始日期不可晚於結束日期。</p>';
  const data=buildOrderReportRows(start,end,filters);
- const headers=['訂單編號','外部單號','接單日期','首次行程','最後行程','旅客','代理／來源','經營模式','分類','行程明細','人數','明細數','訂單狀態','結案狀態','銷售AUD','會計應收AUD','已收AUD','收款優惠AUD','退款AUD','尚應收AUD','AUD原幣實收','TWD原幣實收','CNY原幣實收','備註'];
- const raw=data.map(r=>[r.number,r.external,r.date,r.first,r.last,r.customer,r.agent,r.mode,r.categories,r.details,r.pax,r.itemCount,r.cancelled?'已取消':'有效',r.closed?'已結案':'未結案',r.sales,r.accounting,r.received,r.discount,r.refund,r.due,...r.currencies,r.note]);
+ const headers=['訂單編號','外部單號','接單日期','首次行程','最後行程','旅客','代理／來源','經營模式','分類','行程明細','人數','明細數','訂單狀態','結案狀態','銷售AUD','會計應收AUD','已收AUD','收款優惠AUD','退款AUD','尚應收AUD','淨銷售AUD','代理成本AUD','出車成本AUD','總成本AUD','毛利AUD','毛利率%','AUD原幣實收','TWD原幣實收','CNY原幣實收','備註'];
+ const raw=data.map(r=>[r.number,r.external,r.date,r.first,r.last,r.customer,r.agent,r.mode,r.categories,r.details,r.pax,r.itemCount,r.cancelled?'已取消':'有效',r.closed?'已結案':'未結案',r.sales,r.accounting,r.received,r.discount,r.refund,r.due,r.netSales,r.agentCost,r.dispatchCost,r.totalCost,r.profit,r.margin??'',...r.currencies,r.note]);
  if(raw.length)currentReportRows=[headers,...raw];
  const active=data.filter(r=>!r.cancelled),sum=k=>round2(active.reduce((s,r)=>s+r[k],0));
  return reportTitle('訂單報表（逐單彙總）',(start||'不限')+' ～ '+(end||'不限')+'｜'+$('orDateBasis').selectedOptions[0].textContent+'；日期只篩選訂單，金額為整張訂單目前累計，不是期間現金流。取消訂單不納入上方金額合計。')
  +summaryCards([['篩選訂單',data.length.toLocaleString()+' 筆'],['有效訂單銷售',moneyAud(sum('sales'))],['有效訂單已收',moneyAud(sum('received'))],['有效訂單尚應收',moneyAud(sum('due'))],['有效訂單退款',moneyAud(sum('refund'))]])
- +simpleTable(headers,raw.map(row=>row.map((v,i)=>i>=14&&i<=19?moneyAud(v):i>=20&&i<=22?num(v).toLocaleString('en-US',{maximumFractionDigits:2}):esc(v))));
+ +summaryCards([['代理成本',moneyAud(sum('agentCost'))],['出車成本',moneyAud(sum('dispatchCost'))],['總成本',moneyAud(sum('totalCost'))],['毛利',moneyAud(sum('profit')),sum('profit')<0?'text-red-700':'text-emerald-700'],['毛利率',sum('netSales')>0?round2(sum('profit')/sum('netSales')*100).toFixed(2)+'%':'—']])
+ +'<p class="mb-3 text-xs text-slate-600">淨銷售＝未稅會計收入－收款優惠－退款；毛利＝淨銷售－已登記代理與出車成本（不含一般營業費用）。共用出車按不同訂單均分，先分攤全部訂單再篩選；取消訂單不列摘要。尚未登記的成本不含在內，毛利可能高估。全庫未連結出車成本：'+moneyAud(allocateOrderDispatchCosts(allOrderItems,dispatchLinks,allDispatches).unallocatedCents/100)+'（不納入逐單成本）。</p>'
+ +simpleTable(headers,raw.map(row=>row.map((v,i)=>i===24?'<b class="'+(v<0?'text-red-700':'text-emerald-700')+'">'+moneyAud(v)+'</b>':i>=14&&i<=23?moneyAud(v):i===25?(v===''?'—':Number(v).toFixed(2)+'%'):i>=26&&i<=28?num(v).toLocaleString('en-US',{maximumFractionDigits:2}):esc(v))));
 }
 for(const id of ['orDateBasis','orStatus','orCase','orPayment','orMode','orCategory'])$(id).addEventListener('change',renderReport);
 $('orSearch').addEventListener('input',renderReport);
