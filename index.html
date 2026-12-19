@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>澳洲旅遊訂單、司機名冊與出車系統 V6.3.2</title>
+<title>澳洲旅遊訂單、司機名冊與出車系統 V6.3.3</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -72,10 +72,10 @@
 <div class="mx-auto flex max-w-[1800px] flex-wrap items-center justify-between gap-3 px-4 py-3">
 <div>
 <div class="flex flex-wrap items-center gap-2">
-<h1 class="text-xl font-black" id="mainSystemTitle">澳洲旅遊訂單、司機名冊與出車系統 V6.3.2</h1>
+<h1 class="text-xl font-black" id="mainSystemTitle">澳洲旅遊訂單、司機名冊與出車系統 V6.3.3</h1>
 <button class="no-print rounded-lg bg-slate-100 px-2 py-1 text-[11px] font-bold text-slate-600 hover:bg-slate-200" id="editCompanyNameBtn" type="button" title="自訂左上角顯示公司名稱">✎ 公司名稱</button>
 </div>
-<p class="text-xs font-bold text-emerald-600" id="statusText">登入中...</p><p class="text-[10px] font-bold text-blue-600" id="versionText">Core V6.3.2｜DB 檢查中</p>
+<p class="text-xs font-bold text-emerald-600" id="statusText">登入中...</p><p class="text-[10px] font-bold text-blue-600" id="versionText">Core V6.3.3｜DB 檢查中</p>
 </div>
 <div class="flex flex-wrap items-center gap-2">
 
@@ -227,8 +227,8 @@
 </div>
 <div class="grid grid-cols-2 gap-2 p-4 md:grid-cols-5"><div class="metric"><div class="text-xs text-slate-500">訂單數</div><div class="text-xl font-black" id="metricCount">0</div></div><div class="metric"><div class="text-xs text-slate-500">銷售 AUD</div><div class="text-xl font-black text-blue-700" id="metricSalesAud">A$0.00</div></div><div class="metric"><div class="text-xs text-slate-500">已收 AUD</div><div class="text-xl font-black text-emerald-700" id="metricReceived">A$0.00</div></div><div class="metric"><div class="text-xs text-slate-500">應收 AUD</div><div class="text-xl font-black text-amber-700" id="metricAr">A$0.00</div></div><div class="metric"><div class="text-xs text-slate-500">未付出車成本 AUD</div><div class="text-xl font-black text-red-700" id="metricAp">A$0.00</div></div></div>
 <div class="max-h-[calc(100vh-330px)] min-h-[400px] overflow-auto thin-scroll border-t border-slate-200">
-<table class="w-full min-w-[980px] table-fixed text-left text-[11px]">
-<thead class="table-head text-slate-600"><tr><th class="w-[13%] p-2">訂單／外部單號</th><th class="w-[14%] p-2">旅客／聯絡</th><th class="w-[22%] p-2">行程明細</th><th class="w-[8%] p-2 text-right">銷售 AUD</th><th class="w-[10%] p-2 text-right">已收／應收</th><th class="w-[13%] p-2">出車安排</th><th class="w-[9%] p-2">狀態</th><th class="w-[11%] p-2 text-right">操作</th></tr></thead>
+<table class="w-full min-w-[1100px] table-fixed text-left text-[11px]">
+<thead class="table-head text-slate-600"><tr><th class="w-[12%] p-2">訂單／外部單號</th><th class="w-[13%] p-2">旅客／聯絡</th><th class="w-[17%] p-2">行程明細</th><th class="w-[8%] p-2 text-right">銷售 AUD</th><th class="w-[11%] p-2 text-right">單筆訂單損益 AUD</th><th class="w-[10%] p-2 text-right">已收／應收</th><th class="w-[10%] p-2">出車安排</th><th class="w-[9%] p-2">狀態</th><th class="w-[10%] p-2 text-right">操作</th></tr></thead>
 <tbody id="orderListBody"></tbody>
 </table>
 <div class="hidden p-10 text-center text-sm text-slate-500" id="orderEmpty">沒有符合條件的訂單</div>
@@ -370,7 +370,7 @@
       <button class="rounded-lg bg-white px-4 py-2 text-xs font-bold text-amber-900 shadow-sm" id="refreshBackupCenterBtn" type="button">重新整理</button>
     </div>
     <div class="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4">
-      <div class="metric"><div class="text-xs text-slate-500">Core</div><div class="text-xl font-black" id="backupCoreVersion">V6.3.2</div></div>
+      <div class="metric"><div class="text-xs text-slate-500">Core</div><div class="text-xl font-black" id="backupCoreVersion">V6.3.3</div></div>
       <div class="metric"><div class="text-xs text-slate-500">DB</div><div class="text-xl font-black" id="backupDbVersion">讀取中</div></div>
       <div class="metric"><div class="text-xs text-slate-500">API</div><div class="text-xl font-black" id="backupApiVersion">讀取中</div></div>
       <div class="metric"><div class="text-xs text-slate-500">授權帳號</div><div class="break-all text-sm font-black" id="backupOwnerEmail">jacky0530@gmail.com</div></div>
@@ -509,9 +509,17 @@
 </main>
 </div>
 
+<dialog id="orderProfitDialog" class="w-[min(92vw,480px)] rounded-2xl p-5 shadow-2xl backdrop:bg-slate-900/60"><form id="orderProfitForm" class="space-y-3">
+<h2 class="text-lg font-black">修正單筆訂單損益</h2><p id="orderProfitTarget" class="text-sm font-bold text-blue-700"></p>
+<div class="rounded-xl bg-slate-50 p-3 text-sm"><div id="orderProfitBreakdown"></div><div id="orderProfitAuto" class="mt-1 font-bold"></div></div>
+<label class="flex items-center gap-2 text-sm font-bold"><input id="orderProfitManual" type="checkbox"> 使用人工修正損益（AUD）</label>
+<div id="orderProfitFields" class="space-y-2"><label for="orderProfitValue" class="field-label">單筆訂單損益 AUD（可為負數或 0）</label><input id="orderProfitValue" class="field" type="number" step="0.01" min="-999999999999.99" max="999999999999.99"><label for="orderProfitReason" class="field-label">修正原因</label><textarea id="orderProfitReason" class="field" rows="2" maxlength="500"></textarea></div>
+<p class="text-xs text-slate-500">取消勾選即可恢復自動計算。人工修正只影響逐單管理損益與匯出，不更動原始收付款、成本或總帳。</p><p id="orderProfitMessage" class="text-xs text-red-700" role="status"></p>
+<div class="flex gap-2"><button id="orderProfitSave" type="submit" class="flex-1 rounded-lg bg-blue-600 p-3 font-bold text-white">儲存</button><button id="orderProfitCancel" type="button" class="rounded-lg bg-slate-100 p-3 font-bold">取消</button></div></form></dialog>
 <script src="./config.js"></script>
 <script>
-const APP_VERSION = '6.3.2';
+const APP_VERSION = '6.3.3';
+// V6.3.3: 單筆訂單管理損益可人工修正，訂單總覽與報表同步。
 // V6.3.2: 訂單報表新增代理成本、出車成本、毛利及毛利率；共用出車按不同訂單均分至分，CSV同步，DB不變。
 // V6.3.1: 訂單報表、篩選、逐單匯出與完整分頁讀取；DB不變。
 // V6.3.0: five-account cashbook, source-linked receipts and finance entries, atomic same-currency transfers, date filters and CSV.
@@ -1306,6 +1314,7 @@ function filteredOrders(){
 
 function renderOrderList(){
   const rows=filteredOrders();
+  const profitAllocation=allocateOrderDispatchCosts(allOrderItems,dispatchLinks,allDispatches).allocated;
   $('metricCount').textContent=rows.length.toLocaleString();
   $('metricSalesAud').textContent=moneyAud(rows.reduce((s,o)=>s+num(o.amount),0));
   $('metricReceived').textContent=moneyAud(rows.reduce((s,o)=>s+receivedAud(o),0));
@@ -1328,6 +1337,7 @@ function renderOrderList(){
       <td class="p-2 break-words"><b>${esc(o.customer)}</b><div class="text-[11px] text-slate-500">${esc(o.contact_phone||'-')}／${esc(o.contact_email||'-')}</div></td>
       <td class="p-2">${itemHtml||'<span class="text-slate-400">無明細</span>'}</td>
       <td class="p-2 text-right"><b>${moneyAud(o.amount)}</b></td>
+      <td class="p-2 text-right">${orderProfitCell(o,orderProfitAmounts(o,items,profitAllocation))}</td>
       <td class="p-2 text-right"><b class="text-emerald-700">${moneyAud(receivedAud(o))}</b>${receiptDiscountAud(o)>0?`<div class="text-[11px] text-rose-700">收款優惠 ${moneyAud(receiptDiscountAud(o))}</div>`:''}<div class="text-[11px] ${arAud(o)>0?'text-amber-700':'text-slate-400'}">應收 ${moneyAud(arAud(o))}</div></td>
       <td class="p-2">${dispatchHtml}</td>
       <td class="p-3"><span class="rounded-full px-2 py-1 text-[11px] font-bold ${cancelled?'bg-red-100 text-red-700':o.case_status==='closed'?'bg-slate-200 text-slate-700':'bg-emerald-100 text-emerald-700'}">${cancelled?'已取消':o.case_status==='closed'?'已結案':'進行中'}</span>${quickStatusHtml}</td>
@@ -2239,6 +2249,52 @@ function allocateOrderDispatchCosts(items,links,dispatches){
  }
  return {allocated,unallocatedCents};
 }
+function orderProfitAmounts(o,items,dispatchAllocation){
+  const agentCost=round2(items.reduce((s,i)=>s+num(i.actual_cost_aud),0));
+  const dispatchCost=round2((dispatchAllocation.get(o.id)||0)/100);
+  const totalCost=round2(agentCost+dispatchCost);
+  const netSales=round2(orderSalesExTaxAud(o)-receiptDiscountAud(o)-orderRefundAud(o));
+  const profit=round2(netSales-totalCost),margin=netSales>0?round2(profit/netSales*100):null;
+
+ const manual=o.order_profit_override_aud!=null&&o.order_profit_override_aud!==''&&Number.isFinite(Number(o.order_profit_override_aud));
+ const finalProfit=manual?round2(o.order_profit_override_aud):profit;
+ return {agentCost,dispatchCost,totalCost,netSales,profit,margin,manual,finalProfit,finalMargin:netSales>0?round2(finalProfit/netSales*100):null,profitNote:o.order_profit_override_note||''};
+}
+function canEditOrderProfit(o){return !!o&&Object.hasOwn(o,'order_profit_override_aud')&&['admin','accounting'].includes(currentRole);}
+function orderProfitCell(o,p){
+ const color=p.finalProfit<0?'text-red-700':p.finalProfit>0?'text-emerald-700':'text-slate-600';
+ return '<b class="'+color+' whitespace-nowrap">'+moneyAud(p.finalProfit)+'</b><div class="text-[10px] '+(p.manual?'text-violet-700':'text-slate-500')+'">'+(p.manual?'人工修正':'自動估算')+'</div>'+(canEditOrderProfit(o)?'<button type="button" class="rounded bg-blue-50 px-2 py-1 mt-1 text-[11px] font-bold text-blue-700" data-profit-edit="'+esc(o.id)+'">修改</button>':'');
+}
+let profitEditTarget=null,profitEditBusy=false;
+function syncOrderProfitFields(){const on=$('orderProfitManual').checked;$('orderProfitFields').classList.toggle('hidden',!on);for(const id of ['orderProfitValue','orderProfitReason']){$(id).disabled=!on;$(id).required=on;}}
+function openOrderProfit(id){
+ const o=allOrders.find(x=>x.id===id);if(!canEditOrderProfit(o)||profitEditBusy)return;
+ const p=orderProfitAmounts(o,orderItemsFor(id),allocateOrderDispatchCosts(allOrderItems,dispatchLinks,allDispatches).allocated);
+ profitEditTarget={id,updated:o.order_profit_override_at||null};
+ $('orderProfitTarget').textContent=(o.order_number||id)+' ｜ '+(o.customer||'');
+ $('orderProfitBreakdown').textContent='淨銷售 '+moneyAud(p.netSales)+' − 代理成本 '+moneyAud(p.agentCost)+' − 出車成本 '+moneyAud(p.dispatchCost);
+ $('orderProfitAuto').textContent='自動毛利：'+moneyAud(p.profit);
+ $('orderProfitManual').checked=p.manual;$('orderProfitValue').value=p.finalProfit.toFixed(2);$('orderProfitReason').value=p.profitNote;$('orderProfitMessage').textContent='';
+ syncOrderProfitFields();$('orderProfitDialog').showModal();
+}
+$('orderProfitManual').addEventListener('change',syncOrderProfitFields);
+$('orderProfitCancel').addEventListener('click',()=>{if(!profitEditBusy)$('orderProfitDialog').close();});
+$('orderProfitDialog').addEventListener('cancel',e=>{if(profitEditBusy)e.preventDefault();});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-profit-edit]');if(b)openOrderProfit(b.dataset.profitEdit);});
+$('orderProfitForm').addEventListener('submit',async e=>{
+ e.preventDefault();if(profitEditBusy||!profitEditTarget)return;
+ const o=allOrders.find(x=>x.id===profitEditTarget.id);if(!canEditOrderProfit(o))return;
+ const manual=$('orderProfitManual').checked,raw=$('orderProfitValue').value.trim(),value=Number(raw),reason=$('orderProfitReason').value.trim(),msg=$('orderProfitMessage');
+ if(manual&&(!raw||!Number.isFinite(value)||Math.abs(value)>999999999999.99||!reason)){msg.textContent='請輸入有效損益金額及修正原因。';return;}
+ profitEditBusy=true;$('orderProfitSave').disabled=true;$('orderProfitCancel').disabled=true;msg.textContent='儲存中…';
+ try{
+  const filter=profitEditTarget.updated?'eq.'+encodeURIComponent(profitEditTarget.updated):'is.null';
+  const saved=await api('/rest/v1/orders?id=eq.'+encodeURIComponent(o.id)+'&order_profit_override_at='+filter+'&select=id,order_profit_override_aud,order_profit_override_note,order_profit_override_at',{method:'PATCH',headers:{Prefer:'return=representation'},body:JSON.stringify({order_profit_override_aud:manual?round2(value):null,order_profit_override_note:manual?reason:''})});
+  if(!Array.isArray(saved)||saved.length!==1)throw new Error('資料已變更或無權限，請重新整理後再試。');
+  Object.assign(o,saved[0]);renderOrderList();renderReport();$('orderProfitDialog').close();
+ }catch(err){msg.textContent='儲存失敗：'+err.message;}
+ finally{profitEditBusy=false;$('orderProfitSave').disabled=false;$('orderProfitCancel').disabled=false;}
+});
 function buildOrderReportRows(start,end,filters){
  const itemsByOrder=new Map(),receiptsByOrder=new Map();
  for(const i of allOrderItems){if(!itemsByOrder.has(i.order_id))itemsByOrder.set(i.order_id,[]);itemsByOrder.get(i.order_id).push(i);}
@@ -2264,12 +2320,8 @@ function buildOrderReportRows(start,end,filters){
   const dates=items.map(i=>i.service_date).filter(Boolean);
   const details=items.map(i=>[i.service_date,i.category,i.trip_detail||i.ticket_info].filter(Boolean).join(' ')).join('；');
   const currencies=['AUD','TWD','CNY'].map(c=>round2(receipts.filter(r=>r.currency===c).reduce((s,r)=>s+num(r.amount_foreign),0)));
-  const agentCost=round2(items.reduce((s,i)=>s+num(i.actual_cost_aud),0));
-  const dispatchCost=round2((dispatchAllocation.get(o.id)||0)/100);
-  const totalCost=round2(agentCost+dispatchCost);
-  const netSales=round2(orderSalesExTaxAud(o)-receiptDiscountAud(o)-orderRefundAud(o));
-  const profit=round2(netSales-totalCost),margin=netSales>0?round2(profit/netSales*100):null;
-  out.push({agentCost,dispatchCost,totalCost,netSales,profit,margin,number:o.order_number||o.id,external:o.external_order_number||'',date:o.order_date||'',first:dates[0]||'',last:dates.at(-1)||'',customer:o.customer||'',agent:o.agent_name||'',mode:reportModeName(o.mode),categories:[...new Set(items.map(itemCategory))].join('、'),details,pax:num(o.pax),itemCount:items.length,cancelled,closed,due,sales:round2(o.amount),accounting:round2(accountingOrderAmount(o)),received:round2(receivedAud(o)),discount:round2(receiptDiscountAud(o)),refund:round2(orderRefundAud(o)),currencies,note:o.note||''});
+  const amounts=orderProfitAmounts(o,items,dispatchAllocation);
+  out.push({...amounts,order:o,number:o.order_number||o.id,external:o.external_order_number||'',date:o.order_date||'',first:dates[0]||'',last:dates.at(-1)||'',customer:o.customer||'',agent:o.agent_name||'',mode:reportModeName(o.mode),categories:[...new Set(items.map(itemCategory))].join('、'),details,pax:num(o.pax),itemCount:items.length,cancelled,closed,due,sales:round2(o.amount),accounting:round2(accountingOrderAmount(o)),received:round2(receivedAud(o)),discount:round2(receiptDiscountAud(o)),refund:round2(orderRefundAud(o)),currencies,note:o.note||''});
  }
  return out.sort((a,b)=>b.date.localeCompare(a.date)||String(a.number).localeCompare(String(b.number)));
 }
@@ -2278,15 +2330,17 @@ function renderOrderReport(start,end){
  currentReportRows=[];
  if(start&&end&&start>end)return '<p class="text-red-700">開始日期不可晚於結束日期。</p>';
  const data=buildOrderReportRows(start,end,filters);
- const headers=['訂單編號','外部單號','接單日期','首次行程','最後行程','旅客','代理／來源','經營模式','分類','行程明細','人數','明細數','訂單狀態','結案狀態','銷售AUD','會計應收AUD','已收AUD','收款優惠AUD','退款AUD','尚應收AUD','淨銷售AUD','代理成本AUD','出車成本AUD','總成本AUD','毛利AUD','毛利率%','AUD原幣實收','TWD原幣實收','CNY原幣實收','備註'];
- const raw=data.map(r=>[r.number,r.external,r.date,r.first,r.last,r.customer,r.agent,r.mode,r.categories,r.details,r.pax,r.itemCount,r.cancelled?'已取消':'有效',r.closed?'已結案':'未結案',r.sales,r.accounting,r.received,r.discount,r.refund,r.due,r.netSales,r.agentCost,r.dispatchCost,r.totalCost,r.profit,r.margin??'',...r.currencies,r.note]);
- if(raw.length)currentReportRows=[headers,...raw];
+ const headers=['訂單編號','外部單號','接單日期','首次行程','最後行程','旅客','代理／來源','經營模式','分類','行程明細','人數','明細數','訂單狀態','結案狀態','銷售AUD','會計應收AUD','已收AUD','收款優惠AUD','退款AUD','尚應收AUD','淨銷售AUD','代理成本AUD','出車成本AUD','總成本AUD','毛利AUD','毛利率%','AUD原幣實收','TWD原幣實收','CNY原幣實收','備註','單筆訂單損益AUD','損益率%','損益來源','修正原因'];
+ const raw=data.map(r=>[r.number,r.external,r.date,r.first,r.last,r.customer,r.agent,r.mode,r.categories,r.details,r.pax,r.itemCount,r.cancelled?'已取消':'有效',r.closed?'已結案':'未結案',r.sales,r.accounting,r.received,r.discount,r.refund,r.due,r.netSales,r.agentCost,r.dispatchCost,r.totalCost,r.profit,r.margin??'',...r.currencies,r.note,r.finalProfit,r.finalMargin??'',r.manual?'人工修正':'自動估算',r.profitNote]);
+ const columnOrder=[0,5,30,31,32,33,...headers.map((_,i)=>i).filter(i=>![0,5,30,31,32,33].includes(i))];
+ const ordered=row=>columnOrder.map(i=>row[i]);
+ if(raw.length)currentReportRows=[ordered(headers),...raw.map(ordered)];
  const active=data.filter(r=>!r.cancelled),sum=k=>round2(active.reduce((s,r)=>s+r[k],0));
  return reportTitle('訂單報表（逐單彙總）',(start||'不限')+' ～ '+(end||'不限')+'｜'+$('orDateBasis').selectedOptions[0].textContent+'；日期只篩選訂單，金額為整張訂單目前累計，不是期間現金流。取消訂單不納入上方金額合計。')
  +summaryCards([['篩選訂單',data.length.toLocaleString()+' 筆'],['有效訂單銷售',moneyAud(sum('sales'))],['有效訂單已收',moneyAud(sum('received'))],['有效訂單尚應收',moneyAud(sum('due'))],['有效訂單退款',moneyAud(sum('refund'))]])
- +summaryCards([['代理成本',moneyAud(sum('agentCost'))],['出車成本',moneyAud(sum('dispatchCost'))],['總成本',moneyAud(sum('totalCost'))],['毛利',moneyAud(sum('profit')),sum('profit')<0?'text-red-700':'text-emerald-700'],['毛利率',sum('netSales')>0?round2(sum('profit')/sum('netSales')*100).toFixed(2)+'%':'—']])
- +'<p class="mb-3 text-xs text-slate-600">淨銷售＝未稅會計收入－收款優惠－退款；毛利＝淨銷售－已登記代理與出車成本（不含一般營業費用）。共用出車按不同訂單均分，先分攤全部訂單再篩選；取消訂單不列摘要。尚未登記的成本不含在內，毛利可能高估。全庫未連結出車成本：'+moneyAud(allocateOrderDispatchCosts(allOrderItems,dispatchLinks,allDispatches).unallocatedCents/100)+'（不納入逐單成本）。</p>'
- +simpleTable(headers,raw.map(row=>row.map((v,i)=>i===24?'<b class="'+(v<0?'text-red-700':'text-emerald-700')+'">'+moneyAud(v)+'</b>':i>=14&&i<=23?moneyAud(v):i===25?(v===''?'—':Number(v).toFixed(2)+'%'):i>=26&&i<=28?num(v).toLocaleString('en-US',{maximumFractionDigits:2}):esc(v))));
+ +summaryCards([['代理成本',moneyAud(sum('agentCost'))],['出車成本',moneyAud(sum('dispatchCost'))],['總成本',moneyAud(sum('totalCost'))],['自動毛利',moneyAud(sum('profit')),sum('profit')<0?'text-red-700':'text-emerald-700'],['單筆訂單損益合計',moneyAud(sum('finalProfit')),sum('finalProfit')<0?'text-red-700':'text-emerald-700'],['損益率',sum('netSales')>0?round2(sum('finalProfit')/sum('netSales')*100).toFixed(2)+'%':'—']])
+ +'<p class="mb-3 text-xs text-slate-600">淨銷售＝未稅會計收入－收款優惠－退款；毛利＝淨銷售－已登記代理與出車成本（不含一般營業費用）。共用出車按不同訂單均分，先分攤全部訂單再篩選；取消訂單不列摘要。尚未登記的成本不含在內，毛利可能高估。全庫未連結出車成本：'+moneyAud(allocateOrderDispatchCosts(allOrderItems,dispatchLinks,allDispatches).unallocatedCents/100)+'（不納入逐單成本）。單筆訂單損益預設等於自動毛利，人工修正只影響逐單管理報表與匯出，不更動總帳。管理員／會計可點選損益欄修改。</p>'
+ +simpleTable(ordered(headers),raw.map((row,j)=>ordered(row.map((v,i)=>i===30?orderProfitCell(data[j].order,data[j]):i===31?(v===''?'—':Number(v).toFixed(2)+'%'):i===24?'<b class="'+(v<0?'text-red-700':'text-emerald-700')+'">'+moneyAud(v)+'</b>':i>=14&&i<=23?moneyAud(v):i===25?(v===''?'—':Number(v).toFixed(2)+'%'):i>=26&&i<=28?num(v).toLocaleString('en-US',{maximumFractionDigits:2}):esc(v)))));
 }
 for(const id of ['orDateBasis','orStatus','orCase','orPayment','orMode','orCategory'])$(id).addEventListener('change',renderReport);
 $('orSearch').addEventListener('input',renderReport);
