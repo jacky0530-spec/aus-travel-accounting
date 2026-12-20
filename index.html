@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>澳洲旅遊訂單、司機名冊與出車系統 V6.3.7</title>
+<title>澳洲旅遊訂單、司機名冊與出車系統 V6.3.8</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -101,10 +101,10 @@
 <div class="mx-auto flex max-w-[1800px] flex-wrap items-center justify-between gap-3 px-4 py-3">
 <div>
 <div class="flex flex-wrap items-center gap-2">
-<h1 class="text-xl font-black" id="mainSystemTitle">澳洲旅遊訂單、司機名冊與出車系統 V6.3.7</h1>
+<h1 class="text-xl font-black" id="mainSystemTitle">澳洲旅遊訂單、司機名冊與出車系統 V6.3.8</h1>
 <button class="no-print rounded-lg bg-slate-100 px-2 py-1 text-[11px] font-bold text-slate-600 hover:bg-slate-200" id="editCompanyNameBtn" type="button" title="自訂左上角顯示公司名稱">✎ 公司名稱</button>
 </div>
-<p class="text-xs font-bold text-emerald-600" id="statusText">登入中...</p><p class="text-[10px] font-bold text-blue-600" id="versionText">Core V6.3.7｜DB 檢查中</p>
+<p class="text-xs font-bold text-emerald-600" id="statusText">登入中...</p><p class="text-[10px] font-bold text-blue-600" id="versionText">Core V6.3.8｜DB 檢查中</p>
 </div>
 <div class="flex flex-wrap items-center gap-2">
 
@@ -399,7 +399,7 @@
       <button class="rounded-lg bg-white px-4 py-2 text-xs font-bold text-amber-900 shadow-sm" id="refreshBackupCenterBtn" type="button">重新整理</button>
     </div>
     <div class="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4">
-      <div class="metric"><div class="text-xs text-slate-500">Core</div><div class="text-xl font-black" id="backupCoreVersion">V6.3.7</div></div>
+      <div class="metric"><div class="text-xs text-slate-500">Core</div><div class="text-xl font-black" id="backupCoreVersion">V6.3.8</div></div>
       <div class="metric"><div class="text-xs text-slate-500">DB</div><div class="text-xl font-black" id="backupDbVersion">讀取中</div></div>
       <div class="metric"><div class="text-xs text-slate-500">API</div><div class="text-xl font-black" id="backupApiVersion">讀取中</div></div>
       <div class="metric"><div class="text-xs text-slate-500">授權帳號</div><div class="break-all text-sm font-black" id="backupOwnerEmail">jacky0530@gmail.com</div></div>
@@ -549,8 +549,8 @@
 <div class="flex gap-2"><button id="orderProfitSave" type="submit" class="flex-1 rounded-lg bg-blue-600 p-3 font-bold text-white">儲存</button><button id="orderProfitCancel" type="button" class="rounded-lg bg-slate-100 p-3 font-bold">取消</button></div></form></dialog>
 <script src="./config.js"></script>
 <script>
-const APP_VERSION = '6.3.7';
-// V6.3.7: 未登記成本的有效訂單，以尚應收作為預估成本；管理報表、匯出及總覽顯示，不改動實際帳務。
+const APP_VERSION = '6.3.8';
+// V6.3.8: 未登記成本的有效訂單，預估成本改為訂單銷售額；管理報表、匯出及總覽同步，不改動實際帳務。
 // V6.3.6: 收款帳戶下拉選單，流水帳可直接指定，DB不變。
 // V6.3.5: 簡易流水帳，按來源實際收付款＋付款帳戶分配計算；未收未付獨立。
 // V6.3.4: 會計報表固定表頭、直橫隔線、交錯底色和獨立雙向捲動；DB/CSV不變。
@@ -2301,7 +2301,7 @@ function orderProfitAmounts(o,items,dispatchAllocation){
   const netSales=round2(orderSalesExTaxAud(o)-receiptDiscountAud(o)-orderRefundAud(o));
   const profit=round2(netSales-totalCost),margin=netSales>0?round2(profit/netSales*100):null;
   const costPending=o.order_status!=='cancelled'&&agentCost===0&&dispatchCost===0&&!items.some(i=>i.cost_manual===true);
-  const estimatedCost=costPending?round2(Math.max(0,arAud(o))):0;
+  const estimatedCost=costPending?round2(Math.max(0,num(o.amount))):0;
   const estimatedProfit=round2(netSales-totalCost-estimatedCost);
 
  const manual=o.order_profit_override_aud!=null&&o.order_profit_override_aud!==''&&Number.isFinite(Number(o.order_profit_override_aud));
@@ -2391,7 +2391,7 @@ function renderOrderReport(start,end){
  +summaryCards([['篩選訂單',data.length.toLocaleString()+' 筆'],['有效訂單銷售',moneyAud(sum('sales'))],['有效訂單已收',moneyAud(sum('received'))],['有效訂單尚應收',moneyAud(sum('due'))],['有效訂單退款',moneyAud(sum('refund'))]])
  +summaryCards([['代理成本',moneyAud(sum('agentCost'))],['出車成本',moneyAud(sum('dispatchCost'))],['總成本',moneyAud(sum('totalCost'))],['自動毛利',moneyAud(sum('profit')),sum('profit')<0?'text-red-700':'text-emerald-700'],['單筆訂單損益合計',moneyAud(sum('finalProfit')),sum('finalProfit')<0?'text-red-700':'text-emerald-700'],['損益率',sum('netSales')>0?round2(sum('finalProfit')/sum('netSales')*100).toFixed(2)+'%':'—']])
  +summaryCards([['成本未登記',active.filter(r=>r.costPending).length.toLocaleString()+' 筆','text-amber-700'],['預估成本合計',moneyAud(sum('estimatedCost')),'text-amber-700'],['含預估成本之損益',moneyAud(sum('estimatedProfit')),sum('estimatedProfit')<0?'text-red-700':'text-blue-700']])
- +'<p class="mb-3 text-xs text-slate-600">淨銷售＝未稅會計收入－收款優惠－退款；毛利＝淨銷售－已登記代理與出車成本（不含一般營業費用）。共用出車按不同訂單均分，先分攤全部訂單再篩選；取消訂單不列摘要。成本全未登記（代理及出車成本為零、無手動零成本）的有效訂單，以尚應收餘額列為預估成本；已收清則為零。預估損益＝淨銷售－已登記成本－預估成本。預估金額不列入實際成本、應付、現金流或正式損益表。已登記部分成本的訂單不另估未填部分。全庫未連結出車成本：'+moneyAud(allocateOrderDispatchCosts(allOrderItems,dispatchLinks,allDispatches).unallocatedCents/100)+'（不納入逐單成本）。單筆訂單損益預設等於自動毛利，人工修正只影響逐單管理報表與匯出，不更動總帳。管理員／會計可點選損益欄修改。</p>'
+ +'<p class="mb-3 text-xs text-slate-600">淨銷售＝未稅會計收入－收款優惠－退款；毛利＝淨銷售－已登記代理與出車成本（不含一般營業費用）。共用出車按不同訂單均分，先分攤全部訂單再篩選；取消訂單不列摘要。成本全未登記（代理及出車成本為零、無手動零成本）的有效訂單，以整筆訂單銷售金額（銷售AUD）列為預估成本，不受已收或尚應收金額影響。預估損益＝淨銷售－已登記成本－預估成本。預估金額不列入實際成本、應付、現金流或正式損益表。已登記部分成本的訂單不另估未填部分。全庫未連結出車成本：'+moneyAud(allocateOrderDispatchCosts(allOrderItems,dispatchLinks,allDispatches).unallocatedCents/100)+'（不納入逐單成本）。單筆訂單損益預設等於自動毛利，人工修正只影響逐單管理報表與匯出，不更動總帳。管理員／會計可點選損益欄修改。</p>'
  +simpleTable(ordered(headers),raw.map((row,j)=>ordered(row.map((v,i)=>i===30?orderProfitCell(data[j].order,data[j]):i===34?estimatedCostCell(data[j]):i===35?'<b class="'+(v<0?'text-red-700':'text-blue-700')+'">'+moneyAud(v)+'</b>':i===31?(v===''?'—':Number(v).toFixed(2)+'%'):i===24?'<b class="'+(v<0?'text-red-700':'text-emerald-700')+'">'+moneyAud(v)+'</b>':i>=14&&i<=23?moneyAud(v):i===25?(v===''?'—':Number(v).toFixed(2)+'%'):i>=26&&i<=28?num(v).toLocaleString('en-US',{maximumFractionDigits:2}):esc(v)))));
 }
 for(const id of ['orDateBasis','orStatus','orCase','orPayment','orCostStatus','orMode','orCategory'])$(id).addEventListener('change',renderReport);
