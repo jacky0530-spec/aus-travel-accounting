@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>澳洲旅遊訂單、司機名冊與出車系統 V6.3.6</title>
+<title>澳洲旅遊訂單、司機名冊與出車系統 V6.3.7</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -101,10 +101,10 @@
 <div class="mx-auto flex max-w-[1800px] flex-wrap items-center justify-between gap-3 px-4 py-3">
 <div>
 <div class="flex flex-wrap items-center gap-2">
-<h1 class="text-xl font-black" id="mainSystemTitle">澳洲旅遊訂單、司機名冊與出車系統 V6.3.6</h1>
+<h1 class="text-xl font-black" id="mainSystemTitle">澳洲旅遊訂單、司機名冊與出車系統 V6.3.7</h1>
 <button class="no-print rounded-lg bg-slate-100 px-2 py-1 text-[11px] font-bold text-slate-600 hover:bg-slate-200" id="editCompanyNameBtn" type="button" title="自訂左上角顯示公司名稱">✎ 公司名稱</button>
 </div>
-<p class="text-xs font-bold text-emerald-600" id="statusText">登入中...</p><p class="text-[10px] font-bold text-blue-600" id="versionText">Core V6.3.6｜DB 檢查中</p>
+<p class="text-xs font-bold text-emerald-600" id="statusText">登入中...</p><p class="text-[10px] font-bold text-blue-600" id="versionText">Core V6.3.7｜DB 檢查中</p>
 </div>
 <div class="flex flex-wrap items-center gap-2">
 
@@ -256,8 +256,8 @@
 </div>
 <div class="grid grid-cols-2 gap-2 p-4 md:grid-cols-5"><div class="metric"><div class="text-xs text-slate-500">訂單數</div><div class="text-xl font-black" id="metricCount">0</div></div><div class="metric"><div class="text-xs text-slate-500">銷售 AUD</div><div class="text-xl font-black text-blue-700" id="metricSalesAud">A$0.00</div></div><div class="metric"><div class="text-xs text-slate-500">已收 AUD</div><div class="text-xl font-black text-emerald-700" id="metricReceived">A$0.00</div></div><div class="metric"><div class="text-xs text-slate-500">應收 AUD</div><div class="text-xl font-black text-amber-700" id="metricAr">A$0.00</div></div><div class="metric"><div class="text-xs text-slate-500">未付出車成本 AUD</div><div class="text-xl font-black text-red-700" id="metricAp">A$0.00</div></div></div>
 <div class="max-h-[calc(100vh-330px)] min-h-[400px] overflow-auto thin-scroll border-t border-slate-200">
-<table class="w-full min-w-[1100px] table-fixed text-left text-[11px]">
-<thead class="table-head text-slate-600"><tr><th class="w-[12%] p-2">訂單／外部單號</th><th class="w-[13%] p-2">旅客／聯絡</th><th class="w-[17%] p-2">行程明細</th><th class="w-[8%] p-2 text-right">銷售 AUD</th><th class="w-[11%] p-2 text-right">單筆訂單損益 AUD</th><th class="w-[10%] p-2 text-right">已收／應收</th><th class="w-[10%] p-2">出車安排</th><th class="w-[9%] p-2">狀態</th><th class="w-[10%] p-2 text-right">操作</th></tr></thead>
+<table class="w-full min-w-[1230px] table-fixed text-left text-[11px]">
+<thead class="table-head text-slate-600"><tr><th class="w-[10%] p-2">訂單／外部單號</th><th class="w-[12%] p-2">旅客／聯絡</th><th class="w-[15%] p-2">行程明細</th><th class="w-[8%] p-2 text-right">銷售 AUD</th><th class="w-[10%] p-2 text-right">預估成本 AUD</th><th class="w-[10%] p-2 text-right">單筆訂單損益 AUD</th><th class="w-[10%] p-2 text-right">已收／應收</th><th class="w-[8%] p-2">出車安排</th><th class="w-[8%] p-2">狀態</th><th class="w-[9%] p-2 text-right">操作</th></tr></thead>
 <tbody id="orderListBody"></tbody>
 </table>
 <div class="hidden p-10 text-center text-sm text-slate-500" id="orderEmpty">沒有符合條件的訂單</div>
@@ -399,7 +399,7 @@
       <button class="rounded-lg bg-white px-4 py-2 text-xs font-bold text-amber-900 shadow-sm" id="refreshBackupCenterBtn" type="button">重新整理</button>
     </div>
     <div class="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4">
-      <div class="metric"><div class="text-xs text-slate-500">Core</div><div class="text-xl font-black" id="backupCoreVersion">V6.3.6</div></div>
+      <div class="metric"><div class="text-xs text-slate-500">Core</div><div class="text-xl font-black" id="backupCoreVersion">V6.3.7</div></div>
       <div class="metric"><div class="text-xs text-slate-500">DB</div><div class="text-xl font-black" id="backupDbVersion">讀取中</div></div>
       <div class="metric"><div class="text-xs text-slate-500">API</div><div class="text-xl font-black" id="backupApiVersion">讀取中</div></div>
       <div class="metric"><div class="text-xs text-slate-500">授權帳號</div><div class="break-all text-sm font-black" id="backupOwnerEmail">jacky0530@gmail.com</div></div>
@@ -464,6 +464,7 @@
 <select id="orDateBasis" class="field" aria-label="日期依據"><option value="order_date">依接單日</option><option value="service_date">依行程日</option><option value="receipt_date">依收款日</option></select>
 <select id="orStatus" class="field" aria-label="訂單狀態"><option value="active">有效訂單</option><option value="all">全部含取消</option><option value="cancelled">已取消</option></select>
 <select id="orCase" class="field" aria-label="結案狀態"><option value="all">全部結案狀態</option><option value="open">未結案</option><option value="closed">已結案</option></select>
+<select id="orCostStatus" class="field" aria-label="成本狀態"><option value="all">全部成本狀態</option><option value="pending">成本未登記</option><option value="registered">已登記成本</option></select>
 <select id="orPayment" class="field" aria-label="收款狀態"><option value="all">全部收款狀態</option><option value="due">尚有應收</option><option value="paid">已收清</option></select>
 <select id="orMode" class="field" aria-label="經營模式"><option value="all">全部經營模式</option><option value="Mode_A">自營接單</option><option value="Mode_B">轉給同業</option><option value="Mode_C">同業轉入</option><option value="Mode_D">門票／飯店</option></select>
 <select id="orCategory" class="field" aria-label="商品分類"><option value="all">全部分類</option><option>接送機</option><option>一日遊</option><option>多日遊</option><option>包車</option><option>門票</option><option>飯店販售</option><option>未分類</option></select>
@@ -548,7 +549,8 @@
 <div class="flex gap-2"><button id="orderProfitSave" type="submit" class="flex-1 rounded-lg bg-blue-600 p-3 font-bold text-white">儲存</button><button id="orderProfitCancel" type="button" class="rounded-lg bg-slate-100 p-3 font-bold">取消</button></div></form></dialog>
 <script src="./config.js"></script>
 <script>
-const APP_VERSION = '6.3.6';
+const APP_VERSION = '6.3.7';
+// V6.3.7: 未登記成本的有效訂單，以尚應收作為預估成本；管理報表、匯出及總覽顯示，不改動實際帳務。
 // V6.3.6: 收款帳戶下拉選單，流水帳可直接指定，DB不變。
 // V6.3.5: 簡易流水帳，按來源實際收付款＋付款帳戶分配計算；未收未付獨立。
 // V6.3.4: 會計報表固定表頭、直橫隔線、交錯底色和獨立雙向捲動；DB/CSV不變。
@@ -1360,6 +1362,7 @@ function renderOrderList(){
   $('orderListBody').innerHTML=rows.map(o=>{
     const cancelled=o.order_status==='cancelled';
     const items=orderItemsFor(o.id);
+    const profitData=orderProfitAmounts(o,items,profitAllocation);
     const itemHtml=items.map(i=>`<div class="mb-1 rounded-lg border border-slate-100 bg-slate-50 px-2 py-1.5"><b>${esc(i.service_date)} ${esc((i.service_time||'').slice(0,5))}</b> <span class="text-blue-700">${esc(i.category||'未分類')}</span><div class="truncate text-[10px] text-slate-600">${esc(i.trip_detail||i.ticket_info||'-')}／${moneyAud(i.amount_aud)}</div></div>`).join('');
     const dispatchRows=dispatchesForOrder(o.id);
     const dispatchHtml=dispatchRows.length?dispatchRows.map(d=>`<div class="mb-1 rounded bg-violet-50 px-2 py-1"><b>${esc(d.dispatch_number)}</b>｜${esc(driverName(d.driver_id)||'-')}<div class="text-[11px]">${esc(d.dispatch_date)}／${moneyAud(d.total_cost_aud)}</div></div>`).join(''):'<span class="text-slate-400">尚未安排</span>';
@@ -1373,7 +1376,8 @@ function renderOrderList(){
       <td class="p-2 break-words"><b>${esc(o.customer)}</b><div class="text-[11px] text-slate-500">${esc(o.contact_phone||'-')}／${esc(o.contact_email||'-')}</div></td>
       <td class="p-2">${itemHtml||'<span class="text-slate-400">無明細</span>'}</td>
       <td class="p-2 text-right"><b>${moneyAud(o.amount)}</b></td>
-      <td class="p-2 text-right">${orderProfitCell(o,orderProfitAmounts(o,items,profitAllocation))}</td>
+      <td class="p-2 text-right">${estimatedCostCell(profitData)}</td>
+      <td class="p-2 text-right">${orderProfitCell(o,profitData)}${profitData.costPending?`<div class="mt-1 text-[10px] text-amber-700">預估損益 ${moneyAud(profitData.estimatedProfit)}</div>`:''}</td>
       <td class="p-2 text-right"><b class="text-emerald-700">${moneyAud(receivedAud(o))}</b>${receiptDiscountAud(o)>0?`<div class="text-[11px] text-rose-700">收款優惠 ${moneyAud(receiptDiscountAud(o))}</div>`:''}<div class="text-[11px] ${arAud(o)>0?'text-amber-700':'text-slate-400'}">應收 ${moneyAud(arAud(o))}</div></td>
       <td class="p-2">${dispatchHtml}</td>
       <td class="p-3"><span class="rounded-full px-2 py-1 text-[11px] font-bold ${cancelled?'bg-red-100 text-red-700':o.case_status==='closed'?'bg-slate-200 text-slate-700':'bg-emerald-100 text-emerald-700'}">${cancelled?'已取消':o.case_status==='closed'?'已結案':'進行中'}</span>${quickStatusHtml}</td>
@@ -2296,15 +2300,19 @@ function orderProfitAmounts(o,items,dispatchAllocation){
   const totalCost=round2(agentCost+dispatchCost);
   const netSales=round2(orderSalesExTaxAud(o)-receiptDiscountAud(o)-orderRefundAud(o));
   const profit=round2(netSales-totalCost),margin=netSales>0?round2(profit/netSales*100):null;
+  const costPending=o.order_status!=='cancelled'&&agentCost===0&&dispatchCost===0&&!items.some(i=>i.cost_manual===true);
+  const estimatedCost=costPending?round2(Math.max(0,arAud(o))):0;
+  const estimatedProfit=round2(netSales-totalCost-estimatedCost);
 
  const manual=o.order_profit_override_aud!=null&&o.order_profit_override_aud!==''&&Number.isFinite(Number(o.order_profit_override_aud));
  const finalProfit=manual?round2(o.order_profit_override_aud):profit;
- return {agentCost,dispatchCost,totalCost,netSales,profit,margin,manual,finalProfit,finalMargin:netSales>0?round2(finalProfit/netSales*100):null,profitNote:o.order_profit_override_note||''};
+ return {agentCost,dispatchCost,totalCost,netSales,profit,margin,costPending,estimatedCost,estimatedProfit,manual,finalProfit,finalMargin:netSales>0?round2(finalProfit/netSales*100):null,profitNote:o.order_profit_override_note||''};
 }
+function estimatedCostCell(p){return p.costPending?'<b class="text-amber-700 whitespace-nowrap">'+moneyAud(p.estimatedCost)+'</b><div class="text-[10px] text-amber-700">成本未登記</div>':'<span class="text-slate-500">—</span>';}
 function canEditOrderProfit(o){return !!o&&Object.hasOwn(o,'order_profit_override_aud')&&['admin','accounting'].includes(currentRole);}
 function orderProfitCell(o,p){
  const color=p.finalProfit<0?'text-red-700':p.finalProfit>0?'text-emerald-700':'text-slate-600';
- return '<b class="'+color+' whitespace-nowrap">'+moneyAud(p.finalProfit)+'</b><div class="text-[10px] '+(p.manual?'text-violet-700':'text-slate-500')+'">'+(p.manual?'人工修正':'自動估算')+'</div>'+(canEditOrderProfit(o)?'<button type="button" class="rounded bg-blue-50 px-2 py-1 mt-1 text-[11px] font-bold text-blue-700" data-profit-edit="'+esc(o.id)+'">修改</button>':'');
+ return '<b class="'+color+' whitespace-nowrap">'+moneyAud(p.finalProfit)+'</b><div class="text-[10px] '+(p.manual?'text-violet-700':'text-slate-500')+'">'+(p.manual?'人工修正':p.costPending?'成本未登記':'自動估算')+'</div>'+(canEditOrderProfit(o)?'<button type="button" class="rounded bg-blue-50 px-2 py-1 mt-1 text-[11px] font-bold text-blue-700" data-profit-edit="'+esc(o.id)+'">修改</button>':'');
 }
 let profitEditTarget=null,profitEditBusy=false;
 function syncOrderProfitFields(){const on=$('orderProfitManual').checked;$('orderProfitFields').classList.toggle('hidden',!on);for(const id of ['orderProfitValue','orderProfitReason']){$(id).disabled=!on;$(id).required=on;}}
@@ -2314,7 +2322,7 @@ function openOrderProfit(id){
  profitEditTarget={id,updated:o.order_profit_override_at||null};
  $('orderProfitTarget').textContent=(o.order_number||id)+' ｜ '+(o.customer||'');
  $('orderProfitBreakdown').textContent='淨銷售 '+moneyAud(p.netSales)+' − 代理成本 '+moneyAud(p.agentCost)+' − 出車成本 '+moneyAud(p.dispatchCost);
- $('orderProfitAuto').textContent='自動毛利：'+moneyAud(p.profit);
+ $('orderProfitAuto').textContent='自動毛利：'+moneyAud(p.profit)+(p.costPending?'；預估成本 '+moneyAud(p.estimatedCost)+'／預估損益 '+moneyAud(p.estimatedProfit):'');
  $('orderProfitManual').checked=p.manual;$('orderProfitValue').value=p.finalProfit.toFixed(2);$('orderProfitReason').value=p.profitNote;$('orderProfitMessage').textContent='';
  syncOrderProfitFields();$('orderProfitDialog').showModal();
 }
@@ -2362,28 +2370,31 @@ function buildOrderReportRows(start,end,filters){
   const details=items.map(i=>[i.service_date,i.category,i.trip_detail||i.ticket_info].filter(Boolean).join(' ')).join('；');
   const currencies=['AUD','TWD','CNY'].map(c=>round2(receipts.filter(r=>r.currency===c).reduce((s,r)=>s+num(r.amount_foreign),0)));
   const amounts=orderProfitAmounts(o,items,dispatchAllocation);
+  if(filters.costStatus==='pending'&&!amounts.costPending||filters.costStatus==='registered'&&(cancelled||amounts.costPending))continue;
   out.push({...amounts,order:o,number:o.order_number||o.id,external:o.external_order_number||'',date:o.order_date||'',first:dates[0]||'',last:dates.at(-1)||'',customer:o.customer||'',agent:o.agent_name||'',mode:reportModeName(o.mode),categories:[...new Set(items.map(itemCategory))].join('、'),details,pax:num(o.pax),itemCount:items.length,cancelled,closed,due,sales:round2(o.amount),accounting:round2(accountingOrderAmount(o)),received:round2(receivedAud(o)),discount:round2(receiptDiscountAud(o)),refund:round2(orderRefundAud(o)),currencies,note:o.note||''});
  }
  return out.sort((a,b)=>b.date.localeCompare(a.date)||String(a.number).localeCompare(String(b.number)));
 }
 function renderOrderReport(start,end){
- const filters={basis:$('orDateBasis').value,status:$('orStatus').value,caseStatus:$('orCase').value,payment:$('orPayment').value,mode:$('orMode').value,category:$('orCategory').value,search:$('orSearch').value.trim().toLowerCase()};
+ const filters={basis:$('orDateBasis').value,status:$('orStatus').value,caseStatus:$('orCase').value,payment:$('orPayment').value,costStatus:$('orCostStatus').value,mode:$('orMode').value,category:$('orCategory').value,search:$('orSearch').value.trim().toLowerCase()};
  currentReportRows=[];
  if(start&&end&&start>end)return '<p class="text-red-700">開始日期不可晚於結束日期。</p>';
  const data=buildOrderReportRows(start,end,filters);
- const headers=['訂單編號','外部單號','接單日期','首次行程','最後行程','旅客','代理／來源','經營模式','分類','行程明細','人數','明細數','訂單狀態','結案狀態','銷售AUD','會計應收AUD','已收AUD','收款優惠AUD','退款AUD','尚應收AUD','淨銷售AUD','代理成本AUD','出車成本AUD','總成本AUD','毛利AUD','毛利率%','AUD原幣實收','TWD原幣實收','CNY原幣實收','備註','單筆訂單損益AUD','損益率%','損益來源','修正原因'];
- const raw=data.map(r=>[r.number,r.external,r.date,r.first,r.last,r.customer,r.agent,r.mode,r.categories,r.details,r.pax,r.itemCount,r.cancelled?'已取消':'有效',r.closed?'已結案':'未結案',r.sales,r.accounting,r.received,r.discount,r.refund,r.due,r.netSales,r.agentCost,r.dispatchCost,r.totalCost,r.profit,r.margin??'',...r.currencies,r.note,r.finalProfit,r.finalMargin??'',r.manual?'人工修正':'自動估算',r.profitNote]);
- const columnOrder=[0,5,30,31,32,33,...headers.map((_,i)=>i).filter(i=>![0,5,30,31,32,33].includes(i))];
+ const headers=['訂單編號','外部單號','接單日期','首次行程','最後行程','旅客','代理／來源','經營模式','分類','行程明細','人數','明細數','訂單狀態','結案狀態','銷售AUD','會計應收AUD','已收AUD','收款優惠AUD','退款AUD','尚應收AUD','淨銷售AUD','代理成本AUD','出車成本AUD','總成本AUD','毛利AUD','毛利率%','AUD原幣實收','TWD原幣實收','CNY原幣實收','備註','單筆訂單損益AUD','損益率%','損益來源','修正原因','預估成本AUD','預估損益AUD','成本狀態'];
+ const raw=data.map(r=>[r.number,r.external,r.date,r.first,r.last,r.customer,r.agent,r.mode,r.categories,r.details,r.pax,r.itemCount,r.cancelled?'已取消':'有效',r.closed?'已結案':'未結案',r.sales,r.accounting,r.received,r.discount,r.refund,r.due,r.netSales,r.agentCost,r.dispatchCost,r.totalCost,r.profit,r.margin??'',...r.currencies,r.note,r.finalProfit,r.finalMargin??'',r.manual?'人工修正':r.costPending?'成本未登記':'自動估算',r.profitNote,r.costPending?r.estimatedCost:'',r.estimatedProfit,r.cancelled?'已取消':r.costPending?'成本未登記':'已有成本／手動零成本']);
+ const firstColumns=[0,5,30,34,35,36,31,32,33];
+ const columnOrder=[...firstColumns,...headers.map((_,i)=>i).filter(i=>!firstColumns.includes(i))];
  const ordered=row=>columnOrder.map(i=>row[i]);
  if(raw.length)currentReportRows=[ordered(headers),...raw.map(ordered)];
  const active=data.filter(r=>!r.cancelled),sum=k=>round2(active.reduce((s,r)=>s+r[k],0));
  return reportTitle('訂單報表（逐單彙總）',(start||'不限')+' ～ '+(end||'不限')+'｜'+$('orDateBasis').selectedOptions[0].textContent+'；日期只篩選訂單，金額為整張訂單目前累計，不是期間現金流。取消訂單不納入上方金額合計。')
  +summaryCards([['篩選訂單',data.length.toLocaleString()+' 筆'],['有效訂單銷售',moneyAud(sum('sales'))],['有效訂單已收',moneyAud(sum('received'))],['有效訂單尚應收',moneyAud(sum('due'))],['有效訂單退款',moneyAud(sum('refund'))]])
  +summaryCards([['代理成本',moneyAud(sum('agentCost'))],['出車成本',moneyAud(sum('dispatchCost'))],['總成本',moneyAud(sum('totalCost'))],['自動毛利',moneyAud(sum('profit')),sum('profit')<0?'text-red-700':'text-emerald-700'],['單筆訂單損益合計',moneyAud(sum('finalProfit')),sum('finalProfit')<0?'text-red-700':'text-emerald-700'],['損益率',sum('netSales')>0?round2(sum('finalProfit')/sum('netSales')*100).toFixed(2)+'%':'—']])
- +'<p class="mb-3 text-xs text-slate-600">淨銷售＝未稅會計收入－收款優惠－退款；毛利＝淨銷售－已登記代理與出車成本（不含一般營業費用）。共用出車按不同訂單均分，先分攤全部訂單再篩選；取消訂單不列摘要。尚未登記的成本不含在內，毛利可能高估。全庫未連結出車成本：'+moneyAud(allocateOrderDispatchCosts(allOrderItems,dispatchLinks,allDispatches).unallocatedCents/100)+'（不納入逐單成本）。單筆訂單損益預設等於自動毛利，人工修正只影響逐單管理報表與匯出，不更動總帳。管理員／會計可點選損益欄修改。</p>'
- +simpleTable(ordered(headers),raw.map((row,j)=>ordered(row.map((v,i)=>i===30?orderProfitCell(data[j].order,data[j]):i===31?(v===''?'—':Number(v).toFixed(2)+'%'):i===24?'<b class="'+(v<0?'text-red-700':'text-emerald-700')+'">'+moneyAud(v)+'</b>':i>=14&&i<=23?moneyAud(v):i===25?(v===''?'—':Number(v).toFixed(2)+'%'):i>=26&&i<=28?num(v).toLocaleString('en-US',{maximumFractionDigits:2}):esc(v)))));
+ +summaryCards([['成本未登記',active.filter(r=>r.costPending).length.toLocaleString()+' 筆','text-amber-700'],['預估成本合計',moneyAud(sum('estimatedCost')),'text-amber-700'],['含預估成本之損益',moneyAud(sum('estimatedProfit')),sum('estimatedProfit')<0?'text-red-700':'text-blue-700']])
+ +'<p class="mb-3 text-xs text-slate-600">淨銷售＝未稅會計收入－收款優惠－退款；毛利＝淨銷售－已登記代理與出車成本（不含一般營業費用）。共用出車按不同訂單均分，先分攤全部訂單再篩選；取消訂單不列摘要。成本全未登記（代理及出車成本為零、無手動零成本）的有效訂單，以尚應收餘額列為預估成本；已收清則為零。預估損益＝淨銷售－已登記成本－預估成本。預估金額不列入實際成本、應付、現金流或正式損益表。已登記部分成本的訂單不另估未填部分。全庫未連結出車成本：'+moneyAud(allocateOrderDispatchCosts(allOrderItems,dispatchLinks,allDispatches).unallocatedCents/100)+'（不納入逐單成本）。單筆訂單損益預設等於自動毛利，人工修正只影響逐單管理報表與匯出，不更動總帳。管理員／會計可點選損益欄修改。</p>'
+ +simpleTable(ordered(headers),raw.map((row,j)=>ordered(row.map((v,i)=>i===30?orderProfitCell(data[j].order,data[j]):i===34?estimatedCostCell(data[j]):i===35?'<b class="'+(v<0?'text-red-700':'text-blue-700')+'">'+moneyAud(v)+'</b>':i===31?(v===''?'—':Number(v).toFixed(2)+'%'):i===24?'<b class="'+(v<0?'text-red-700':'text-emerald-700')+'">'+moneyAud(v)+'</b>':i>=14&&i<=23?moneyAud(v):i===25?(v===''?'—':Number(v).toFixed(2)+'%'):i>=26&&i<=28?num(v).toLocaleString('en-US',{maximumFractionDigits:2}):esc(v)))));
 }
-for(const id of ['orDateBasis','orStatus','orCase','orPayment','orMode','orCategory'])$(id).addEventListener('change',renderReport);
+for(const id of ['orDateBasis','orStatus','orCase','orPayment','orCostStatus','orMode','orCategory'])$(id).addEventListener('change',renderReport);
 $('orSearch').addEventListener('input',renderReport);
 $('orClearDates').addEventListener('click',()=>{$('reportStartDate').value='';$('reportEndDate').value='';renderReport();});
 function renderReport(){ if(!$('reportOutput'))return; const {start,end}=reportRange(); let html=''; currentReportRows=[]; if(activeReport==='orders')html=renderOrderReport(start,end); if(activeReport==='401')html=render401(start,end); if(activeReport==='receipts')html=renderReceipts(start,end); if(activeReport==='prepayment')html=renderPrepayment(start,end); if(activeReport==='payable')html=renderPayable(start,end); if(activeReport==='pnl')html=renderPnl(start,end); if(activeReport==='balance')html=renderBalance(start,end); if(activeReport==='cashflow')html=renderCashflow(start,end); if(activeReport==='cashbook')html=cashbookReport(start,end,'','','',true); $('reportOutput').innerHTML=html; }
