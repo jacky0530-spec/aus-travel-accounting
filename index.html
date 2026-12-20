@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>澳洲旅遊訂單、司機名冊與出車系統 V6.3.3</title>
+<title>澳洲旅遊訂單、司機名冊與出車系統 V6.3.4</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -22,10 +22,33 @@
     details > summary::-webkit-details-marker { display:none; }
     .metric { border:1px solid #e2e8f0; background:#fff; border-radius:.85rem; padding:.8rem; }
     .table-head th { position:sticky; top:0; z-index:5; background:#f8fafc; }
+    /* 會計報表：同一個捲動容器承載表頭與資料，避免橫向滑動時錯位。 */
+    #reportOutput .report-scroll {
+      width:100%; max-width:100%; max-height:65vh; max-height:65dvh;
+      overflow:auto; position:relative; overscroll-behavior-x:contain;
+      border-color:#cbd5e1;
+    }
+    #reportOutput .report-scroll table { border-collapse:separate; border-spacing:0; }
+    #reportOutput .report-scroll th,
+    #reportOutput .report-scroll td { border-right:1px solid #cbd5e1; border-bottom:1px solid #d1dbe6; }
+    #reportOutput .report-scroll th:last-child,
+    #reportOutput .report-scroll td:last-child { border-right:0; }
+    #reportOutput .report-scroll tbody tr:last-child td { border-bottom:0; }
+    #reportOutput .report-scroll thead th {
+      position:sticky; top:0; z-index:4; background:#e7eef7;
+      border-bottom:2px solid #94a3b8; white-space:nowrap; vertical-align:middle;
+    }
+    #reportOutput .report-scroll tbody tr:nth-child(even) td { background:#f8fafc; }
+    #reportOutput .report-scroll tbody tr:hover td { background:#eff6ff; }
+    #reportOutput .report-scroll:focus-visible { outline:2px solid #2563eb; outline-offset:2px; }
     @media print {
       .no-print { display:none !important; }
       body { background:#fff !important; }
       #reportOutput { box-shadow:none !important; border:none !important; }
+      #reportOutput .report-scroll { max-height:none !important; overflow:visible !important; }
+      #reportOutput .report-scroll thead { display:table-header-group; }
+      #reportOutput .report-scroll thead th { position:static !important; white-space:normal; }
+      #reportOutput .report-scroll table { min-width:0 !important; }
     }
   </style>
 
@@ -72,10 +95,10 @@
 <div class="mx-auto flex max-w-[1800px] flex-wrap items-center justify-between gap-3 px-4 py-3">
 <div>
 <div class="flex flex-wrap items-center gap-2">
-<h1 class="text-xl font-black" id="mainSystemTitle">澳洲旅遊訂單、司機名冊與出車系統 V6.3.3</h1>
+<h1 class="text-xl font-black" id="mainSystemTitle">澳洲旅遊訂單、司機名冊與出車系統 V6.3.4</h1>
 <button class="no-print rounded-lg bg-slate-100 px-2 py-1 text-[11px] font-bold text-slate-600 hover:bg-slate-200" id="editCompanyNameBtn" type="button" title="自訂左上角顯示公司名稱">✎ 公司名稱</button>
 </div>
-<p class="text-xs font-bold text-emerald-600" id="statusText">登入中...</p><p class="text-[10px] font-bold text-blue-600" id="versionText">Core V6.3.3｜DB 檢查中</p>
+<p class="text-xs font-bold text-emerald-600" id="statusText">登入中...</p><p class="text-[10px] font-bold text-blue-600" id="versionText">Core V6.3.4｜DB 檢查中</p>
 </div>
 <div class="flex flex-wrap items-center gap-2">
 
@@ -370,7 +393,7 @@
       <button class="rounded-lg bg-white px-4 py-2 text-xs font-bold text-amber-900 shadow-sm" id="refreshBackupCenterBtn" type="button">重新整理</button>
     </div>
     <div class="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4">
-      <div class="metric"><div class="text-xs text-slate-500">Core</div><div class="text-xl font-black" id="backupCoreVersion">V6.3.3</div></div>
+      <div class="metric"><div class="text-xs text-slate-500">Core</div><div class="text-xl font-black" id="backupCoreVersion">V6.3.4</div></div>
       <div class="metric"><div class="text-xs text-slate-500">DB</div><div class="text-xl font-black" id="backupDbVersion">讀取中</div></div>
       <div class="metric"><div class="text-xs text-slate-500">API</div><div class="text-xl font-black" id="backupApiVersion">讀取中</div></div>
       <div class="metric"><div class="text-xs text-slate-500">授權帳號</div><div class="break-all text-sm font-black" id="backupOwnerEmail">jacky0530@gmail.com</div></div>
@@ -518,7 +541,8 @@
 <div class="flex gap-2"><button id="orderProfitSave" type="submit" class="flex-1 rounded-lg bg-blue-600 p-3 font-bold text-white">儲存</button><button id="orderProfitCancel" type="button" class="rounded-lg bg-slate-100 p-3 font-bold">取消</button></div></form></dialog>
 <script src="./config.js"></script>
 <script>
-const APP_VERSION = '6.3.3';
+const APP_VERSION = '6.3.4';
+// V6.3.4: 會計報表固定表頭、直橫隔線、交錯底色和獨立雙向捲動；DB/CSV不變。
 // V6.3.3: 單筆訂單管理損益可人工修正，訂單總覽與報表同步。
 // V6.3.2: 訂單報表新增代理成本、出車成本、毛利及毛利率；共用出車按不同訂單均分至分，CSV同步，DB不變。
 // V6.3.1: 訂單報表、篩選、逐單匯出與完整分頁讀取；DB不變。
@@ -1977,7 +2001,7 @@ renderReportButtons();
 function reportRange(){ return {start:$('reportStartDate').value,end:$('reportEndDate').value}; }
 function reportTitle(title,subtitle=''){ return `<div class="mb-5"><h3 class="text-2xl font-black">${title}</h3><p class="mt-1 text-xs text-slate-500">${subtitle}</p></div>`; }
 function summaryCards(items){ return `<div class="mb-5 grid grid-cols-2 gap-3 md:grid-cols-${Math.min(items.length,5)}">${items.map(x=>`<div class="metric"><div class="text-xs text-slate-500">${x[0]}</div><div class="mt-1 text-xl font-black ${x[2]||''}">${x[1]}</div></div>`).join('')}</div>`; }
-function simpleTable(headers,rows){ return `<div class="overflow-auto rounded-xl border border-slate-200"><table class="w-full min-w-[850px] text-xs"><thead class="bg-slate-50"><tr>${headers.map(h=>`<th class="p-3 text-left">${h}</th>`).join('')}</tr></thead><tbody>${rows.length?rows.map(r=>`<tr class="border-t border-slate-100">${r.map((c,i)=>`<td class="p-3 ${i>2?'text-right':''}">${c}</td>`).join('')}</tr>`).join(''):`<tr><td colspan="${headers.length}" class="p-8 text-center text-slate-500">本期間沒有資料</td></tr>`}</tbody></table></div>`; }
+function simpleTable(headers,rows){ return `<div class="report-scroll thin-scroll overflow-auto rounded-xl border border-slate-200" tabindex="0" role="region" aria-label="報表明細，可上下左右捲動"><table class="w-full min-w-[850px] text-xs"><thead class="bg-slate-50"><tr>${headers.map((h,i)=>`<th scope="col" class="p-3 ${i>2?'text-right':'text-left'}">${h}</th>`).join('')}</tr></thead><tbody>${rows.length?rows.map(r=>`<tr class="border-t border-slate-100">${r.map((c,i)=>`<td class="p-3 ${i>2?'text-right':''}">${c}</td>`).join('')}</tr>`).join(''):`<tr><td colspan="${headers.length}" class="p-8 text-center text-slate-500">本期間沒有資料</td></tr>`}</tbody></table></div>`; }
 
 function orderSalesExTaxAud(o){
   const fx=Math.max(.0001,num(o.accounting_fx_twd_per_aud||o.fx_rate)||23);
